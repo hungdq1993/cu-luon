@@ -1,0 +1,9 @@
+# Sổ đăng ký hiệu ứng âm thanh (SFX) — CU LUON — STORY & AUDIO STUDIO (CLSA)
+# Danh sách rỗng hợp lệ tại Phase P0 (SFX Studio thuộc phạm vi Phase P8).
+
+schema_version: "1.0"
+asset_type: "sfx"
+last_updated: "2026-12-17"
+notes: "Chưa tạo hoặc đăng ký SFX tại P0. Mọi SFX tương lai bắt buộc có ID CL-SFX-NNNN, nguồn gốc và license tại P8."
+
+sfx: []

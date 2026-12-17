@@ -1,0 +1,46 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Temporary Files & Logs
+*.tmp
+*.bak
+*.log
+logs/
+tmp/
+
+# Review Archives (prevent nested ZIP packaging)
+*.zip
+CLSA-*-REVIEW-*.zip
+
+# Generated Large Media Binaries (managed per asset storage policy; never excludes docs/YAML/JSON/metadata)
+*.wav
+*.mp3
+*.flac
+*.aiff
+*.m4a
+*.ogg
+*.mp4
+*.mov
+*.mkv
+*.avi

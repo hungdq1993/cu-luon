@@ -1,0 +1,119 @@
+# Single Source of Truth cho trạng thái dự án CU LUON — STORY & AUDIO STUDIO (CLSA)
+# Lưu ý quản trị: Production AI chỉ được phép cập nhật trạng thái thực thi / INTERNAL_REVIEW / WAITING_APPROVAL / BLOCKED.
+# Mọi chuyển đổi sang APPROVED hoặc LOCKED bắt buộc có quyết định rõ ràng của Executive Producer.
+
+schema_version: "1.0"
+project:
+  name: "CU LUON — STORY & AUDIO STUDIO"
+  slug: "cu-luon-story-audio-studio"
+  code: "CLSA"
+  brand: "VŨ TRỤ CU LƯƠN"
+  main_series_id: "CL-SER-001"
+  main_series_name: "XÓM AI CŨNG KHÔN"
+  version: "0.4.1-p3.1"
+
+current_phase: "P3"
+last_updated: "2026-12-17"
+updated_by: "Production AI"
+
+review_package:
+  phase: "P3"
+  version: "v1.1"
+  archive_name: "CLSA-P3-REVIEW-v1.1.zip"
+  review_dir: "17-reviews/P3"
+
+governance_note: >
+  Phase P0 Foundation (CLSA-P0-REVIEW-v1.2.zip), Phase P1 Creative DNA (CLSA-P1-REVIEW-v1.2.zip) và
+  Phase P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) đã được Executive Producer phê duyệt chính thức.
+  Creative Bible và Character Bible giữ trạng thái APPROVED (chưa LOCKED tới khi có dữ liệu Pilot);
+  chốt CL-CHR-007 theo Mô hình B và ưu tiên bối cảnh animation sẵn có cho các tập đầu.
+  Phase P3.1 (Story Engine — v1.1) đã khắc phục toàn diện 3 nhóm yêu cầu rework từ Creative Director:
+  (1) Reference Study kênh quá Siêu + 40 quan sát sinh hoạt VN + 30 premise mới (CL-IDEA-0031..0060)
+  + sửa CL-IDEA-0003 v1.1.0 + Top 10 V2 / Top 5 V2 + IDEA-BLIND-TEST-V2.md sạch;
+  (2) External Originality theo thang R0–R5 không kết luận LOW_RISK từ R0/METADATA_ONLY;
+  (3) Nâng cấp Story Engine (membership check, FINANCIAL_TAXONOMY, CM-ID, LEVEL_2/LEVEL_3, twist=None,
+  EDITORIAL_REVIEW_REQUIRED) đạt 24/24 targeted tests (T01–T24) và đóng gói CLSA-P3-REVIEW-v1.1.zip.
+  Trạng thái hiện tại: P3 = WAITING_APPROVAL. Tuyệt đối không viết kịch bản hoàn chỉnh hay triển khai P4.
+
+phases:
+  P0:
+    name: "Foundation"
+    status: "APPROVED"
+    internal_qa_status: "PASS"
+    approval_evidence: "Executive Producer phê duyệt Phase P0 Foundation dựa trên CLSA-P0-REVIEW-v1.2.zip ngày 2026-12-17 và cho phép chuyển sang Phase P1 — Creative DNA."
+    notes: "Đã nghiệm thu chính thức trên CLSA-P0-REVIEW-v1.2.zip. Hồ sơ 17-reviews/P0/ giữ nguyên bất biến."
+  P1:
+    name: "Creative DNA"
+    status: "APPROVED"
+    internal_qa_status: "PASS"
+    approval_evidence: "Executive Producer phê duyệt Phase P1 Creative DNA dựa trên CLSA-P1-REVIEW-v1.2.zip ngày 2026-12-17; Creative Bible giữ trạng thái APPROVED (chưa LOCKED tới khi có dữ liệu kiểm chứng Pilot) và cho phép triển khai Phase P2 — Character Bible."
+    notes: "Đã nghiệm thu chính thức trên CLSA-P1-REVIEW-v1.2.zip. Hồ sơ 17-reviews/P1/ và các gói v1.0–v1.2 giữ nguyên bất biến."
+  P2:
+    name: "Character Bible"
+    status: "APPROVED"
+    internal_qa_status: "PASS"
+    approval_evidence: "Executive Producer phê duyệt Phase P2 Character Bible dựa trên CLSA-P2-REVIEW-v1.0.zip ngày 2026-12-17; Character Bible giữ trạng thái APPROVED (chưa LOCKED), chốt CL-CHR-007 theo Mô hình B, ưu tiên bối cảnh animation sẵn có cho các tập đầu và cho phép triển khai Phase P3 — Story Engine."
+    notes: "Đã nghiệm thu chính thức trên CLSA-P2-REVIEW-v1.0.zip. Hồ sơ 17-reviews/P2/ giữ nguyên bất biến."
+  P3:
+    name: "Story Engine"
+    status: "WAITING_APPROVAL"
+    internal_qa_status: "PASS"
+    approval_evidence: null
+    notes: "Hoàn thành CLSA-P3.1 Rework (v1.1): 40 quan sát sinh hoạt VN, Reference Study quá Siêu, 60 Idea Cards duy nhất (CL-IDEA-0001..0060, sửa CL-IDEA-0003 v1.1.0), Top 10 V2 / Top 5 V2, IDEA-BLIND-TEST-V2.md sạch, External Originality thang R0–R5, 24/24 targeted tests (T01–T24) và gói CLSA-P3-REVIEW-v1.1.zip; chờ Human Review & phê duyệt."
+  P4:
+    name: "Script Engine"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P3 hoàn tất và được phê duyệt."
+  P5:
+    name: "Script QA"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P4 hoàn tất và được phê duyệt."
+  P6:
+    name: "Voice Studio"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P2 và P4 hoàn tất và được phê duyệt."
+  P7:
+    name: "Music Studio"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P1 hoàn tất và được phê duyệt."
+  P8:
+    name: "SFX Studio"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P1 hoàn tất và được phê duyệt."
+  P9:
+    name: "Audio Mastering"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P6, P7, P8 hoàn tất và được phê duyệt."
+  P10:
+    name: "Pilot Episode"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P5 và P9 hoàn tất và được phê duyệt."
+  P11:
+    name: "Production System"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P10 hoàn tất và được phê duyệt."
+  P12:
+    name: "Analytics"
+    status: "NOT_STARTED"
+    internal_qa_status: null
+    approval_evidence: null
+    notes: "Chờ P10/P11 có dữ liệu phát hành thực tế."
+
+blocking_issues: []
+next_action: "Executive Producer và Creative Director đọc thử độc lập 17-reviews/P3/IDEA-BLIND-TEST-V2.md trước khi xem CREATIVE-QUALITY-REVIEW.md, ORIGINALITY-EVIDENCE-RECHECK.md, P3.1-REWORK-REPORT.md và CLSA-P3-REVIEW-v1.1.zip để quyết định phê duyệt Phase P3."

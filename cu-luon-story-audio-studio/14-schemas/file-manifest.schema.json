@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clsa.local/schemas/file-manifest.schema.json",
+  "title": "CLSA Review Package File Manifest Schema",
+  "description": "Cấu trúc chuẩn cho FILE-MANIFEST.json trong 17-reviews/<PHASE>/ (loại trừ chính manifest khỏi danh sách checksum).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "package_name",
+    "phase",
+    "generated_at",
+    "excluded_self",
+    "total_files",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "package_name": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string",
+      "pattern": "^P(0|[1-9]|1[0-2])$"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "excluded_self": {
+      "type": "string"
+    },
+    "total_files": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relative_path", "size_bytes", "sha256"],
+        "properties": {
+          "relative_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

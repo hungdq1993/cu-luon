@@ -1,0 +1,1027 @@
+schema_version: '1.0'
+asset_type: idea
+last_updated: '2026-12-17'
+notes: Sổ đăng ký 60 ý tưởng chuẩn hóa (CL-IDEA-0001..0030 từ P3 v1.0 + CL-IDEA-0031..0060
+  từ P3.1). Không ghi đè hay tái sử dụng Permanent ID.
+ideas:
+- id: CL-IDEA-0001
+  display_name: Đồng Hồ Cổ Kêu To
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0002
+  display_name: Bộ Hộp Nhựa Giảm Giá
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0003
+  display_name: Gói Hàng Trả Hộ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.1.0
+  status: WAITING_APPROVAL
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: 'P3.1 v1.1.0: Đã sửa dứt điểm mâu thuẫn người trả tiền (Bà Hàng Xóm tặng
+    quà & hoàn đủ 20k); Top 5 V2 đề xuất sang P4.'
+- id: CL-IDEA-0004
+  display_name: Ổ Cắm Hai Lỗ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 v1.0 (giữ nguyên permanent ID).
+- id: CL-IDEA-0005
+  display_name: Rút Tiền Lẻ Cho Dày
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0006
+  display_name: Hai Nghìn Tiền Pin
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Top 10 (EXTERNAL_CHECKED_METADATA_ONLY)
+- id: CL-IDEA-0007
+  display_name: Chiếc Kính Lão Xịn
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Top 5 đề xuất sang P4 (EXTERNAL_CHECKED_METADATA_ONLY)
+- id: CL-IDEA-0008
+  display_name: Bàn Cờ Tự Vẽ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Top 10 (EXTERNAL_CHECKED_METADATA_ONLY)
+- id: CL-IDEA-0009
+  display_name: Hóa Đơn Tích Điểm
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0010
+  display_name: Tờ Giấy Nợ Trong Sách
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0011
+  display_name: Hai Nghìn Tiền Rau
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0012
+  display_name: Báo Thức Năm Giờ Sáng
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0013
+  display_name: Công Tắc Tiết Kiệm Điện
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Top 10 (EXTERNAL_CHECKED_METADATA_ONLY)
+- id: CL-IDEA-0014
+  display_name: Chuyên Gia Gõ Dưa Hấu
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Top 10 (EXTERNAL_CHECKED_METADATA_ONLY)
+- id: CL-IDEA-0015
+  display_name: Hóa Đơn Chín Mươi Tám Nghìn
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 v1.0 (giữ nguyên permanent ID).
+- id: CL-IDEA-0016
+  display_name: Thu Hồi Tin Nhắn Nhầm Nhóm
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0017
+  display_name: Miếng Thịt Gà Cuối Cùng
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 v1.0 (giữ nguyên permanent ID).
+- id: CL-IDEA-0018
+  display_name: Chiếc Ghế Giữ Chỗ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0019
+  display_name: Gói Nhỏ Nhất Bao Nhiêu
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0020
+  display_name: Tự Sửa Vòi Nước
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0021
+  display_name: Thùng Lọ Thủy Tinh
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0022
+  display_name: Chiến Thuật Ăn Buffet
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0023
+  display_name: Màu Sơn Cổng Nhà Đối Diện
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0024
+  display_name: Đánh Giá Năm Sao Lấy Trà Đá
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0025
+  display_name: Thùng Hàng Khuyến Mãi
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0026
+  display_name: Cỡ Chữ Điện Thoại
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0027
+  display_name: Đoán Giá Chiếc Áo Mới
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0028
+  display_name: Quạt Phun Sương Hàng Cũ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0029
+  display_name: Thi Nhịn Xem Điện Thoại
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Kho 30 ý tưởng P3 (INTERNAL_CHECKED_ONLY)
+- id: CL-IDEA-0030
+  display_name: Hỏi Lãi Suất Một Tỷ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 01-creative-dna/BRAND_IDENTITY.md
+  - 02-universe/characters/CHARACTER_OVERVIEW.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_30.yaml
+  checksum: null
+  notes: Top 10 (EXTERNAL_CHECKED_METADATA_ONLY)
+- id: CL-IDEA-0031
+  display_name: Miếng Ngon Gắp Cho Con
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 5 đề xuất sang P4 (OBS-01)
+- id: CL-IDEA-0032
+  display_name: Bát Nước Mắm Chung
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-02)
+- id: CL-IDEA-0033
+  display_name: Chuyên Gia Thời Sự Mất Canh
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 10 V2 (OBS-03)
+- id: CL-IDEA-0034
+  display_name: Bảo Hành Cái Vỏ Hộp
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-05)
+- id: CL-IDEA-0035
+  display_name: Đội Hình Dép Thẳng Hàng
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-06)
+- id: CL-IDEA-0036
+  display_name: Soi Đèn Pin Tìm Điện Thoại
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-07)
+- id: CL-IDEA-0037
+  display_name: Tưới Cây Hứng Ké
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 5 đề xuất sang P4 (OBS-09)
+- id: CL-IDEA-0038
+  display_name: Bốn Lần Thôi Chị Về Đây
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-10)
+- id: CL-IDEA-0039
+  display_name: Quét Mãi Một Chiếc Lá
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 10 V2 (OBS-11)
+- id: CL-IDEA-0040
+  display_name: Bản Bàn Giao Trông Nhà
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-12)
+- id: CL-IDEA-0041
+  display_name: Mật Thư Hai Mươi Nghìn
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 5 đề xuất sang P4 (OBS-13)
+- id: CL-IDEA-0042
+  display_name: Cuộn Băng Dính Đen Vạn Năng
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-16)
+- id: CL-IDEA-0043
+  display_name: Chuyên Gia Dạy Vợ Đầu Ngõ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-17)
+- id: CL-IDEA-0044
+  display_name: Tối Nay Ăn Gì Cũng Được
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-18)
+- id: CL-IDEA-0045
+  display_name: Cần Câu Một Trăm Nghìn
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 5 đề xuất sang P4 (OBS-20)
+- id: CL-IDEA-0046
+  display_name: Mắt Dán Kim Cân
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 10 V2 (OBS-21)
+- id: CL-IDEA-0047
+  display_name: Quay Lưng Đi Chậm
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-22)
+- id: CL-IDEA-0048
+  display_name: Chọn Mười Quả Lấy Quả Đầu
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-23)
+- id: CL-IDEA-0049
+  display_name: Để Anh Đi Một Vòng
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-24)
+- id: CL-IDEA-0050
+  display_name: Sáu Đôi Đũa Trên Không
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-25)
+- id: CL-IDEA-0051
+  display_name: Phong Bì Quên Ghi Tên
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-26)
+- id: CL-IDEA-0052
+  display_name: Khách Nhiệt Tình Hơn Chủ Nhà
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-27)
+- id: CL-IDEA-0053
+  display_name: Quyển Vở Lộn Ngược
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Top 10 V2 (OBS-29)
+- id: CL-IDEA-0054
+  display_name: Quỹ Lớp Chuyển Khoản
+  series_id: CL-SER-001
+  arc_id: CL-ARC-002
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-30)
+- id: CL-IDEA-0055
+  display_name: Cô Giáo Ra Sai Đề
+  series_id: CL-SER-001
+  arc_id: CL-ARC-004
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-31)
+- id: CL-IDEA-0056
+  display_name: Bàn Tay Che Cột Điểm
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-32)
+- id: CL-IDEA-0057
+  display_name: Đừng Xem Điện Thoại Nữa
+  series_id: CL-SER-001
+  arc_id: CL-ARC-003
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-33)
+- id: CL-IDEA-0058
+  display_name: Quay Phim Mười Giây Đóng Băng
+  series_id: CL-SER-001
+  arc_id: CL-ARC-005
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-35)
+- id: CL-IDEA-0059
+  display_name: Không Cần Quà Nhưng Hỏi Chỗ Mua
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-37)
+- id: CL-IDEA-0060
+  display_name: Vũ Điệu Nhường Lối Đầu Ngõ
+  series_id: CL-SER-001
+  arc_id: CL-ARC-001
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  source: PROPOSED
+  created_date: '2026-12-17'
+  updated_date: '2026-12-17'
+  dependencies:
+  - 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  approval_evidence: null
+  usage_rights: INTERNAL_IP_OWNER
+  file_location: 03-story-engine/ideas/IDEA_CARDS_P3_1.yaml
+  checksum: null
+  notes: P3.1 Kho 30 ý tưởng mới (OBS-39)

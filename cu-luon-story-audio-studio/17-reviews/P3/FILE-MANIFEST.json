@@ -1,0 +1,1075 @@
+{
+  "schema_version": "1.0",
+  "package_name": "CLSA-P3-REVIEW-v1.1.zip",
+  "phase": "P3",
+  "generated_at": "2026-12-17T15:10:34Z",
+  "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
+  "total_files": 213,
+  "files": [
+    {
+      "relative_path": ".env.example",
+      "size_bytes": 377,
+      "sha256": "371e7cdba7171b5f5fd2131bd1d6fdfbc57cc77e342f1945a693c95e8120c39a"
+    },
+    {
+      "relative_path": ".gitignore",
+      "size_bytes": 537,
+      "sha256": "c0123d645f358df972e78b09412d79126620681588cf52a41e43b3b8c879818f"
+    },
+    {
+      "relative_path": "AGENTS.md",
+      "size_bytes": 5348,
+      "sha256": "21492ef6353d9e7f9ad7dd0ee5435ff96f9b5c7f60c909f62fe40a764d919c10"
+    },
+    {
+      "relative_path": "CHANGELOG.md",
+      "size_bytes": 21047,
+      "sha256": "1f68f7c73acd36ea38d54b88658169a0c0b4abade0ca2f630e8d76622cf5f87f"
+    },
+    {
+      "relative_path": "PROJECT_STATUS.yaml",
+      "size_bytes": 5946,
+      "sha256": "37e8ae0836918fc82bcd41e7c712ca29427884502286930fabd3a43c6638ea59"
+    },
+    {
+      "relative_path": "README.md",
+      "size_bytes": 5232,
+      "sha256": "51584e87f0f6c8387be35c3e4c577e3d03d037ab628940ed5b2c351928491cc6"
+    },
+    {
+      "relative_path": "00-governance/APPROVAL_POLICY.md",
+      "size_bytes": 5511,
+      "sha256": "55163ffa0ef5ab92e0f86b9a76eb786b4e27ba1b03bf7c2fe3d562bc185e60bb"
+    },
+    {
+      "relative_path": "00-governance/ARCHITECTURE.md",
+      "size_bytes": 13289,
+      "sha256": "2c78d6d83db37ed2499bb480549e3dedf233afd3ef5ac038421fefb64fa97d66"
+    },
+    {
+      "relative_path": "00-governance/CHANGE_POLICY.md",
+      "size_bytes": 3200,
+      "sha256": "eedf4cac3626097c27e3e9b366b321b50cc3119e36a8753750df63515048d00e"
+    },
+    {
+      "relative_path": "00-governance/CREATIVE_FEEDBACK_LOOP.md",
+      "size_bytes": 5786,
+      "sha256": "902805d29f31d767cd618da1a24e1c2d419e7e636f6dcb689b9abfe7cc2ae500"
+    },
+    {
+      "relative_path": "00-governance/DECISION_LOG.md",
+      "size_bytes": 13369,
+      "sha256": "ae0f03f8b48633df29715487fb7a4b873a145529c468fbf6a6ca92a667b73b4f"
+    },
+    {
+      "relative_path": "00-governance/NAMING_VERSIONING.md",
+      "size_bytes": 6256,
+      "sha256": "00e946a3fc2f62ca4fe8a1cef371103ff759e4a765f7b96e98a2c3ac0c7b887e"
+    },
+    {
+      "relative_path": "00-governance/PROJECT_CHARTER.md",
+      "size_bytes": 4311,
+      "sha256": "6507e965f93f811d381afa5145f8022a0156979fa23ae556912d6d3a75ec4041"
+    },
+    {
+      "relative_path": "00-governance/README.md",
+      "size_bytes": 1547,
+      "sha256": "380dc053938666935d73f3abd837ca327e5216bc0f034eab301a16400d8b65fe"
+    },
+    {
+      "relative_path": "00-governance/RISK_REGISTER.md",
+      "size_bytes": 6383,
+      "sha256": "915bd7d058833dc88ebf2608c654af29a90fc2dc30dce0ad89de00210d8056bd"
+    },
+    {
+      "relative_path": "00-governance/ROADMAP.md",
+      "size_bytes": 18012,
+      "sha256": "e2dd9fa596591933d570225bbded2c849e3d1e4e878ad104cc711c385fdcfe5a"
+    },
+    {
+      "relative_path": "00-governance/SOURCE_AUDIT.md",
+      "size_bytes": 12327,
+      "sha256": "b2f36ea0434f8ae50631d7298a15879b391913b91a9c6ca99b37cf47bd291cc0"
+    },
+    {
+      "relative_path": "00-governance/SOURCE_OF_TRUTH.md",
+      "size_bytes": 5769,
+      "sha256": "abfb46a33b4901377a3404cd8dd3acb3b86ff8e2b223cf7b70a0a28f7e99e775"
+    },
+    {
+      "relative_path": "01-creative-dna/ANTI_AI_SLOP.md",
+      "size_bytes": 11870,
+      "sha256": "eeeadd5acd73da359d0a45b96ad6955f49c01dacba5317a2f2060493366e6b0a"
+    },
+    {
+      "relative_path": "01-creative-dna/AUDIENCE_PROFILE.md",
+      "size_bytes": 7121,
+      "sha256": "3502ef8251e7ae20f64c3f4a8134e6df5eb1ea879f7ef0111e73d93a3e11929e"
+    },
+    {
+      "relative_path": "01-creative-dna/BRAND_IDENTITY.md",
+      "size_bytes": 10401,
+      "sha256": "351cedbc4309ee38ad1175aa2398fc9256a9a245a74a7727dfcc91ceb3316efd"
+    },
+    {
+      "relative_path": "01-creative-dna/COMEDY_DNA.md",
+      "size_bytes": 23823,
+      "sha256": "c73c0b1fabf7640dfc8c5ee82732870598bc998274bbfac3c72913bf494b3437"
+    },
+    {
+      "relative_path": "01-creative-dna/CONTENT_PILLARS.md",
+      "size_bytes": 7763,
+      "sha256": "23364d464c024d979f0802c35afe0d84a2c3209be61d2a84331ad548fad3701a"
+    },
+    {
+      "relative_path": "01-creative-dna/CREATIVE_BASELINE.md",
+      "size_bytes": 3189,
+      "sha256": "d2452bca499539c6ddd27e464ef1f77272b5421f331d4bb8cc62b02ba9c57715"
+    },
+    {
+      "relative_path": "01-creative-dna/DIALOGUE_STYLE_GUIDE.md",
+      "size_bytes": 23589,
+      "sha256": "e4a18f352a17e55a1ec2b663cb68989944b0e6bdf526f80dd6dc5a1f038596f0"
+    },
+    {
+      "relative_path": "01-creative-dna/HISTORICAL_LESSONS.md",
+      "size_bytes": 10981,
+      "sha256": "2dddbc27d0c7fa4ff5c21e778f823417c6b8fc36bb86b45b3b8ed440bf01f49d"
+    },
+    {
+      "relative_path": "01-creative-dna/README.md",
+      "size_bytes": 2239,
+      "sha256": "601de8c940c29b9075446bbcd01b5085201bad78ed44812e62a4d5f9720840eb"
+    },
+    {
+      "relative_path": "01-creative-dna/STORYTELLING_PRINCIPLES.md",
+      "size_bytes": 10860,
+      "sha256": "11884834a3169ca03dd1c0bb67969be43e1183df4f152dd31b5b90b0d4c7420c"
+    },
+    {
+      "relative_path": "01-creative-dna/calibration/A_HOOK_PAIRS.md",
+      "size_bytes": 4839,
+      "sha256": "a34e651e7508642bc8a5ea36b5aec5b3b186f3129f11d4cf98fc81c614f67e77"
+    },
+    {
+      "relative_path": "01-creative-dna/calibration/B_PINGPONG_PAIRS.md",
+      "size_bytes": 6603,
+      "sha256": "fc6e19e4278262535162b8df5395f6ea6ad0a19cbf2928e8ffa0c6d9f2da4b06"
+    },
+    {
+      "relative_path": "01-creative-dna/calibration/C_PUNCHLINE_PAIRS.md",
+      "size_bytes": 5324,
+      "sha256": "46d24f5d5896f92281e2dc8c2fb3c2c4a8740d7ebe2c7e8cd8968200e747cfa7"
+    },
+    {
+      "relative_path": "01-creative-dna/calibration/D_SITUATION_VARIATIONS.md",
+      "size_bytes": 6472,
+      "sha256": "98ea906f3cdc01831d4aa58dbd5a9690520842d9c5b50d32344cd7f38b760f5f"
+    },
+    {
+      "relative_path": "01-creative-dna/calibration/E_CHARACTER_VOICE_CONTRAST.md",
+      "size_bytes": 4224,
+      "sha256": "43deff98b9b1845d928513078515bb40e15463e2727df40963a9777d01f5d7a5"
+    },
+    {
+      "relative_path": "01-creative-dna/calibration/F_MICRO_STORIES.md",
+      "size_bytes": 28627,
+      "sha256": "e6c82982467876f33473bcf9ee78fb4558361dfc4ee7d3c61653186b217d2588"
+    },
+    {
+      "relative_path": "01-creative-dna/calibration/README.md",
+      "size_bytes": 2358,
+      "sha256": "375d753f04d6416f0f99bee6ba2d449caf19d29fc94d7f6dff77e35535f977f8"
+    },
+    {
+      "relative_path": "02-universe/README.md",
+      "size_bytes": 3339,
+      "sha256": "3e8cb59b5c332eb75a9f83bc296c06945a9bee8e1b807c3c88fca84366df8218"
+    },
+    {
+      "relative_path": "02-universe/characters/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "02-universe/characters/CHARACTER_OVERVIEW.md",
+      "size_bytes": 5086,
+      "sha256": "1945563c2214eca75b51a9a5632451154a763f03a5cc18439e5bc32ea55d892a"
+    },
+    {
+      "relative_path": "02-universe/characters/CL-CHR-001_cu_luon.md",
+      "size_bytes": 13996,
+      "sha256": "3ad3686a9ae067d76a8d405fc1067dea2221b729d23d8608a9d21b3f887a09ac"
+    },
+    {
+      "relative_path": "02-universe/characters/CL-CHR-002_bo_le.md",
+      "size_bytes": 13696,
+      "sha256": "2f325b4306fc8bdadf27e70b8a0791c107e3fa3415d7e6023587798a7d9842ee"
+    },
+    {
+      "relative_path": "02-universe/characters/CL-CHR-003_me_le.md",
+      "size_bytes": 13059,
+      "sha256": "2f1e2807f689e39b8352d541af5934ccf3e364466d30a99da55be21b10c18ad9"
+    },
+    {
+      "relative_path": "02-universe/characters/CL-CHR-004_bac_tam.md",
+      "size_bytes": 13255,
+      "sha256": "405c649d36692be592f281e8eb623fc40c8ddc279d87ac0719d1c2f6bea667fc"
+    },
+    {
+      "relative_path": "02-universe/characters/CL-CHR-005_ong_noi.md",
+      "size_bytes": 12708,
+      "sha256": "59388f3c6494b8a2e41a9a4b50d65758cff10ce1fc902d646070d8613b189f58"
+    },
+    {
+      "relative_path": "02-universe/characters/CL-CHR-006_ba_hang_xom.md",
+      "size_bytes": 11850,
+      "sha256": "5f06cb81535bf5b10b585888285d501933dd9173e9adb78c069893efd1843cb6"
+    },
+    {
+      "relative_path": "02-universe/characters/CL-CHR-007_nhan_vien.md",
+      "size_bytes": 14830,
+      "sha256": "276a99d9fb222c71e898e5fb85ec56dfc1f54ca83c63ceeafa0080c20b5b618c"
+    },
+    {
+      "relative_path": "02-universe/continuity/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "02-universe/continuity/CHILD_CHARACTER_PROTECTION.md",
+      "size_bytes": 3642,
+      "sha256": "9ec22c1d5f8f7843ef3a736f68d693f19807554cfdf4f5b4082b927da2106896"
+    },
+    {
+      "relative_path": "02-universe/continuity/CONTINUITY_RULES.md",
+      "size_bytes": 8447,
+      "sha256": "22e5fcc99c46d7c0b7ff869379bb1d8e1db496a384dd63c45234085c9f079ccf"
+    },
+    {
+      "relative_path": "02-universe/locations/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "02-universe/locations/LOCATIONS_BIBLE.md",
+      "size_bytes": 13522,
+      "sha256": "169a080af895ce5104d62b7819220ec833b44f821819de61bcd41f7865ee604e"
+    },
+    {
+      "relative_path": "02-universe/relationships/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "02-universe/relationships/PRIORITY_PAIRS_DIALOGUES.md",
+      "size_bytes": 11260,
+      "sha256": "dfb25977baab621dec512ab9d77e702b57ebe28403708e371459381e403244a7"
+    },
+    {
+      "relative_path": "02-universe/relationships/RELATIONSHIP_MATRIX.md",
+      "size_bytes": 32954,
+      "sha256": "b60c56e5ffbc4ca9577524f04383c074541274447883e7cdac42a8aa69512245"
+    },
+    {
+      "relative_path": "03-story-engine/README.md",
+      "size_bytes": 4371,
+      "sha256": "3e26037b2b8f38d5b77a7873cc26d68099bf783dfbae2be3a41d85b91aea8de5"
+    },
+    {
+      "relative_path": "03-story-engine/archive/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/archive/REJECTED_PREMISES.md",
+      "size_bytes": 4167,
+      "sha256": "36b4f18a2697d27095edc4929ac15aafb713188213dcaa2bcfddccda50a66ea2"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/IDEA_CARDS_30.md",
+      "size_bytes": 6235,
+      "sha256": "544dc140eb882c85d581cdd9fec197b034d4632f27772d7f131eb23807153f51"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/IDEA_CARDS_30.yaml",
+      "size_bytes": 59861,
+      "sha256": "235332ef434dcc8962f169dfd6d30a53a7dd41e0be81a6805afcfe0dabdd2446"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/IDEA_CARDS_P3_1.yaml",
+      "size_bytes": 57624,
+      "sha256": "3a5a630e86dc10b9d18358c86be01563d839729e8babcb6f48c0c9f86fd9538f"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/IDEA_GENERATION_METHOD.md",
+      "size_bytes": 5532,
+      "sha256": "901a7d89a0ca2645efb7f961e7732cd6e60a492e1e9d06ea39ff3b4c0ca34463"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/P3.1-NEW-PREMISES.md",
+      "size_bytes": 48963,
+      "sha256": "7ece785760ea138a569a6ae317a38936f0631834bb4d4ccfb7c184c8f5c3e2cf"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/RAW_PREMISES_60.md",
+      "size_bytes": 15767,
+      "sha256": "b2b75dc611e6aee1a4832d7763aae1292a4929a05f2628ace51b687e2f882be2"
+    },
+    {
+      "relative_path": "03-story-engine/originality/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/originality/ORIGINALITY_ENGINE.md",
+      "size_bytes": 6613,
+      "sha256": "c3c0c358857a83a80f7de221ba8d01834d2918eb20877d9c467e3c4c982ecc5d"
+    },
+    {
+      "relative_path": "03-story-engine/originality/SERIES_VARIETY_ENGINE.md",
+      "size_bytes": 3460,
+      "sha256": "6f5f97d283596f65fb2c731c17ffedc06ea48ab4b4ea75fd2da181d96884efd0"
+    },
+    {
+      "relative_path": "03-story-engine/originality/TARGETED_TESTS_RESULTS.md",
+      "size_bytes": 7341,
+      "sha256": "cf55eb233444f6b4cbce2ffc61de401180dd362e6952cfb14fc8285e800b0893"
+    },
+    {
+      "relative_path": "03-story-engine/research/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/research/KEYWORD_LIBRARY.md",
+      "size_bytes": 9732,
+      "sha256": "754064fe24dfbb24cca6acc3b11fe957ade9883a40dfbb258d704ca58f0cb4e8"
+    },
+    {
+      "relative_path": "03-story-engine/research/MARKET_AND_COMPETITOR_DATA.md",
+      "size_bytes": 17938,
+      "sha256": "8ceed60b4c30b5f453518668a4745a6f90042f7a53a8287093ed7682c4348698"
+    },
+    {
+      "relative_path": "03-story-engine/research/MARKET_RESEARCH_SOP.md",
+      "size_bytes": 3746,
+      "sha256": "2664eb251403b600241b6edfa413e70348094c01d72c4db64a342c3359dd354c"
+    },
+    {
+      "relative_path": "03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md",
+      "size_bytes": 6922,
+      "sha256": "849c8cd01d939d0fed9b50b175b03f26449f3a69237d47e12a373757b6834baf"
+    },
+    {
+      "relative_path": "03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md",
+      "size_bytes": 37981,
+      "sha256": "52e880f432c001fe812aa6d7bd8a62c4f54d343a992b8f97fcd08741b7413d80"
+    },
+    {
+      "relative_path": "03-story-engine/trends/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/trends/TREND_MANAGEMENT_SYSTEM.md",
+      "size_bytes": 6494,
+      "sha256": "b9bd7795b2ecf0ccdc416b8d9a26b22878a6b7150a495b7dbf6b49d9bbb7ccd4"
+    },
+    {
+      "relative_path": "04-script-studio/README.md",
+      "size_bytes": 1570,
+      "sha256": "4cf9ec7a4eb07273997a4a194f23fb446aa2a0c151ab737e0c8d1d66af34aff5"
+    },
+    {
+      "relative_path": "04-script-studio/dialogue/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/hooks/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/rules/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/structures/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/twists/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/verification/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/README.md",
+      "size_bytes": 1458,
+      "sha256": "92e5f29c4c3f7d873c6a4c0a74f3c95ac30a4c010c2b45c35d0e2280367628d6"
+    },
+    {
+      "relative_path": "05-voice-studio/casting/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/emotions/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/profiles/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/pronunciation/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/references/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/README.md",
+      "size_bytes": 1274,
+      "sha256": "6dceed2d47690ed682ed096874d4256e6357380e85d7fb1c2e12d4495eabdc2c"
+    },
+    {
+      "relative_path": "06-music-studio/identity/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/library/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/licenses/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/themes/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/README.md",
+      "size_bytes": 1155,
+      "sha256": "5daf4144c2bc1acb8c39f1417199b49ccae504b33f384537de24fc2c3bb180c6"
+    },
+    {
+      "relative_path": "07-sfx-studio/ambience/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/comedy/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/foley/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/licenses/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/reactions/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/transitions/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/README.md",
+      "size_bytes": 1343,
+      "sha256": "db2ccb2bb546101537549febd94fd1a4571b60eea836c6941688bc8d526b957a"
+    },
+    {
+      "relative_path": "08-audio-production/mastering/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/mixing/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/presets/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/timing/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/README.md",
+      "size_bytes": 1499,
+      "sha256": "9537ddfc7df7b607c516e78a2eb39a66025b771381d04f895e3b2002a68b5eeb"
+    },
+    {
+      "relative_path": "09-episodes/archived/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/completed/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/development/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/production/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/README.md",
+      "size_bytes": 1438,
+      "sha256": "1b4684f69c5af58d888da256d196638da93641b8a9f38d0148d28ba9a7fc20d0"
+    },
+    {
+      "relative_path": "10-quality-assurance/checklists/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/regression/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/reports/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/standards/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "11-handoff/README.md",
+      "size_bytes": 1564,
+      "sha256": "9960a00e458edbc5e4d8ac24b4b57e4fdc1e8e1cad7375164c25e1e45483fce8"
+    },
+    {
+      "relative_path": "11-handoff/contracts/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "11-handoff/manifests/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "11-handoff/packages/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "12-analytics/README.md",
+      "size_bytes": 1841,
+      "sha256": "1815a0b301a832a5097148e3acc19f5d45960da8b344f62b6904ac1558f58ba0"
+    },
+    {
+      "relative_path": "12-analytics/experiments/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "12-analytics/historical-baseline/BASELINE-COMPARISON.md",
+      "size_bytes": 4925,
+      "sha256": "2508b54eb1e8bcdd9a352ec96758817b051ed527b6af3bd329bccd74359a65fd"
+    },
+    {
+      "relative_path": "12-analytics/historical-baseline/BUA-BANK-50K.md",
+      "size_bytes": 3954,
+      "sha256": "cd0feca6caecbb827bd49c85ce0ff6127fff88d90f5c411f88711014e5ec41a8"
+    },
+    {
+      "relative_path": "12-analytics/historical-baseline/THAY-LANG-BAC-TAM.md",
+      "size_bytes": 3428,
+      "sha256": "a384dbeb7d74b1a1c18cf36fb7a7bb6135cfafc9f755e85ed8de483a8b553347"
+    },
+    {
+      "relative_path": "12-analytics/insights/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "12-analytics/performance/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "13-registry/README.md",
+      "size_bytes": 1926,
+      "sha256": "1ffdec707afd3a1fd9c8a3f7f0e4192c66d827be25675ca2d60fae615a56c7eb"
+    },
+    {
+      "relative_path": "13-registry/characters.yaml",
+      "size_bytes": 9795,
+      "sha256": "946de98850f8e01fd5f7c338c107d83cc5095f1fae34f46d41cfd918977969b9"
+    },
+    {
+      "relative_path": "13-registry/episodes.yaml",
+      "size_bytes": 402,
+      "sha256": "a0d80594ebe81d03ffe428deb46ebe50222944dc73a4ac4afeac3df75628d3be"
+    },
+    {
+      "relative_path": "13-registry/ideas.yaml",
+      "size_bytes": 32501,
+      "sha256": "59d169fea0ba3c49b0c809afe21806642527685284a4ca6ad73a6b41f040609f"
+    },
+    {
+      "relative_path": "13-registry/music.yaml",
+      "size_bytes": 433,
+      "sha256": "318d17b95ac7c77637923dd812fc850671a46c50b451e971f01801ad4c21721e"
+    },
+    {
+      "relative_path": "13-registry/series.yaml",
+      "size_bytes": 4255,
+      "sha256": "cf0d1e9b5fc281279eb26242210b941a61cb8c76d78e4fccb864b16ee7717344"
+    },
+    {
+      "relative_path": "13-registry/sfx.yaml",
+      "size_bytes": 399,
+      "sha256": "c0e15122a7184a6352c032877fed79b900d59ca8a7a37f6e8128c6c3f58bf4af"
+    },
+    {
+      "relative_path": "13-registry/voices.yaml",
+      "size_bytes": 470,
+      "sha256": "e50b31b93eee254cde9ec9700e4974bcef189377f670039a6f6ccd342caf054c"
+    },
+    {
+      "relative_path": "14-schemas/README.md",
+      "size_bytes": 1400,
+      "sha256": "dbac026c080441c9f419ad49960b99a7386b5fece214b49122016db7a8f6b6ad"
+    },
+    {
+      "relative_path": "14-schemas/file-manifest.schema.json",
+      "size_bytes": 1381,
+      "sha256": "40b2ac9c5a9b469571d0993cf67e1824ebefb4c80e993606065663a43f25766c"
+    },
+    {
+      "relative_path": "14-schemas/registry-entry-base.schema.json",
+      "size_bytes": 1803,
+      "sha256": "03ed4a1ed2fa8d32320a76e900f04f86bc594a5491e030f8b67bd1aefe3d85e2"
+    },
+    {
+      "relative_path": "15-templates/CHANGE_REQUEST_TEMPLATE.md",
+      "size_bytes": 1738,
+      "sha256": "640a3df9fac96ecff4cf3e504b977f94f1e550bc530b6eeafd2ba9939e7c5eb0"
+    },
+    {
+      "relative_path": "15-templates/README.md",
+      "size_bytes": 1128,
+      "sha256": "41a8fd240a18553c2b4a8176c35e7919a4cda9f01f84a1aeaa5370edb45548e6"
+    },
+    {
+      "relative_path": "16-tools/README.md",
+      "size_bytes": 1881,
+      "sha256": "790eb55800aa929dfdf5bf5645a686b8c532792c582604e3252f1b535da585cc"
+    },
+    {
+      "relative_path": "16-tools/build_review_package.py",
+      "size_bytes": 17812,
+      "sha256": "611d1020afee18f3a58d88d999ecde19c0cc0771ba1c3d9824a6102fa89a42a2"
+    },
+    {
+      "relative_path": "16-tools/requirements.txt",
+      "size_bytes": 152,
+      "sha256": "4154a09251588e8c78162fe320fb12eb26ebf3c5d0146fb3fe727187c6d389ef"
+    },
+    {
+      "relative_path": "16-tools/story_engine_checks.py",
+      "size_bytes": 29164,
+      "sha256": "d0e0cc69d5fd3b639d79df106afa32634ca668cddca5853b4679d03a64e5e05c"
+    },
+    {
+      "relative_path": "16-tools/test_validation_regression.py",
+      "size_bytes": 17947,
+      "sha256": "a68d62dd969be956e8c428ad2ce61f85b6c2fa1e3735567394194269ba5e1664"
+    },
+    {
+      "relative_path": "16-tools/validate_workspace.py",
+      "size_bytes": 78060,
+      "sha256": "139cc6fd3ac2b47a5a0a8831698e6777e97f4a49324ef902b5a878776bfcc44b"
+    },
+    {
+      "relative_path": "17-reviews/README.md",
+      "size_bytes": 1552,
+      "sha256": "2e262f523b7ef447e4a66b45826261a1187724dcc45c82c9fa27fd2dfc27fbc6"
+    },
+    {
+      "relative_path": "17-reviews/P0/EXECUTIVE-SUMMARY.md",
+      "size_bytes": 3533,
+      "sha256": "86f278b36b70a4a13f859c050410b8bd1bbc58aff60d5654a51a3b6b63b424f5"
+    },
+    {
+      "relative_path": "17-reviews/P0/FILE-MANIFEST.json",
+      "size_bytes": 20127,
+      "sha256": "5fcd89299cc6992ef254d8e2727c7b27aed13232d0e50f9c073c1637dfba093c"
+    },
+    {
+      "relative_path": "17-reviews/P0/KNOWN-ISSUES.md",
+      "size_bytes": 2886,
+      "sha256": "a07f3d5bf86ddb7619da19c17abfe97141dd24ed3f3d57eb047c02372f55d38f"
+    },
+    {
+      "relative_path": "17-reviews/P0/OPEN-QUESTIONS.md",
+      "size_bytes": 2238,
+      "sha256": "7fb9ab36cc77d752224460a58eaebbd1bd6675bf0faca61dcb40ce1266ca34dc"
+    },
+    {
+      "relative_path": "17-reviews/P0/P0-QA-REPORT.md",
+      "size_bytes": 15613,
+      "sha256": "9d67ba55822c373c146baaeb7d2e62eeb7391ef72e6968203ebc83e65a070e07"
+    },
+    {
+      "relative_path": "17-reviews/P0/P0.1-REWORK-REPORT.md",
+      "size_bytes": 6629,
+      "sha256": "d44f3f3075020f4fb55d1e68e4d088ea335e53259bf2680cfddfb43ab16ac979"
+    },
+    {
+      "relative_path": "17-reviews/P0/P0.2-PATCH-REPORT.md",
+      "size_bytes": 3770,
+      "sha256": "793d155480b0f5114457e9f66a2e3149aabdf9f15ecb7302db0eca87eb636d5b"
+    },
+    {
+      "relative_path": "17-reviews/P0/REGRESSION-TEST-RESULTS.md",
+      "size_bytes": 5449,
+      "sha256": "0bd88de137ea882b4e983cd53c78119946be75e2ebaa0fbd53fb234a2c55a8da"
+    },
+    {
+      "relative_path": "17-reviews/P0/REQUIREMENTS-TRACEABILITY.md",
+      "size_bytes": 7833,
+      "sha256": "e311daa32052a503e083bd69fb26119512b57c7a9f069f6916d8163b913ed044"
+    },
+    {
+      "relative_path": "17-reviews/P0/REVIEW-INDEX.md",
+      "size_bytes": 3266,
+      "sha256": "b95b18dbffef5b9bcdaf522a24a6541412b170a6c4c49a967cbaf02b00caa829"
+    },
+    {
+      "relative_path": "17-reviews/P0/VALIDATION-RESULTS.txt",
+      "size_bytes": 1914,
+      "sha256": "398efac4cfa1a562fbfaad00d19c180ac88ba47f578a385cfa6e05047c156d68"
+    },
+    {
+      "relative_path": "17-reviews/P1/COMMON-SENSE-EVIDENCE.md",
+      "size_bytes": 21987,
+      "sha256": "d50f3c69be45315aa6f8ce89fded8c5fd38a99f77e053eea39cf7e9b1136a49e"
+    },
+    {
+      "relative_path": "17-reviews/P1/CREATIVE-BLIND-TEST-V2.md",
+      "size_bytes": 13217,
+      "sha256": "ec8cccc8c13f5152dc0fb633d3052788af80b2860dce1ca0987bb28c40576a21"
+    },
+    {
+      "relative_path": "17-reviews/P1/CREATIVE-BLIND-TEST.md",
+      "size_bytes": 6016,
+      "sha256": "fd3ee2e26ce1ef3a25818a9c7f5a25b5868025987805e74f417ebe53e23bd411"
+    },
+    {
+      "relative_path": "17-reviews/P1/CREATIVE-CALIBRATION-REVIEW.md",
+      "size_bytes": 5496,
+      "sha256": "641e46587e2750a9b12d80da99ed5d8e1aaad99addd081d28e965e636bb69d88"
+    },
+    {
+      "relative_path": "17-reviews/P1/CREATIVE-STRESS-TEST-REPORT.md",
+      "size_bytes": 14491,
+      "sha256": "b11852033536584c7eeb995a641e1c5ca5d6e9ab277678f189a0a4f9959efdf9"
+    },
+    {
+      "relative_path": "17-reviews/P1/DIALOGUE-BEFORE-AFTER.md",
+      "size_bytes": 4402,
+      "sha256": "fc90c1408988435d1d354016964b158614e8ee9a93c3ca57756d352cb53e1151"
+    },
+    {
+      "relative_path": "17-reviews/P1/EXECUTIVE-SUMMARY.md",
+      "size_bytes": 3451,
+      "sha256": "6c5c16c6f926b26611b5ac1127ae9bfbff1055ef4aa17f95ac1aad44c0dfc95c"
+    },
+    {
+      "relative_path": "17-reviews/P1/FILE-MANIFEST.json",
+      "size_bytes": 26309,
+      "sha256": "e800b0204c545349aee6352daf909dfc6ef06621047fc039892963d1f34bbc9e"
+    },
+    {
+      "relative_path": "17-reviews/P1/KNOWN-ISSUES.md",
+      "size_bytes": 3807,
+      "sha256": "f7674ef3c24760b3a22a020d73e6b1a847d152d4c47905fbb72525739171c455"
+    },
+    {
+      "relative_path": "17-reviews/P1/OPEN-QUESTIONS.md",
+      "size_bytes": 1918,
+      "sha256": "94fb66744c7fff212f83542b8c990f83435b5842010ffa2e7f126b8f026c4760"
+    },
+    {
+      "relative_path": "17-reviews/P1/P1-QA-REPORT.md",
+      "size_bytes": 12001,
+      "sha256": "d0e93d03a6fc8433701851702d87d99b30e0dd93d6e980e299568cda31beeeac"
+    },
+    {
+      "relative_path": "17-reviews/P1/P1.1-REWORK-REPORT.md",
+      "size_bytes": 5378,
+      "sha256": "2770b45d3f2f1c5927f1e04da96adce3b93af8032240e56ece8afc08e684f8aa"
+    },
+    {
+      "relative_path": "17-reviews/P1/P1.2-REWORK-REPORT.md",
+      "size_bytes": 5522,
+      "sha256": "71e03db5c6ab1de6834bcf9f699e92c5d5ad9f003fefd0d2b9fcc312c3baed2a"
+    },
+    {
+      "relative_path": "17-reviews/P1/PRODUCER-READ-FIRST.md",
+      "size_bytes": 8231,
+      "sha256": "2a347b2b695627d8a986a8e6b172a785756f22f78e68aba1b5edf2485a4ffaef"
+    },
+    {
+      "relative_path": "17-reviews/P1/REQUIREMENTS-TRACEABILITY.md",
+      "size_bytes": 5381,
+      "sha256": "e89d931da9ba2545b9f98dabd6ab89bafefddef360210f486e39431aaa08ce0c"
+    },
+    {
+      "relative_path": "17-reviews/P1/REVIEW-INDEX.md",
+      "size_bytes": 3647,
+      "sha256": "01927ba4b72293b4e9fd0e5d2f39b3333624e94f2b54120d998abe4d25eea3f8"
+    },
+    {
+      "relative_path": "17-reviews/P1/TIMING-ESTIMATES.md",
+      "size_bytes": 12084,
+      "sha256": "2ccd8ba95f467964697fc04181d49d791a3ba16d7e367a461836c14d4d021d5b"
+    },
+    {
+      "relative_path": "17-reviews/P1/VALIDATION-RESULTS.txt",
+      "size_bytes": 2635,
+      "sha256": "7a3285a1fa55dff1dbdb8a347a0d0027a8c1a5093dfe0002cbb64c3fdeaa9f57"
+    },
+    {
+      "relative_path": "17-reviews/P2/CHARACTER-BLIND-ANSWER-KEY.md",
+      "size_bytes": 6264,
+      "sha256": "9bc40d17567f7cec7d2384b043271afe843e6b2f18ef0bdeb735d89436eb42e8"
+    },
+    {
+      "relative_path": "17-reviews/P2/CHARACTER-BLIND-TEST.md",
+      "size_bytes": 6471,
+      "sha256": "6b2bbf35ab06b21bab2cb528d0202a2bc374f21d2d70580c646aab22add4c90e"
+    },
+    {
+      "relative_path": "17-reviews/P2/CHARACTER-CONTRAST-TEST.md",
+      "size_bytes": 11891,
+      "sha256": "b041fe937baa9b6c8b2ca64181de5d31b30af1e4d9f8159bec8a4f5fef1602f9"
+    },
+    {
+      "relative_path": "17-reviews/P2/EXECUTIVE-SUMMARY.md",
+      "size_bytes": 3071,
+      "sha256": "ff1ac7336f2e191cd75ad3d633e6a80d0cbf4a0eb816245309dd4ac9ad7d7eee"
+    },
+    {
+      "relative_path": "17-reviews/P2/FILE-MANIFEST.json",
+      "size_bytes": 31240,
+      "sha256": "bc80996b63e5ee01496afee4796b28ec58d855a123a37c34ec80a5b86f9196b0"
+    },
+    {
+      "relative_path": "17-reviews/P2/KNOWN-ISSUES.md",
+      "size_bytes": 3209,
+      "sha256": "8c6014a2ad6b9d12b5d4aba26c7f1e1c3643a22cefd96d1b0db44ee2f0ac1dc5"
+    },
+    {
+      "relative_path": "17-reviews/P2/OPEN-QUESTIONS.md",
+      "size_bytes": 2476,
+      "sha256": "d0b12875e7473ce2728aa2de90c2e8b1579abade08bb430258a740044e1a6f95"
+    },
+    {
+      "relative_path": "17-reviews/P2/P2-QA-REPORT.md",
+      "size_bytes": 11774,
+      "sha256": "d9f700dd2b05e9c65e5b7cda00cb64615ca51eda60883db11d11be21f4f348de"
+    },
+    {
+      "relative_path": "17-reviews/P2/PRODUCER-READ-FIRST.md",
+      "size_bytes": 7177,
+      "sha256": "1f20630134ca175602f5e02d800ba17857db1841956d345ed77c1450d9b2ea28"
+    },
+    {
+      "relative_path": "17-reviews/P2/RELATIONSHIP-REVIEW.md",
+      "size_bytes": 4059,
+      "sha256": "70b6239c883ac8cac21d99b1e54a8dfae5d9a459a1dbfe7bb83f9c8929a4d811"
+    },
+    {
+      "relative_path": "17-reviews/P2/REQUIREMENTS-TRACEABILITY.md",
+      "size_bytes": 4694,
+      "sha256": "5852ffb1f716dfa3f6944add5e7c77cb0db6eeb5fed2a9a23d14948bab75523f"
+    },
+    {
+      "relative_path": "17-reviews/P2/REVIEW-INDEX.md",
+      "size_bytes": 3287,
+      "sha256": "d3ed44e524c0010c4319cc072cfa6c028ee78bafe2fd1c5988b76cb0b4c360da"
+    },
+    {
+      "relative_path": "17-reviews/P2/VALIDATION-RESULTS.txt",
+      "size_bytes": 2863,
+      "sha256": "b42ac1cae30d836aa80fdb885bdc09cfae75ce3f52777b54f9a4604d1b75d4ca"
+    },
+    {
+      "relative_path": "17-reviews/P3/CHARACTER-BLIND-ANSWER-KEY-V2.md",
+      "size_bytes": 5245,
+      "sha256": "599e06e35f7fba4e9eb9e9764660dc21c8753281e67abaa28ca089240913ecee"
+    },
+    {
+      "relative_path": "17-reviews/P3/CHARACTER-BLIND-TEST-V2.md",
+      "size_bytes": 5713,
+      "sha256": "c100c55bcd2fcdb633c8f27782e911c2728df5e09b412176a0e25121c106e65f"
+    },
+    {
+      "relative_path": "17-reviews/P3/COMPETITOR-EVIDENCE.md",
+      "size_bytes": 17938,
+      "sha256": "8ceed60b4c30b5f453518668a4745a6f90042f7a53a8287093ed7682c4348698"
+    },
+    {
+      "relative_path": "17-reviews/P3/CREATIVE-QUALITY-REVIEW.md",
+      "size_bytes": 17927,
+      "sha256": "9252de764c061d404ab933d1b2bbac3356adf95f633bc5c6693a07427fe4815c"
+    },
+    {
+      "relative_path": "17-reviews/P3/EXECUTIVE-SUMMARY.md",
+      "size_bytes": 3319,
+      "sha256": "e2958411ee5f760bf675a1e1b12c1d8330c5d2e3388a130f70c3ed41d233adba"
+    },
+    {
+      "relative_path": "17-reviews/P3/IDEA-BLIND-TEST-V2.md",
+      "size_bytes": 7085,
+      "sha256": "9b60d986a2886a97a7ad2b10db0bb75b06077ab01c254ac412b35c342da535ac"
+    },
+    {
+      "relative_path": "17-reviews/P3/IDEA-BLIND-TEST.md",
+      "size_bytes": 5612,
+      "sha256": "e010133b5ca8546849e8766e05612e863de3ff4005ed9ba5f87ebc0533ec4007"
+    },
+    {
+      "relative_path": "17-reviews/P3/IDEA-SELECTION-REPORT.md",
+      "size_bytes": 3772,
+      "sha256": "a40a9f4be0b60bce9d4595b5c738f09cf41ccb5debf9eadd0ae4d2282a3d965e"
+    },
+    {
+      "relative_path": "17-reviews/P3/KEYWORD-LIBRARY.md",
+      "size_bytes": 1798,
+      "sha256": "da6feedc94d6312859085a552369e40106f2495a1b7c5c9d1c6d96e7f21b0725"
+    },
+    {
+      "relative_path": "17-reviews/P3/KNOWN-ISSUES.md",
+      "size_bytes": 4000,
+      "sha256": "f05a4370622232c02af147fd4088eff603ee82a0fd767c6047e540e17460da90"
+    },
+    {
+      "relative_path": "17-reviews/P3/MARKET-RESEARCH-REPORT.md",
+      "size_bytes": 2329,
+      "sha256": "a115f7a14523a0effdb6bea58278d2f692dd88722aef6e57da3ff23144bb83a8"
+    },
+    {
+      "relative_path": "17-reviews/P3/OPEN-QUESTIONS.md",
+      "size_bytes": 1876,
+      "sha256": "6e8a53c890f78eed20c5978d4cc751ecf27e13a99470e6bc66ea38532c12fd55"
+    },
+    {
+      "relative_path": "17-reviews/P3/ORIGINALITY-EVIDENCE-RECHECK.md",
+      "size_bytes": 14297,
+      "sha256": "44cf1691bb39e46bdff80936443cca42ba0259e0c7a899b7ae90c45c28e009dc"
+    },
+    {
+      "relative_path": "17-reviews/P3/ORIGINALITY-REPORT.md",
+      "size_bytes": 1204,
+      "sha256": "df087734da04648568539155b428f4cd5371b386dd6e825e421943940c4a2908"
+    },
+    {
+      "relative_path": "17-reviews/P3/P3-QA-REPORT.md",
+      "size_bytes": 5336,
+      "sha256": "5e8c4bbf6abdd5089355b40bc5baac1a238e94133e6b57142cad144819c1297b"
+    },
+    {
+      "relative_path": "17-reviews/P3/P3.1-REWORK-REPORT.md",
+      "size_bytes": 6757,
+      "sha256": "94fa417ae21f0dec3300e478f41c68a5a8e835089157d35c032c21186b652c28"
+    },
+    {
+      "relative_path": "17-reviews/P3/PRODUCER-READ-FIRST.md",
+      "size_bytes": 4583,
+      "sha256": "30d261d3805802c90503616e87149f3e3d45a13142d4214961f30520e699a18e"
+    },
+    {
+      "relative_path": "17-reviews/P3/PRODUCTION-FEASIBILITY.md",
+      "size_bytes": 3432,
+      "sha256": "2c11c29862404cfbea9b063bc3ac831312dca4a483cc212e3881ba90ec20c39a"
+    },
+    {
+      "relative_path": "17-reviews/P3/REQUIREMENTS-TRACEABILITY.md",
+      "size_bytes": 4826,
+      "sha256": "94fffc64885bafc247d24fd708206420fd0c93d636fb95cd7a0419d904d4001a"
+    },
+    {
+      "relative_path": "17-reviews/P3/REVIEW-INDEX.md",
+      "size_bytes": 3858,
+      "sha256": "7de0dfa5c9466cc19b99abbb6eede37ef0b8c7470dabf0787d7ea3fd4e6a1f03"
+    },
+    {
+      "relative_path": "17-reviews/P3/SERIES-VARIETY-REPORT.md",
+      "size_bytes": 4101,
+      "sha256": "77a3be1f256ffc9120d86b9cdad981bd6a101d385c05275692cc982f4f4caf14"
+    },
+    {
+      "relative_path": "17-reviews/P3/STORY-ENGINE-REGRESSION-REPORT.md",
+      "size_bytes": 7341,
+      "sha256": "cf55eb233444f6b4cbce2ffc61de401180dd362e6952cfb14fc8285e800b0893"
+    },
+    {
+      "relative_path": "17-reviews/P3/VALIDATION-RESULTS.txt",
+      "size_bytes": 2977,
+      "sha256": "c2d20726bd001f971854d15568c0e275ada92a5dc4d1a5f538d689bfe23fc60c"
+    },
+    {
+      "relative_path": "99-archive/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "99-archive/README.md",
+      "size_bytes": 1212,
+      "sha256": "3baefd8e9028b995f5f0b6fa2c391d5f1a7f3a4bbb2e226523d6afb90b7f9eac"
+    }
+  ]
+}

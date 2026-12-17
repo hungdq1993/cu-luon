@@ -1,0 +1,10 @@
+# Sổ đăng ký giọng nói — CU LUON — STORY & AUDIO STUDIO (CLSA)
+# Danh sách rỗng hợp lệ tại Phase P0.
+# Tuyệt đối KHÔNG tạo ElevenLabs Voice ID giả hoặc đánh dấu voice sẵn sàng trước Phase P6.
+
+schema_version: "1.0"
+asset_type: "voice"
+last_updated: "2026-12-17"
+notes: "Chưa thực hiện casting và chưa gọi ElevenLabs API tại P0. Voice profiles sẽ được khởi tạo và nghe duyệt tại Phase P6."
+
+voices: []

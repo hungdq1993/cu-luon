@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.0",
+  "package_name": "CLSA-P0-REVIEW-v1.2.zip",
+  "phase": "P0",
+  "generated_at": "2026-12-17T09:36:33Z",
+  "excluded_self": "17-reviews/P0/FILE-MANIFEST.json",
+  "total_files": 112,
+  "files": [
+    {
+      "relative_path": ".env.example",
+      "size_bytes": 377,
+      "sha256": "371e7cdba7171b5f5fd2131bd1d6fdfbc57cc77e342f1945a693c95e8120c39a"
+    },
+    {
+      "relative_path": ".gitignore",
+      "size_bytes": 537,
+      "sha256": "c0123d645f358df972e78b09412d79126620681588cf52a41e43b3b8c879818f"
+    },
+    {
+      "relative_path": "AGENTS.md",
+      "size_bytes": 5348,
+      "sha256": "21492ef6353d9e7f9ad7dd0ee5435ff96f9b5c7f60c909f62fe40a764d919c10"
+    },
+    {
+      "relative_path": "CHANGELOG.md",
+      "size_bytes": 6398,
+      "sha256": "256554a92e6cf0ded89d3b06c5007eaf2163f1cbcdbd78fd7c22ce3b1db46779"
+    },
+    {
+      "relative_path": "PROJECT_STATUS.yaml",
+      "size_bytes": 3919,
+      "sha256": "3b3df2e663a3caaec77886a4960a6b0476d2810493b53ca32c43ebda7b6530eb"
+    },
+    {
+      "relative_path": "README.md",
+      "size_bytes": 5097,
+      "sha256": "84a9468d4d3730273c340eb83182388ec0f41915f4535ab854bdf34f9286d60a"
+    },
+    {
+      "relative_path": "00-governance/APPROVAL_POLICY.md",
+      "size_bytes": 5511,
+      "sha256": "55163ffa0ef5ab92e0f86b9a76eb786b4e27ba1b03bf7c2fe3d562bc185e60bb"
+    },
+    {
+      "relative_path": "00-governance/ARCHITECTURE.md",
+      "size_bytes": 13289,
+      "sha256": "2c78d6d83db37ed2499bb480549e3dedf233afd3ef5ac038421fefb64fa97d66"
+    },
+    {
+      "relative_path": "00-governance/CHANGE_POLICY.md",
+      "size_bytes": 3200,
+      "sha256": "eedf4cac3626097c27e3e9b366b321b50cc3119e36a8753750df63515048d00e"
+    },
+    {
+      "relative_path": "00-governance/CREATIVE_FEEDBACK_LOOP.md",
+      "size_bytes": 5786,
+      "sha256": "902805d29f31d767cd618da1a24e1c2d419e7e636f6dcb689b9abfe7cc2ae500"
+    },
+    {
+      "relative_path": "00-governance/DECISION_LOG.md",
+      "size_bytes": 6658,
+      "sha256": "7a10a57d842a5f7d42a7b6203120107933b1fd41e3480d5427ca2f8ac4f6fd1b"
+    },
+    {
+      "relative_path": "00-governance/NAMING_VERSIONING.md",
+      "size_bytes": 6256,
+      "sha256": "00e946a3fc2f62ca4fe8a1cef371103ff759e4a765f7b96e98a2c3ac0c7b887e"
+    },
+    {
+      "relative_path": "00-governance/PROJECT_CHARTER.md",
+      "size_bytes": 4311,
+      "sha256": "6507e965f93f811d381afa5145f8022a0156979fa23ae556912d6d3a75ec4041"
+    },
+    {
+      "relative_path": "00-governance/README.md",
+      "size_bytes": 1547,
+      "sha256": "380dc053938666935d73f3abd837ca327e5216bc0f034eab301a16400d8b65fe"
+    },
+    {
+      "relative_path": "00-governance/RISK_REGISTER.md",
+      "size_bytes": 5756,
+      "sha256": "e78fc8dfb2dc87af90e7276690acdd5bb8ca8d1ae40a8f57e7aa1df47a5fa464"
+    },
+    {
+      "relative_path": "00-governance/ROADMAP.md",
+      "size_bytes": 18012,
+      "sha256": "e2dd9fa596591933d570225bbded2c849e3d1e4e878ad104cc711c385fdcfe5a"
+    },
+    {
+      "relative_path": "00-governance/SOURCE_AUDIT.md",
+      "size_bytes": 12327,
+      "sha256": "b2f36ea0434f8ae50631d7298a15879b391913b91a9c6ca99b37cf47bd291cc0"
+    },
+    {
+      "relative_path": "00-governance/SOURCE_OF_TRUTH.md",
+      "size_bytes": 5288,
+      "sha256": "20bfb71fbba87dc52803bc7a7978e5af65ebba85e5fafe22bb3ee814617ca5bb"
+    },
+    {
+      "relative_path": "01-creative-dna/CREATIVE_BASELINE.md",
+      "size_bytes": 3189,
+      "sha256": "d2452bca499539c6ddd27e464ef1f77272b5421f331d4bb8cc62b02ba9c57715"
+    },
+    {
+      "relative_path": "01-creative-dna/README.md",
+      "size_bytes": 1254,
+      "sha256": "09a3fa8d7093325b0eff46c02c2626166578866f4d3cd23d1cacb76368cd2f6b"
+    },
+    {
+      "relative_path": "02-universe/README.md",
+      "size_bytes": 1348,
+      "sha256": "90b31cc490533b3b654ee6cb5c9da6793b33015327d87fc71d467159a3d33ca9"
+    },
+    {
+      "relative_path": "02-universe/characters/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "02-universe/continuity/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "02-universe/locations/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "02-universe/relationships/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/README.md",
+      "size_bytes": 1709,
+      "sha256": "e523f5e596d9247bcebaefb5f52786e78b1406a31a772161f35bd715533e48f6"
+    },
+    {
+      "relative_path": "03-story-engine/archive/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/ideas/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/originality/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/research/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "03-story-engine/trends/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/README.md",
+      "size_bytes": 1570,
+      "sha256": "4cf9ec7a4eb07273997a4a194f23fb446aa2a0c151ab737e0c8d1d66af34aff5"
+    },
+    {
+      "relative_path": "04-script-studio/dialogue/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/hooks/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/rules/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/structures/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/twists/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "04-script-studio/verification/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/README.md",
+      "size_bytes": 1458,
+      "sha256": "92e5f29c4c3f7d873c6a4c0a74f3c95ac30a4c010c2b45c35d0e2280367628d6"
+    },
+    {
+      "relative_path": "05-voice-studio/casting/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/emotions/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/profiles/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/pronunciation/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "05-voice-studio/references/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/README.md",
+      "size_bytes": 1274,
+      "sha256": "6dceed2d47690ed682ed096874d4256e6357380e85d7fb1c2e12d4495eabdc2c"
+    },
+    {
+      "relative_path": "06-music-studio/identity/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/library/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/licenses/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "06-music-studio/themes/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/README.md",
+      "size_bytes": 1155,
+      "sha256": "5daf4144c2bc1acb8c39f1417199b49ccae504b33f384537de24fc2c3bb180c6"
+    },
+    {
+      "relative_path": "07-sfx-studio/ambience/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/comedy/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/foley/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/licenses/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/reactions/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "07-sfx-studio/transitions/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/README.md",
+      "size_bytes": 1343,
+      "sha256": "db2ccb2bb546101537549febd94fd1a4571b60eea836c6941688bc8d526b957a"
+    },
+    {
+      "relative_path": "08-audio-production/mastering/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/mixing/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/presets/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "08-audio-production/timing/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/README.md",
+      "size_bytes": 1499,
+      "sha256": "9537ddfc7df7b607c516e78a2eb39a66025b771381d04f895e3b2002a68b5eeb"
+    },
+    {
+      "relative_path": "09-episodes/archived/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/completed/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/development/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "09-episodes/production/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/README.md",
+      "size_bytes": 1438,
+      "sha256": "1b4684f69c5af58d888da256d196638da93641b8a9f38d0148d28ba9a7fc20d0"
+    },
+    {
+      "relative_path": "10-quality-assurance/checklists/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/regression/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/reports/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "10-quality-assurance/standards/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "11-handoff/README.md",
+      "size_bytes": 1564,
+      "sha256": "9960a00e458edbc5e4d8ac24b4b57e4fdc1e8e1cad7375164c25e1e45483fce8"
+    },
+    {
+      "relative_path": "11-handoff/contracts/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "11-handoff/manifests/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "11-handoff/packages/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "12-analytics/README.md",
+      "size_bytes": 1841,
+      "sha256": "1815a0b301a832a5097148e3acc19f5d45960da8b344f62b6904ac1558f58ba0"
+    },
+    {
+      "relative_path": "12-analytics/experiments/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "12-analytics/historical-baseline/BASELINE-COMPARISON.md",
+      "size_bytes": 4925,
+      "sha256": "2508b54eb1e8bcdd9a352ec96758817b051ed527b6af3bd329bccd74359a65fd"
+    },
+    {
+      "relative_path": "12-analytics/historical-baseline/BUA-BANK-50K.md",
+      "size_bytes": 3954,
+      "sha256": "cd0feca6caecbb827bd49c85ce0ff6127fff88d90f5c411f88711014e5ec41a8"
+    },
+    {
+      "relative_path": "12-analytics/historical-baseline/THAY-LANG-BAC-TAM.md",
+      "size_bytes": 3428,
+      "sha256": "a384dbeb7d74b1a1c18cf36fb7a7bb6135cfafc9f755e85ed8de483a8b553347"
+    },
+    {
+      "relative_path": "12-analytics/insights/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "12-analytics/performance/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "13-registry/README.md",
+      "size_bytes": 1926,
+      "sha256": "1ffdec707afd3a1fd9c8a3f7f0e4192c66d827be25675ca2d60fae615a56c7eb"
+    },
+    {
+      "relative_path": "13-registry/characters.yaml",
+      "size_bytes": 8198,
+      "sha256": "c2b0cc0937a2e03e4e4abf19a69df44c316ae8c7e464d48342902cfa9ec173d9"
+    },
+    {
+      "relative_path": "13-registry/episodes.yaml",
+      "size_bytes": 402,
+      "sha256": "a0d80594ebe81d03ffe428deb46ebe50222944dc73a4ac4afeac3df75628d3be"
+    },
+    {
+      "relative_path": "13-registry/music.yaml",
+      "size_bytes": 433,
+      "sha256": "318d17b95ac7c77637923dd812fc850671a46c50b451e971f01801ad4c21721e"
+    },
+    {
+      "relative_path": "13-registry/series.yaml",
+      "size_bytes": 4187,
+      "sha256": "29128e1283295abc80a7937d8d6bb05b7ab1448e29b9fc492cf5e284b96962e8"
+    },
+    {
+      "relative_path": "13-registry/sfx.yaml",
+      "size_bytes": 399,
+      "sha256": "c0e15122a7184a6352c032877fed79b900d59ca8a7a37f6e8128c6c3f58bf4af"
+    },
+    {
+      "relative_path": "13-registry/voices.yaml",
+      "size_bytes": 470,
+      "sha256": "e50b31b93eee254cde9ec9700e4974bcef189377f670039a6f6ccd342caf054c"
+    },
+    {
+      "relative_path": "14-schemas/README.md",
+      "size_bytes": 1400,
+      "sha256": "dbac026c080441c9f419ad49960b99a7386b5fece214b49122016db7a8f6b6ad"
+    },
+    {
+      "relative_path": "14-schemas/file-manifest.schema.json",
+      "size_bytes": 1381,
+      "sha256": "40b2ac9c5a9b469571d0993cf67e1824ebefb4c80e993606065663a43f25766c"
+    },
+    {
+      "relative_path": "14-schemas/registry-entry-base.schema.json",
+      "size_bytes": 1803,
+      "sha256": "03ed4a1ed2fa8d32320a76e900f04f86bc594a5491e030f8b67bd1aefe3d85e2"
+    },
+    {
+      "relative_path": "15-templates/CHANGE_REQUEST_TEMPLATE.md",
+      "size_bytes": 1738,
+      "sha256": "640a3df9fac96ecff4cf3e504b977f94f1e550bc530b6eeafd2ba9939e7c5eb0"
+    },
+    {
+      "relative_path": "15-templates/README.md",
+      "size_bytes": 1128,
+      "sha256": "41a8fd240a18553c2b4a8176c35e7919a4cda9f01f84a1aeaa5370edb45548e6"
+    },
+    {
+      "relative_path": "16-tools/README.md",
+      "size_bytes": 1881,
+      "sha256": "790eb55800aa929dfdf5bf5645a686b8c532792c582604e3252f1b535da585cc"
+    },
+    {
+      "relative_path": "16-tools/build_review_package.py",
+      "size_bytes": 17812,
+      "sha256": "611d1020afee18f3a58d88d999ecde19c0cc0771ba1c3d9824a6102fa89a42a2"
+    },
+    {
+      "relative_path": "16-tools/requirements.txt",
+      "size_bytes": 152,
+      "sha256": "4154a09251588e8c78162fe320fb12eb26ebf3c5d0146fb3fe727187c6d389ef"
+    },
+    {
+      "relative_path": "16-tools/test_validation_regression.py",
+      "size_bytes": 17236,
+      "sha256": "b46be749e79a2c05357a33a9c21f3de2c0d08745cf7f1ca9aa7eaa8678c363e0"
+    },
+    {
+      "relative_path": "16-tools/validate_workspace.py",
+      "size_bytes": 36470,
+      "sha256": "8e202b0f9915160ca4eb9b0477747a4f6137c063097431cf6f94b52e7d3b9c81"
+    },
+    {
+      "relative_path": "17-reviews/README.md",
+      "size_bytes": 1434,
+      "sha256": "ceabc6ad8f2005fc7e002db4fc1854e730479ecb067fb8dc43bf4c4bf19d1090"
+    },
+    {
+      "relative_path": "17-reviews/P0/EXECUTIVE-SUMMARY.md",
+      "size_bytes": 3533,
+      "sha256": "86f278b36b70a4a13f859c050410b8bd1bbc58aff60d5654a51a3b6b63b424f5"
+    },
+    {
+      "relative_path": "17-reviews/P0/KNOWN-ISSUES.md",
+      "size_bytes": 2886,
+      "sha256": "a07f3d5bf86ddb7619da19c17abfe97141dd24ed3f3d57eb047c02372f55d38f"
+    },
+    {
+      "relative_path": "17-reviews/P0/OPEN-QUESTIONS.md",
+      "size_bytes": 2238,
+      "sha256": "7fb9ab36cc77d752224460a58eaebbd1bd6675bf0faca61dcb40ce1266ca34dc"
+    },
+    {
+      "relative_path": "17-reviews/P0/P0-QA-REPORT.md",
+      "size_bytes": 15613,
+      "sha256": "9d67ba55822c373c146baaeb7d2e62eeb7391ef72e6968203ebc83e65a070e07"
+    },
+    {
+      "relative_path": "17-reviews/P0/P0.1-REWORK-REPORT.md",
+      "size_bytes": 6629,
+      "sha256": "d44f3f3075020f4fb55d1e68e4d088ea335e53259bf2680cfddfb43ab16ac979"
+    },
+    {
+      "relative_path": "17-reviews/P0/P0.2-PATCH-REPORT.md",
+      "size_bytes": 3770,
+      "sha256": "793d155480b0f5114457e9f66a2e3149aabdf9f15ecb7302db0eca87eb636d5b"
+    },
+    {
+      "relative_path": "17-reviews/P0/REGRESSION-TEST-RESULTS.md",
+      "size_bytes": 5449,
+      "sha256": "0bd88de137ea882b4e983cd53c78119946be75e2ebaa0fbd53fb234a2c55a8da"
+    },
+    {
+      "relative_path": "17-reviews/P0/REQUIREMENTS-TRACEABILITY.md",
+      "size_bytes": 7833,
+      "sha256": "e311daa32052a503e083bd69fb26119512b57c7a9f069f6916d8163b913ed044"
+    },
+    {
+      "relative_path": "17-reviews/P0/REVIEW-INDEX.md",
+      "size_bytes": 3266,
+      "sha256": "b95b18dbffef5b9bcdaf522a24a6541412b170a6c4c49a967cbaf02b00caa829"
+    },
+    {
+      "relative_path": "17-reviews/P0/VALIDATION-RESULTS.txt",
+      "size_bytes": 1914,
+      "sha256": "398efac4cfa1a562fbfaad00d19c180ac88ba47f578a385cfa6e05047c156d68"
+    },
+    {
+      "relative_path": "99-archive/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "99-archive/README.md",
+      "size_bytes": 1212,
+      "sha256": "3baefd8e9028b995f5f0b6fa2c391d5f1a7f3a4bbb2e226523d6afb90b7f9eac"
+    }
+  ]
+}

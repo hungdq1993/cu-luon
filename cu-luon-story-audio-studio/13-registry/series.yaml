@@ -1,0 +1,113 @@
+# Sổ đăng ký Series & Tuyến nội dung — CU LUON — STORY & AUDIO STUDIO (CLSA)
+# Single Source of Truth cho Series ID và Arc ID.
+
+schema_version: "1.0"
+asset_type: "series"
+last_updated: "2026-12-17"
+notes: "Series Baseline CL-SER-001 (Xóm Ai Cũng Khôn) và 5 tuyến nội dung CL-ARC-001..005. Đã kết nối kho ý tưởng P3 tại 03-story-engine/ideas/ và 13-registry/ideas.yaml."
+
+series:
+  - id: "CL-SER-001"
+    display_name: "Xóm Ai Cũng Khôn"
+    version: "0.1.0"
+    status: "WAITING_APPROVAL"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/PROJECT_CHARTER.md"
+      - "01-creative-dna/CREATIVE_BASELINE.md"
+    approval_evidence: null
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: null
+    checksum: null
+    premise: "Những chuyện nhỏ bằng cái móng tay nhưng cả xóm tính toán như đang làm ăn bạc tỷ."
+    tentative_slogan: "Cả xóm ai cũng khôn, thế ai chịu thiệt?"
+    notes: "Main Series của thương hiệu VŨ TRỤ CU LƯƠN; định hướng kiểm chứng qua các tập thử nghiệm."
+    arcs:
+      - id: "CL-ARC-001"
+        display_name: "Nhờ Tí Thôi"
+        version: "0.1.0"
+        status: "WAITING_APPROVAL"
+        source: "PRODUCER_DECISION"
+        created_date: "2026-12-17"
+        updated_date: "2026-12-17"
+        dependencies:
+          - "CL-SER-001"
+        approval_evidence: null
+        usage_rights: "INTERNAL_IP_OWNER"
+        file_location: null
+        checksum: null
+        notes: "Tuyến nội dung dự kiến về chuyện nhờ vả, mượn đồ, ăn ké."
+      - id: "CL-ARC-002"
+        display_name: "Bao Nhiêu Tiền"
+        version: "0.1.0"
+        status: "WAITING_APPROVAL"
+        source: "PRODUCER_DECISION"
+        created_date: "2026-12-17"
+        updated_date: "2026-12-17"
+        dependencies:
+          - "CL-SER-001"
+        approval_evidence: null
+        usage_rights: "INTERNAL_IP_OWNER"
+        file_location: null
+        checksum: null
+        notes: "Tuyến nội dung dự kiến về mặc cả, tính toán tiền công, tiết kiệm quá mức."
+      - id: "CL-ARC-003"
+        display_name: "Bố Cứ Để Con"
+        version: "0.1.0"
+        status: "WAITING_APPROVAL"
+        source: "PRODUCER_DECISION"
+        created_date: "2026-12-17"
+        updated_date: "2026-12-17"
+        dependencies:
+          - "CL-SER-001"
+        approval_evidence: null
+        usage_rights: "INTERNAL_IP_OWNER"
+        file_location: null
+        checksum: null
+        notes: "Tuyến nội dung dự kiến về bố con đồng phạm và trẻ con khôn lỏi."
+      - id: "CL-ARC-004"
+        display_name: "Nhà Ai Cũng Khôn"
+        version: "0.1.0"
+        status: "WAITING_APPROVAL"
+        source: "PRODUCER_DECISION"
+        created_date: "2026-12-17"
+        updated_date: "2026-12-17"
+        dependencies:
+          - "CL-SER-001"
+        approval_evidence: null
+        usage_rights: "INTERNAL_IP_OWNER"
+        file_location: null
+        checksum: null
+        notes: "Tuyến nội dung dự kiến về cả nhà tính toán, tiêu chuẩn kép và sĩ diện."
+      - id: "CL-ARC-005"
+        display_name: "Ông Biết Hết"
+        version: "0.1.0"
+        status: "WAITING_APPROVAL"
+        source: "PRODUCER_DECISION"
+        created_date: "2026-12-17"
+        updated_date: "2026-12-17"
+        dependencies:
+          - "CL-SER-001"
+        approval_evidence: null
+        usage_rights: "INTERNAL_IP_OWNER"
+        file_location: null
+        checksum: null
+        notes: "Tuyến nội dung dự kiến về ông cháu đấu trí và khôn vặt gặp cao thủ."
+    initial_research_themes:
+      - "Trẻ con khôn lỏi"
+      - "Hàng xóm nhờ vả"
+      - "Mặc cả tiền công"
+      - "Mượn đồ không trả"
+      - "Người lớn sĩ diện"
+      - "Cả nhà tính toán"
+      - "Khôn vặt gặp cao thủ"
+      - "Giả ngu"
+      - "Ăn ké, dùng ké"
+      - "Bố con đồng phạm"
+      - "Ông cháu đấu trí"
+      - "Tiết kiệm quá mức"
+      - "Tiêu chuẩn kép"
+      - "Hóng chuyện"
+      - "Tranh nhau đồ miễn phí"

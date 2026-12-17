@@ -1,0 +1,29 @@
+=== CLSA WORKSPACE VALIDATION REPORT (PHASE-AWARE) ===
+Workspace : cu-luon-story-audio-studio
+Phase     : P1
+Mode      : FULL
+--- [A] GENERAL CHECKS ---
+[PASS] 01_REQUIRED_DIRECTORIES: Đủ 57/57 thư mục cốt lõi.
+[PASS] 02_REQUIRED_FILES: Đủ 50/50 file cốt lõi.
+[PASS] 03_UTF8_ENCODING: Tất cả 97 file văn bản hợp lệ UTF-8.
+[PASS] 04_YAML_PARSE: Parse thành công 7/7 file YAML.
+[PASS] 05_JSON_AND_MANIFEST: Parse thành công 4 file JSON + khớp 100% phase/package/SHA-256 trong 17-reviews/P1/FILE-MANIFEST.json.
+[PASS] 06_UNIQUE_REGISTRY_IDS: Tất cả 13 ID trong 13-registry/ đều duy nhất và đúng định dạng CL-*.
+[PASS] 07_CHARACTER_IDENTITY_AND_MAPPING: Khớp 7/7 nhân vật lõi với cast.js; tách bạch 4 lớp định danh cho CL-CHR-002 (Bố Lé / bo_lun / bo_le).
+[PASS] 08_INTERNAL_LINKS: Toàn bộ 567 liên kết tương đối trong 78 file Markdown đều hợp lệ.
+[PASS] 09_PROJECT_STATUS_GENERAL: Trạng thái chung hợp lệ: current_phase=P1 (WAITING_APPROVAL), thỏa mãn tiên quyết và đồng nhất review_package.
+[PASS] 10_APPROVAL_STATES: Không có trạng thái phê duyệt bất hợp lệ hoặc tự ý APPROVED/LOCKED.
+[PASS] 11_REFERENCES_AND_SECURITY: Không có tham chiếu hỏng, .env.example sạch và không phát hiện secret.
+[PASS] 12_PACKAGE_EXCLUSIONS: .gitignore đủ quy tắc và workspace sạch (0 .env, 0 nested .zip, 0 cache).
+--- [B] PHASE-SPECIFIC CHECKS (P1) ---
+[PASS] P1_01_PREREQUISITES_AND_STATUS: P0=APPROVED có bằng chứng, P2..P12=NOT_STARTED, P1 không tự phê duyệt.
+[PASS] P1_02_CREATIVE_BIBLE_FILES: Đủ 16/16 file Creative Bible & Calibration.
+[PASS] P1_03_QUANTITATIVE_STRUCTURE: Đạt đủ định lượng: 12 cơ chế hài, 42 cặp thoại, 20 lỗi slop, Calibration 10/10/10/5/5/11 có nhãn CALIBRATION_SAMPLE.
+[PASS] P1_04_SCOPE_AND_NO_PREMATURE_LOCK: Đúng phạm vi P1: chưa khóa Bible/Voice, 0 tài sản P2–P10.
+[PASS] P1_05_P1_REVIEW_DELIVERABLES: Đủ 18/18 tài liệu hồ sơ 17-reviews/P1/ (gồm PRODUCER-READ-FIRST.md).
+[PASS] P1_06_HUMAN_REVIEW_BOUNDARY: Validator kỹ thuật chỉ xác nhận cấu trúc/định lượng/quản trị; độ hài, độ tự nhiên tiếng Việt và độ duyên bắt buộc qua Human Review.
+[PASS] P1_07_NO_OVERCLAIMS_AND_CLEAN_BLIND_TEST: 0 khẳng định quá mức/tự khen và CREATIVE-BLIND-TEST-V2.md sạch đủ 11/11 mẫu (5 mẫu mới lên đầu, 0 bình luận AI).
+------------------------------------------------------------
+GENERAL   : 12/12 checks PASSED -> PASS
+PHASE(P1) : PASS
+OVERALL   : EXIT 0 (PASS)

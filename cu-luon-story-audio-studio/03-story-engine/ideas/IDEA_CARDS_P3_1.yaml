@@ -1,0 +1,1344 @@
+schema_version: '1.1'
+phase: P3.1
+last_updated: '2026-12-17'
+total_cards: 30
+permanent_id_policy: Nối tiếp CL-IDEA-0031..0060; tuyệt đối không ghi đè hay tái sử
+  dụng CL-IDEA-0001..0030.
+ideas:
+- idea_id: CL-IDEA-0031
+  title: Miếng Ngon Gắp Cho Con
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Đĩa thịt rang
+  - Đũa
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-01 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - tranh miếng ngon trên mâm cơm
+  topic: Bữa cơm gia đình
+  conflict: Bố Lé chọn miếng nạc khô gắp cho con bảo ăn cho chắc người để giữ miếng
+    ba chỉ, Cu Lươn gắp trả lại cho bố bằng đúng câu đó rồi lấy miếng ba chỉ.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-001
+  - CL-CHR-003
+  motivations: Bố Lé muốn ăn miếng ngon nhất mà vẫn giữ tiếng thương con; Cu Lươn
+    muốn ăn miếng ba chỉ.
+  hook: Bố Lé lật 3 miếng thịt trên đĩa rồi gắp miếng nạc khô sang bát Cu Lươn.
+  comedy_mechanism: CM-02 (Gậy ông đập lưng ông)
+  comedy_mechanism_id: CM-02
+  financial_domain: false
+  twist: Cu Lươn gắp trả miếng nạc sang bát bố rồi lấy luôn miếng ba chỉ bố vừa giữ.
+  punchline: 'Cu Lươn: ''Bố đi làm vất vả hơn, bố ăn miếng nạc cho chắc người đi ạ!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-01)
+  story_pattern: Lật chọn miếng thịt rồi bị gắp trả
+  conflict_type: Khôn lỏi trên mâm cơm
+  winner_character: CL-CHR-001
+  loser_character: CL-CHR-002
+  twist_type: Callback lời nói
+  ending_type: Bị chơi lại
+  character_dynamic: CL-CHR-002 <-> CL-CHR-001
+  punchline_owner: CL-CHR-001
+- idea_id: CL-IDEA-0032
+  title: Bát Nước Mắm Chung
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - 5 bát nước mắm con
+  - Ớt cắt lát
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-02 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - phân công việc nhà cuối tuần
+  topic: Bữa cơm gia đình
+  conflict: Mẹ Lé bảo ăn chung 1 bát nước mắm cho đỡ phải rửa, Bố Lé dầm ớt rồi kẻ
+    vạch biên giới, cuối bữa trên mâm thành 5 cái bát con.
+  character_ids:
+  - CL-CHR-003
+  - CL-CHR-002
+  - CL-CHR-001
+  - CL-CHR-005
+  motivations: Mẹ Lé muốn ít bát phải rửa; mỗi người trong nhà một khẩu vị.
+  hook: Mẹ Lé tuyên bố cả nhà ăn chung 1 bát nước mắm cho gọn.
+  comedy_mechanism: CM-10 (Cường điệu đời thường)
+  comedy_mechanism_id: CM-10
+  financial_domain: false
+  twist: null
+  punchline: 'Bố Lé: ''Ớt nằm góc bên này thôi, nước mắm nó có biết bơi đâu!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-02)
+  story_pattern: Tiết kiệm bát con thành thêm nhiều bát hơn
+  conflict_type: Thói quen bữa cơm
+  winner_character: null
+  loser_character: null
+  twist_type: Không twist — chốt hiện trường
+  ending_type: Hòa cả làng
+  character_dynamic: CL-CHR-003 <-> CL-CHR-002
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0033
+  title: Chuyên Gia Thời Sự Mất Canh
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Bát canh bí thịt băm
+  - Muôi múc canh
+  - TV
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-03 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - ông cháu đấu trí điều khiển tivi
+  topic: Bữa cơm gia đình
+  conflict: Bố Lé mải múa đũa bình luận thời sự TV, Ông Nội cố tình đặt thêm câu hỏi
+    để Bố Lé nói hăng hơn cho Cu Lươn âm thầm hớt hết thịt băm trong bát canh.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-005
+  - CL-CHR-001
+  motivations: Bố Lé muốn thể hiện tầm nhìn; Ông Nội và Cu Lươn phối hợp ăn phần ngon.
+  hook: Bố Lé gác đũa chỉ lên TV phân tích giao thông cực hăng.
+  comedy_mechanism: CM-09 (Hài tỉnh bơ)
+  comedy_mechanism_id: CM-09
+  financial_domain: false
+  twist: Ông Nội gật gù hỏi thêm để kéo dài thời gian cho Cu Lươn múc muôi thịt băm
+    cuối cùng.
+  punchline: 'Ông Nội: ''Nói tiếp đi anh, đoạn đường đấy làm thế nào nữa?'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-03)
+  story_pattern: Hỏi mồi để người khoe nói tiếp còn mình múc canh
+  conflict_type: Sĩ diện vs thực tế
+  winner_character:
+  - CL-CHR-005
+  - CL-CHR-001
+  loser_character: CL-CHR-002
+  twist_type: Đồng phạm im lặng
+  ending_type: Nhiều người cùng thắng
+  character_dynamic: CL-CHR-002 <-> CL-CHR-005
+  punchline_owner: CL-CHR-005
+- idea_id: CL-IDEA-0034
+  title: Bảo Hành Cái Vỏ Hộp
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Chồng vỏ hộp carton
+  - Phiếu bảo hành cũ
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-05 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - ông bà giữ đồ cũ không cho vứt
+  topic: Chuyện trong nhà
+  conflict: Mẹ Lé dọn chồng vỏ hộp bảo hành trên nóc tủ, phát hiện vỏ hộp cái ấm đã
+    vứt từ năm ngoái vẫn được Ông Nội giữ lại đề phòng mua cái mới vừa khít.
+  character_ids:
+  - CL-CHR-003
+  - CL-CHR-005
+  - CL-CHR-002
+  motivations: Mẹ Lé muốn dọn gọn nhà; Ông Nội muốn giữ vỏ hộp phòng hờ.
+  hook: Mẹ Lé lôi chồng vỏ hộp cao ngang đầu người từ nóc tủ xuống.
+  comedy_mechanism: CM-08 (Logic ngược)
+  comedy_mechanism_id: CM-08
+  financial_domain: false
+  twist: Cái ấm bên trong đã vứt năm ngoái nhưng Ông Nội vẫn cất lại vỏ hộp lên nóc
+    tủ.
+  punchline: 'Ông Nội: ''Để đấy, lỡ sau này mua cái y hệt thì vừa khít.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-05)
+  story_pattern: Giữ vỏ hộp bảo hành của đồ đã vứt đi
+  conflict_type: Tích trữ thế hệ trước
+  winner_character: CL-CHR-005
+  loser_character: CL-CHR-003
+  twist_type: Lý lẽ bảo thủ tỉnh bơ
+  ending_type: Đứng hình
+  character_dynamic: CL-CHR-003 <-> CL-CHR-005
+  punchline_owner: CL-CHR-005
+- idea_id: CL-IDEA-0035
+  title: Đội Hình Dép Thẳng Hàng
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Sân và cổng
+  required_props:
+  - 3 đôi dép
+  - Cây chổi
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-06 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - phân công việc nhà cuối tuần
+  topic: Chuyện trong nhà
+  conflict: Bố Lé xếp dép thẳng tắp đặt luật ai đá lệch phải quét sân, nghe điện thoại
+    reo liền đá văng dép chạy vào; Cu Lươn dựng sẵn cây chổi ngay trước đôi dép lệch
+    của bố.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-001
+  - CL-CHR-003
+  motivations: Bố Lé muốn lập kỷ luật; Cu Lươn giữ đúng luật bố vừa đặt.
+  hook: Bố Lé chỉnh từng chiếc dép thẳng tắp như duyệt binh rồi ra luật phạt quét
+    sân.
+  comedy_mechanism: CM-02 (Gậy ông đập lưng ông)
+  comedy_mechanism_id: CM-02
+  financial_domain: false
+  twist: Bố Lé vội chạy nghe điện thoại làm văng dép; Cu Lươn dựng cây chổi chờ sẵn.
+  punchline: 'Cu Lươn: ''Chổi con để sẵn đây rồi bố nhé.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-06)
+  story_pattern: Đặt nội quy cứng rồi tự phá ngay sau 5 giây
+  conflict_type: Tiêu chuẩn kép
+  winner_character: CL-CHR-001
+  loser_character: CL-CHR-002
+  twist_type: Hành động tự bóc
+  ending_type: Chốt hành động
+  character_dynamic: CL-CHR-002 <-> CL-CHR-001
+  punchline_owner: CL-CHR-001
+- idea_id: CL-IDEA-0036
+  title: Soi Đèn Pin Tìm Điện Thoại
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Điện thoại bật đèn pin
+  - Ghế sofa
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-07 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - chuyện vợ chồng đầu ngõ
+  topic: Chuyện trong nhà
+  conflict: Bố Lé nghi Cu Lươn giấu điện thoại nên bật đèn pin trên tay bò xuống rọi
+    gầm ghế tìm, Cu Lươn tỉnh bơ bảo bố bật đèn sáng thêm tí nữa.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-001
+  - CL-CHR-003
+  motivations: Bố Lé muốn tìm điện thoại và đổ lỗi cho con; Cu Lươn thấy bố đang cầm
+    ngay trên tay.
+  hook: Bố Lé bò xuống sàn bật đèn pin điện thoại soi gầm ghế tìm điện thoại.
+  comedy_mechanism: CM-05 (Càng giải thích càng toang)
+  comedy_mechanism_id: CM-05
+  financial_domain: false
+  twist: Cu Lươn không nhắc thẳng mà khuyên bố tăng độ sáng đèn pin lên.
+  punchline: 'Cu Lươn: ''Tối quá, bố bật đèn sáng thêm tí nữa xem điện thoại bố rơi
+    đâu ạ.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-07)
+  story_pattern: Bật đèn pin điện thoại tìm chính điện thoại
+  conflict_type: Đãng trí & Đổ lỗi
+  winner_character: null
+  loser_character: CL-CHR-002
+  twist_type: Bắt bài bằng câu hùa
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-002 <-> CL-CHR-001
+  punchline_owner: CL-CHR-001
+- idea_id: CL-IDEA-0037
+  title: Tưới Cây Hứng Ké
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  target_duration: 18-28s (ESTIMATED)
+  location: Sân và cổng
+  required_props:
+  - Vòi tưới cây
+  - Chậu lan
+  - Chậu quất
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-09 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - hàng xóm nhờ bê đồ
+  topic: Hàng xóm
+  conflict: Bố Lé tưới lan làm nước rỏ sang thềm nhà Bác Tám, Bác Tám lẳng lặng bê
+    chậu quất sang hứng đúng chỗ nước chảy và dịch theo từng hướng vòi nước.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-004
+  motivations: Bố Lé mải tưới lan; Bác Tám tận dụng nước thừa mà không cần cãi nhau.
+  hook: Nước từ chậu lan Bố Lé chảy tong tỏng sang thềm nhà Bác Tám vừa quét.
+  comedy_mechanism: CM-09 (Hài tỉnh bơ)
+  comedy_mechanism_id: CM-09
+  financial_domain: false
+  twist: Bác Tám kê chậu quất hứng nước rồi chỉ đạo ngược Bố Lé tưới đều góc bên phải.
+  punchline: 'Bác Tám: ''Chú tưới đều tay lên tí, bên góc này vẫn hơi khô.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-09)
+  story_pattern: Biến phiền toái nước chảy thành tưới ké miễn phí
+  conflict_type: Hàng xóm sát vách
+  winner_character: CL-CHR-004
+  loser_character: CL-CHR-002
+  twist_type: Hành động đối ứng đồng bộ
+  ending_type: Thắng êm
+  character_dynamic: CL-CHR-002 <-> CL-CHR-004
+  punchline_owner: CL-CHR-004
+- idea_id: CL-IDEA-0038
+  title: Bốn Lần Thôi Chị Về Đây
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Sân và cổng
+  required_props:
+  - Cánh cổng sắt
+  - Rổ rau Mẹ Lé
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-10 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - hàng xóm hỏi lương thưởng
+  topic: Hàng xóm
+  conflict: Bà Hàng Xóm chào về 4 lần nhưng cứ cánh cổng khép lại là thò tay chặn
+    kể thêm tin mới cho tới khi mùi khét bếp nhà bà bay sang ngõ.
+  character_ids:
+  - CL-CHR-006
+  - CL-CHR-003
+  motivations: Mẹ Lé muốn vào nấu cơm; Bà Hàng Xóm muốn về nhưng không kìm được tin
+    hóng.
+  hook: Bà Hàng Xóm cầm chìa khóa bảo thôi chị về đây, Mẹ Lé khép cổng thì tay bà
+    chặn lại.
+  comedy_mechanism: CM-10 (Cường điệu đời thường)
+  comedy_mechanism_id: CM-10
+  financial_domain: false
+  twist: null
+  punchline: 'Bà Hàng Xóm: ''Thôi chị về thật đấy... à mà nhà đầu ngõ mới sơn cổng
+    đấy em biết chưa?'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-10)
+  story_pattern: Nhịp đóng mở cổng 4 lần vì nhớ thêm tin hóng
+  conflict_type: Thói quen ngõ xóm
+  winner_character: null
+  loser_character: null
+  twist_type: Không twist — sự cố bếp kết
+  ending_type: Hòa cả làng
+  character_dynamic: CL-CHR-006 <-> CL-CHR-003
+  punchline_owner: CL-CHR-006
+- idea_id: CL-IDEA-0039
+  title: Quét Mãi Một Chiếc Lá
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Đầu ngõ
+  required_props:
+  - Chổi tre
+  - 1 chiếc lá khô
+  - Bát cá kho
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-11 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - hàng xóm sang chơi đúng giờ cơm
+  topic: Hàng xóm
+  conflict: Nhà Bác Tám kho cá thơm lừng, Bố Lé vờ ra quét đi quét lại đúng 1 chiếc
+    lá khô sát tường để hít mùi; Bác Tám vừa trêu quê vừa đưa hẳn bát cá kho qua tường.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-004
+  motivations: Bố Lé muốn hóng đồ ăn mà ngại hỏi; Bác Tám thích trêu nhưng thực lòng
+    xởi lởi.
+  hook: Bố Lé quét đi quét lại đúng một chiếc lá khô sát tường nhà Bác Tám suốt 2
+    phút.
+  comedy_mechanism: CM-09 (Hài tỉnh bơ)
+  comedy_mechanism_id: CM-09
+  financial_domain: false
+  twist: Bác Tám bóc mẽ chiếc lá đã mòn hết gân rồi bưng bát cá kho tặng Bố Lé mang
+    về ăn cơm.
+  punchline: 'Bác Tám: ''Chiếc lá đấy chú quét nãy giờ mòn hết gân rồi. Cầm bát cá
+    về ăn cơm đi.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-11)
+  story_pattern: Vờ quét sân hóng mùi cá kho gặp hàng xóm tử tế bất ngờ
+  conflict_type: Sĩ diện & Tình hàng xóm
+  winner_character: CL-CHR-004
+  loser_character: null
+  twist_type: Bắt bài kèm tử tế bất ngờ
+  ending_type: Ấm áp hài hước
+  character_dynamic: CL-CHR-002 <-> CL-CHR-004
+  punchline_owner: CL-CHR-004
+- idea_id: CL-IDEA-0040
+  title: Bản Bàn Giao Trông Nhà
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Sân và cổng
+  required_props:
+  - Chùm chìa khóa
+  - Tờ giấy ghi kín 2 mặt
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-12 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - hàng xóm nhờ bê đồ
+  topic: Hàng xóm
+  conflict: Bà Hàng Xóm gửi chìa khóa nhờ để mắt nhà hộ nhưng đưa tờ lịch dặn dò kín
+    2 mặt chỉ cho chuyến đi 8 tiếng; Bố Lé đề xuất mang chiếu sang ngủ trưa trực luôn.
+  character_ids:
+  - CL-CHR-006
+  - CL-CHR-002
+  motivations: Bà Hàng Xóm lo nhà cửa kỹ quá mức; Bố Lé muốn rút gọn lại danh sách
+    nhờ vả.
+  hook: Bà Hàng Xóm trao chìa khóa kèm tờ giấy ghi chép kín hai mặt lịch trực.
+  comedy_mechanism: CM-10 (Cường điệu đời thường)
+  comedy_mechanism_id: CM-10
+  financial_domain: false
+  twist: Hóa ra bà chỉ đi đến 5 giờ chiều cùng ngày; Bố Lé đòi mang chiếu sang trực
+    trưa.
+  punchline: 'Bà Hàng Xóm: ''Chị đi đến năm giờ chiều về thôi, chú cứ làm đúng giờ
+    trong giấy nhé.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-12)
+  story_pattern: Đi vắng 8 tiếng nhưng dặn dò dài như đi 2 tuần
+  conflict_type: Nhờ vả ngõ xóm
+  winner_character: CL-CHR-002
+  loser_character: CL-CHR-006
+  twist_type: Phản đòn cường điệu ngược
+  ending_type: Hòa vui
+  character_dynamic: CL-CHR-006 <-> CL-CHR-002
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0041
+  title: Mật Thư Hai Mươi Nghìn
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Gương treo tường
+  - Tờ 20k
+  - Rổ rau
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-13 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - mẹ thu tiền lì xì giữ hộ
+  topic: Ông bà và cháu
+  conflict: Ông Nội và Cu Lươn ra dấu điệp viên lén dúi tờ 20k ngay trước mặt gương
+    phòng khách; Mẹ Lé thấy hết nhưng không thu tiền mà chỉ nhét sâu vào túi áo con
+    kẻo rơi.
+  character_ids:
+  - CL-CHR-005
+  - CL-CHR-001
+  - CL-CHR-003
+  motivations: Ông Nội muốn cho cháu tiền mua kem; Mẹ Lé muốn giữ niềm vui kín đáo
+    của hai ông cháu.
+  hook: Hai ông cháu nháy mắt rón rén trao tờ 20k sau lưng Mẹ Lé ngay trước gương
+    treo tường.
+  comedy_mechanism: CM-03 (Hiểu nhầm)
+  comedy_mechanism_id: CM-03
+  financial_domain: true
+  twist: Mẹ Lé không tịch thu mà nhẹ nhàng nhét sâu tờ tiền thò ra ngoài túi áo cho
+    Cu Lươn.
+  punchline: 'Mẹ Lé: ''Nhét sâu vào kẻo rơi, ông giấu mất công lắm.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-13)
+  story_pattern: Bí mật giấu tiền trước gương gặp sự tử tế bất ngờ của mẹ
+  conflict_type: Tình cảm gia đình
+  winner_character: null
+  loser_character: null
+  twist_type: Tử tế bất ngờ
+  ending_type: Ấm áp hài hước
+  character_dynamic: CL-CHR-005 <-> CL-CHR-001
+  punchline_owner: CL-CHR-003
+- idea_id: CL-IDEA-0042
+  title: Cuộn Băng Dính Đen Vạn Năng
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Kính gãy quấn băng dính đen
+  - Cuộn băng dính đen
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-16 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - ông nội sửa dép bằng dây đồng
+  topic: Ông bà và cháu
+  conflict: Bố Lé gãy gọng kính định mua kính mới, Ông Nội quấn băng dính đen dày
+    cộp ngay sống mũi bảo bền hơn hàng hãng; ra cổng Bác Tám khen kính bản giới hạn.
+  character_ids:
+  - CL-CHR-005
+  - CL-CHR-002
+  - CL-CHR-004
+  motivations: Ông Nội muốn tiết kiệm sửa dùng tiếp; Bố Lé ngại mất thẩm mỹ.
+  hook: Ông Nội cầm cuộn băng dính đen quấn chặt gọng kính gãy của Bố Lé.
+  comedy_mechanism: CM-04 (Sĩ diện)
+  comedy_mechanism_id: CM-04
+  financial_domain: false
+  twist: Bố Lé đeo thử ra cổng bị Bác Tám trêu là kính phiên bản giới hạn.
+  punchline: 'Ông Nội: ''Cứng cáp thế này vứt đi làm gì cho phí.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-16)
+  story_pattern: Đồ sửa cực bền bằng băng dính đen va chạm sĩ diện thẩm mỹ
+  conflict_type: Khác biệt thế hệ
+  winner_character: CL-CHR-005
+  loser_character: CL-CHR-002
+  twist_type: Hành động thực dụng gây ngại
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-005 <-> CL-CHR-002
+  punchline_owner: CL-CHR-004
+- idea_id: CL-IDEA-0043
+  title: Chuyên Gia Dạy Vợ Đầu Ngõ
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Đầu ngõ
+  required_props:
+  - Bộ ấm trà đầu ngõ
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-17 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - chuyện vợ chồng đầu ngõ
+  topic: Vợ chồng & Sĩ diện
+  conflict: Bố Lé vỗ bàn dạy Bác Tám 'vợ nói một câu mình nói hai câu', đúng lúc Mẹ
+    Lé gọi về phơi đồ liền đổi giọng mềm nhũn đáp đúng hai câu vâng dạ.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-004
+  - CL-CHR-003
+  motivations: Bố Lé muốn giữ oai trước Bác Tám; Bác Tám điềm tĩnh quan sát.
+  hook: Bố Lé hùng hồn tuyên bố đàn ông vợ nói một câu mình phải nói hai câu.
+  comedy_mechanism: CM-04 (Sĩ diện)
+  comedy_mechanism_id: CM-04
+  financial_domain: false
+  twist: Mẹ Lé gọi vọng ra, Bố Lé lập tức vâng dạ rồi chống chế mình vừa nói đúng
+    hai câu.
+  punchline: 'Bố Lé: ''Vợ nói một câu mình phải nói hai câu — Dạ em về ngay! Em đang
+    đi về đây!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-17)
+  story_pattern: Mạnh miệng dạy bạn làm chủ gia đình lập tức đổi tông khi vợ gọi
+  conflict_type: Sĩ diện đàn ông
+  winner_character: CL-CHR-004
+  loser_character: CL-CHR-002
+  twist_type: Chuyển tông 180 độ tức thì
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-002 <-> CL-CHR-004
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0044
+  title: Tối Nay Ăn Gì Cũng Được
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Mâm/bàn ăn
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-18 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - chuyện vợ chồng đầu ngõ
+  topic: Vợ chồng
+  conflict: Mẹ Lé bảo tối nay ăn gì cũng được nhưng từ chối sạch 4 món Bố Lé gợi ý
+    rồi tự chốt bún đậu — hóa ra đã chọn sẵn từ đầu.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-003
+  - CL-CHR-001
+  motivations: Bố Lé muốn chốt món nhanh; Mẹ Lé muốn chồng đoán đúng món đang thèm.
+  hook: Mẹ Lé đáp 'ăn gì cũng được', Bố Lé lần lượt nêu 4 món đều bị loại trong 1
+    giây.
+  comedy_mechanism: CM-08 (Logic ngược)
+  comedy_mechanism_id: CM-08
+  financial_domain: false
+  twist: null
+  punchline: 'Bố Lé: ''Em bảo ăn gì cũng được, trừ bốn món anh vừa kể ra đúng không?'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-18)
+  story_pattern: Bảo ăn gì cũng được nhưng bác bỏ cả 4 gợi ý để chốt món sẵn trong
+    đầu
+  conflict_type: Giao tiếp vợ chồng
+  winner_character: null
+  loser_character: null
+  twist_type: Không twist — lộ đáp án có sẵn
+  ending_type: Hòa cả làng
+  character_dynamic: CL-CHR-002 <-> CL-CHR-003
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0045
+  title: Cần Câu Một Trăm Nghìn
+  version: 1.0.0
+  status: WAITING_APPROVAL
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Chiếc cần câu xịn
+  - Tờ tiền
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-20 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - giấu hóa đơn mua đồ đắt
+  - quỹ đen của chồng
+  topic: Vợ chồng & Tiền nong
+  conflict: Bố Lé mua cần câu 1 triệu khai vợ 100k; Bác Tám sang hỏi mua lại 150k,
+    Mẹ Lé hào hứng bán ngay bảo lãi 50k khiến Bố Lé ôm cần câu tái mặt không dám khai
+    giá thật.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-003
+  - CL-CHR-004
+  motivations: Bố Lé muốn giữ cần câu mà không lộ giá thật; Mẹ Lé tưởng giúp chồng
+    chốt lời; Bác Tám biết giá thật nên đẩy kèo.
+  hook: Mẹ Lé vui vẻ cầm cần câu Bố Lé đưa cho Bác Tám bảo bán luôn lãi năm chục.
+  comedy_mechanism: CM-02 (Gậy ông đập lưng ông)
+  comedy_mechanism_id: CM-02
+  financial_domain: true
+  twist: Bác Tám rút thêm 20k trả hẳn trăm bảy, ép Bố Lé phải bịa lý do kỷ niệm tinh
+    thần ôm chạy.
+  punchline: 'Mẹ Lé: ''Anh mua có một trăm, bác Tám trả trăm rưỡi lãi hẳn năm chục
+    còn tiếc gì nữa!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-20)
+  story_pattern: Khai thấp giá đồ giấu vợ bị vợ hào hứng bán chốt lời
+  conflict_type: Nói dối giá mua đồ
+  winner_character: CL-CHR-004
+  loser_character: CL-CHR-002
+  twist_type: Bẫy tự khóa miệng
+  ending_type: Bị chơi lại
+  character_dynamic: CL-CHR-002 <-> CL-CHR-003
+  punchline_owner: CL-CHR-003
+- idea_id: CL-IDEA-0046
+  title: Mắt Dán Kim Cân
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Tiệm tạp hóa
+  required_props:
+  - Cân đồng hồ
+  - Túi cam
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-21 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - cân thiếu cân đủ ngoài chợ
+  - mặc cả ngoài chợ bình dân
+  topic: Chợ và mua bán
+  conflict: Nhân Viên vừa cân cam vừa hỏi thăm chuyện Cu Lươn rất sôi nổi, Mẹ Lé vẫn
+    cười đáp niềm nở nhưng nghiêng hẳn đầu dán mắt vào vạch kim cân và chốt gọn thiếu
+    lạng rưỡi.
+  character_ids:
+  - CL-CHR-003
+  - CL-CHR-007
+  motivations: Nhân Viên giữ không khí niềm nở bán nhanh; Mẹ Lé kiểm tra cân chuẩn
+    mà vẫn giữ hòa khí.
+  hook: Nhân Viên hỏi thăm Cu Lươn rối rít đúng lúc đặt túi cam lên cân đồng hồ.
+  comedy_mechanism: CM-09 (Hài tỉnh bơ)
+  comedy_mechanism_id: CM-09
+  financial_domain: true
+  twist: Giữa câu khen con ngoan, Mẹ Lé chêm thẳng số lạng thiếu trên kim cân không
+    lệch nhịp.
+  punchline: 'Mẹ Lé: ''Cháu nó dạo này ngoan lắm... mà kim cân đang thiếu lạng rưỡi
+    em ạ.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-21)
+  story_pattern: Nói chuyện xã giao niềm nở nhưng mắt dán chặt vào kim cân
+  conflict_type: Mua bán đời thường
+  winner_character: CL-CHR-003
+  loser_character: null
+  twist_type: Chêm câu chốt giữa chuyện xã giao
+  ending_type: Chốt gọn tỉnh bơ
+  character_dynamic: CL-CHR-003 <-> CL-CHR-007
+  punchline_owner: CL-CHR-003
+- idea_id: CL-IDEA-0047
+  title: Quay Lưng Đi Chậm
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Tiệm tạp hóa
+  required_props:
+  - Chiếc nồi
+  - Túi xách
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-22 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - mặc cả ngoài chợ bình dân
+  topic: Chợ và mua bán
+  conflict: Bà Hàng Xóm mặc cả không được liền dùng chiêu quay lưng đi thật chậm ngoái
+    lại 3 lần chờ gọi giảm giá, nhưng Nhân Viên lại cười vẫy tay tiễn khách cực lịch
+    sự.
+  character_ids:
+  - CL-CHR-006
+  - CL-CHR-007
+  motivations: Bà Hàng Xóm muốn được gọi giật lại giảm giá; Nhân Viên giữ đúng giá
+    niêm yết.
+  hook: Bà Hàng Xóm tuyên bố đi chỗ khác rồi bước đi chậm như quay chậm ngoái lại
+    liên tục.
+  comedy_mechanism: CM-01 (Khôn lỏi gặp cao thủ)
+  comedy_mechanism_id: CM-01
+  financial_domain: true
+  twist: Nhân Viên không gọi lại mà lễ phép chúc đi thong thả, buộc bà phải bịa cớ
+    quay lại mua đúng giá cũ.
+  punchline: 'Nhân Viên: ''Dạ chị đi cẩn thận nhé, hẹn gặp lại chị ạ!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-22)
+  story_pattern: Giả vờ bỏ đi chờ gọi giảm giá gặp nhân viên chúc đi thong thả
+  conflict_type: Mặc cả ngoài chợ
+  winner_character: CL-CHR-007
+  loser_character: CL-CHR-006
+  twist_type: Phản tác dụng hành động
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-006 <-> CL-CHR-007
+  punchline_owner: CL-CHR-007
+- idea_id: CL-IDEA-0048
+  title: Chọn Mười Quả Lấy Quả Đầu
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Chợ
+  required_props:
+  - Rổ xoài
+  production_complexity: MEDIUM
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-23 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - chọn hoa quả ngọt gặp chùm chua
+  topic: Chợ và mua bán
+  conflict: Bố Lé nâng lên đặt xuống bình phẩm cả rổ xoài 10 quả rồi chốt đúng quả
+    đầu tiên Nhân Viên đưa; nghe nhắc liền chống chế phải so với 9 quả kia mới biết
+    nó chuẩn.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-007
+  motivations: Bố Lé muốn tỏ ra sành chọn trái cây; Nhân Viên kiên nhẫn chờ.
+  hook: Bố Lé bóp, ngửi cuống, cân tay cả rổ xoài với dáng vẻ chuyên gia.
+  comedy_mechanism: CM-10 (Cường điệu đời thường)
+  comedy_mechanism_id: CM-10
+  financial_domain: true
+  twist: null
+  punchline: 'Bố Lé: ''Phải so với chín quả kia mới biết quả đầu tiên nó ngon thật
+    chứ!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-23)
+  story_pattern: Bình phẩm kỹ thuật chọn cả rổ xoài rồi lấy đúng quả đầu tiên
+  conflict_type: Sĩ diện sành ăn
+  winner_character: null
+  loser_character: null
+  twist_type: Không twist — chống chế tỉnh bơ
+  ending_type: Hòa cả làng
+  character_dynamic: CL-CHR-002 <-> CL-CHR-007
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0049
+  title: Để Anh Đi Một Vòng
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Địa điểm dịch vụ (Cửa hàng)
+  required_props:
+  - Áo khoác gắn thẻ giá 2.5 triệu
+  production_complexity: MEDIUM
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-24 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - mặc cả ngoài chợ bình dân
+  topic: Sĩ diện & Mua bán
+  conflict: Nghe giá áo khoác 2,5 triệu, Bố Lé khen đẹp rồi dùng câu mật mã 'để anh
+    đi một vòng rồi quay lại'; Cu Lươn liền hỏi to bố có quay lại thật không hay giống
+    hôm xem giày.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-001
+  - CL-CHR-007
+  motivations: Bố Lé muốn rút lui giữ thể diện; Cu Lươn hỏi thật vì nhớ chuyện hôm
+    trước.
+  hook: Bố Lé đặt chiếc áo xuống rất nhẹ nhàng, hẹn Nhân Viên đi một vòng quay lại.
+  comedy_mechanism: CM-06 (Trẻ con bóc phốt người lớn)
+  comedy_mechanism_id: CM-06
+  financial_domain: true
+  twist: Cu Lươn bóc thẳng trước mặt Nhân Viên rằng hôm xem giày bố cũng nói y hệt
+    rồi đi thẳng về nhà.
+  punchline: 'Cu Lươn: ''Bố có quay lại thật không, hay giống hôm đi xem giày ạ?'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-24)
+  story_pattern: Trẻ con dịch thẳng câu mật mã rút lui của người lớn trước mặt nhân
+    viên
+  conflict_type: Sĩ diện mua sắm
+  winner_character: CL-CHR-001
+  loser_character: CL-CHR-002
+  twist_type: Bóc trần xã giao
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-002 <-> CL-CHR-001
+  punchline_owner: CL-CHR-001
+- idea_id: CL-IDEA-0050
+  title: Sáu Đôi Đũa Trên Không
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Mâm cỗ
+  - 6 đôi đũa
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-25 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - mời cơm xã giao ngoài ngõ
+  topic: Ăn cỗ & Gia đình
+  conflict: Ngồi mâm cỗ ai cũng giơ đũa lơ lửng mời người bên cạnh gắp trước 2 vòng
+    khiến Cu Lươn đói meo; Ông Nội gắp thẳng miếng gà bỏ vào bát cháu bảo ăn đi kẻo
+    nguội.
+  character_ids:
+  - CL-CHR-005
+  - CL-CHR-001
+  - CL-CHR-002
+  - CL-CHR-004
+  motivations: Người lớn giữ phép lịch sự; Cu Lươn đói bụng; Ông Nội thực tế.
+  hook: Cả mâm giơ đũa lơ lửng mời qua mời lại không ai dám chạm đĩa gà.
+  comedy_mechanism: CM-09 (Hài tỉnh bơ)
+  comedy_mechanism_id: CM-09
+  financial_domain: false
+  twist: Ông Nội phá băng gắp luôn cho Cu Lươn khiến cả mâm thở phào gắp tới tấp.
+  punchline: 'Ông Nội: ''Ngồi mời thêm phút nữa là gà nó bay mất đấy. Ăn đi.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-25)
+  story_pattern: Cả mâm kẹt vòng lặp mời nhau khai đũa bị Ông Nội phá băng trong 2
+    giây
+  conflict_type: Khách sáo mâm cỗ
+  winner_character: CL-CHR-005
+  loser_character: null
+  twist_type: Hành động thực dụng phá băng
+  ending_type: Thắng êm
+  character_dynamic: CL-CHR-005 <-> CL-CHR-001
+  punchline_owner: CL-CHR-005
+- idea_id: CL-IDEA-0051
+  title: Phong Bì Quên Ghi Tên
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Đầu ngõ
+  required_props:
+  - Hòm tiền mừng
+  - Phong bì trắng
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-26 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - chọn phong bì mừng cưới
+  - sổ ghi tiền mừng cưới tân gia
+  topic: Ăn cỗ & Đám cưới
+  conflict: Bố Lé thả phong bì cưới vào thùng xong mới nhớ quên ghi tên, đứng ghé
+    mắt nhìn khe thùng bị Bác Tám tưởng định rút tiền lại; Mẹ Lé nhắn tin chốt giờ
+    thả phong bì cho gia chủ.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-003
+  - CL-CHR-004
+  motivations: Bố Lé sợ mất công đi mừng mà gia chủ không biết tên; Mẹ Lé xử lý gọn.
+  hook: Bố Lé đứng ghé sát mắt nhìn vào khe hòm tiền mừng đầy tiếc nuối.
+  comedy_mechanism: CM-04 (Sĩ diện)
+  comedy_mechanism_id: CM-04
+  financial_domain: true
+  twist: Bố Lé định thả thêm tờ giấy chú thích tên vào thùng, Mẹ Lé nhắn thẳng cho
+    gia chủ.
+  punchline: 'Bố Lé: ''Bỏ tiền thật mà thành đi mừng ẩn danh thì cay quá em ạ!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-26)
+  story_pattern: Thả phong bì trắng quên ghi tên sợ thành đi mừng ẩn danh
+  conflict_type: Văn hóa đám cưới VN
+  winner_character: CL-CHR-003
+  loser_character: CL-CHR-002
+  twist_type: Giải pháp thực tế cứu nguy
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-002 <-> CL-CHR-003
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0052
+  title: Khách Nhiệt Tình Hơn Chủ Nhà
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Đầu ngõ
+  required_props:
+  - Ấm trà
+  - Phong bì mừng
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-27 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - ngồi cùng mâm người hay hỏi lương
+  topic: Ăn cỗ & Sĩ diện
+  conflict: Sang ăn cỗ hàng xóm, Bố Lé đứng rót trà mời mọc nhiệt tình hơn cả chủ
+    nhà khiến khách lạ tưởng nhầm đưa luôn phong bì mừng, bị Bác Tám chọc quê.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-004
+  - CL-CHR-006
+  motivations: Bố Lé muốn tỏ ra có tiếng nói trong xóm; Bác Tám trêu nhẹ.
+  hook: Bố Lé đứng hô hào mời khách ăn tự nhiên như chủ tiệc thật.
+  comedy_mechanism: CM-04 (Sĩ diện)
+  comedy_mechanism_id: CM-04
+  financial_domain: false
+  twist: Khách lạ trịnh trọng đưa phong bì mừng cho Bố Lé khiến bố đứng hình trước
+    mặt Bác Tám.
+  punchline: 'Bác Tám: ''Chú tiếp khách khéo quá, tí nữa người ta đưa luôn cả hóa
+    đơn cỗ cho chú thanh toán đấy.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-27)
+  story_pattern: Đi ăn cỗ mải tiếp khách đến mức người lạ tưởng nhầm chủ nhà đưa phong
+    bì
+  conflict_type: Sĩ diện xã giao
+  winner_character: CL-CHR-004
+  loser_character: CL-CHR-002
+  twist_type: Hiểu nhầm vai trò
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-002 <-> CL-CHR-004
+  punchline_owner: CL-CHR-004
+- idea_id: CL-IDEA-0053
+  title: Quyển Vở Lộn Ngược
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Sách giáo khoa mở ngược
+  - Bút
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: NEEDS_HUMAN_REVIEW
+  inspiration_source: Observation First (OBS-29 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - ôn bài sát giờ kiểm tra
+  topic: Trẻ con & Gia đình
+  conflict: Cu Lươn nghe tiếng xe bố lập tức ngồi vào bàn đọc bài cực chăm nhưng sách
+    mở ngược; Bố Lé không mắng mà lặng lẽ xoay xuôi sách lại bảo đọc cho đỡ mỏi cổ.
+  character_ids:
+  - CL-CHR-001
+  - CL-CHR-002
+  motivations: Cu Lươn muốn giữ hình ảnh ngoan; Bố Lé bắt bài nhưng thương con theo
+    kiểu hóm hỉnh.
+  hook: Cu Lươn gật gù đọc bài rất nghiêm túc trên trang sách lộn ngược hoàn toàn.
+  comedy_mechanism: CM-01 (Khôn lỏi gặp cao thủ)
+  comedy_mechanism_id: CM-01
+  financial_domain: false
+  twist: Bố Lé thử hỏi đọc đoạn nào, Cu Lươn bịa trôi chảy -> Bố lặng lẽ xoay xuôi
+    quyển sách lại.
+  punchline: 'Bố Lé: ''Giỏi lắm, nhưng xoay xuôi sách lại đọc cho đỡ chóng mặt con
+    nhé.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-29)
+  story_pattern: Giả chăm học siêu tốc bị lộ vì mở ngược sách nhưng bố xử lý ấm áp
+  conflict_type: Học hành & Tình cha con
+  winner_character: CL-CHR-002
+  loser_character: CL-CHR-001
+  twist_type: Bắt bài nhẹ nhàng có tình người
+  ending_type: Ấm áp hài hước
+  character_dynamic: CL-CHR-001 <-> CL-CHR-002
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0054
+  title: Quỹ Lớp Chuyển Khoản
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Điện thoại mở app ngân hàng
+  - Tiền mặt
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-30 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - xin tiền mẹ mua đồ học tập
+  topic: Trẻ con & Công nghệ
+  conflict: Cu Lươn xin 50k đóng quỹ lớp, Mẹ Lé mở app định chuyển thẳng cô giáo khiến
+    cậu lập tức tự hạ xuống đúng 35k; Mẹ Lé đưa 35k kèm thưởng 5k vì thành thật kịp
+    lúc.
+  character_ids:
+  - CL-CHR-001
+  - CL-CHR-003
+  motivations: Cu Lươn muốn dư 15k ăn vặt; Mẹ Lé biết tỏng nhưng dạy con nhẹ nhàng.
+  hook: Mẹ Lé mở màn hình app chuyển khoản có sẵn tên cô giáo khi Cu Lươn vừa xin
+    50 nghìn.
+  comedy_mechanism: CM-01 (Khôn lỏi gặp cao thủ)
+  comedy_mechanism_id: CM-01
+  financial_domain: true
+  twist: Cu Lươn vội tự sửa từ 50k xuống 35k trong 3 giây; Mẹ Lé thưởng thêm 5k tiền
+    thành thật.
+  punchline: 'Cu Lươn: ''Khoan mẹ ơi, thực ra cô thu ba lăm nghìn thôi, con nhớ nhầm!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-30)
+  story_pattern: Làm tròn tiền quỹ lớp gặp app chuyển khoản liền tự hạ giá trong 3
+    giây
+  conflict_type: Công nghệ vs mánh trẻ con
+  winner_character: CL-CHR-003
+  loser_character: CL-CHR-001
+  twist_type: Tự khai giá thật + thưởng thành thật
+  ending_type: Ấm áp hài hước
+  character_dynamic: CL-CHR-001 <-> CL-CHR-003
+  punchline_owner: CL-CHR-001
+- idea_id: CL-IDEA-0055
+  title: Cô Giáo Ra Sai Đề
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Vở bài tập
+  - Tờ nháp gạch xóa chi chít
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-31 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - ôn bài sát giờ kiểm tra
+  topic: Trẻ con & Gia đình
+  conflict: Bố Lé tự tin kèm toán tiểu học cho Cu Lươn nhưng nháp kín phương trình
+    vẫn bí nên đổ lỗi sai đề; Mẹ Lé nhìn 3 giây giải gọn bằng phép cộng trừ.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-001
+  - CL-CHR-003
+  motivations: Bố Lé muốn giữ uy thông minh trước con; Cu Lươn chỉ muốn biết cách
+    làm gọn.
+  hook: Bố Lé gạch xóa kín nửa tờ giấy nháp đầy ẩn x, y cho bài toán đếm táo.
+  comedy_mechanism: CM-04 (Sĩ diện)
+  comedy_mechanism_id: CM-04
+  financial_domain: false
+  twist: Mẹ Lé giải trong 2 dòng; Bố Lé chống chế là đang dạy con tư duy cấp hai trước.
+  punchline: 'Bố Lé: ''Bài này chắc chắn in sai đề. Không thì bố dạy con cách giải
+    cấp hai trước vậy.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-31)
+  story_pattern: Vênh mặt kèm toán tiểu học bị bí phải đổ lỗi cô giáo ra sai đề
+  conflict_type: Sĩ diện làm bố
+  winner_character: CL-CHR-003
+  loser_character: CL-CHR-002
+  twist_type: Chống chế sĩ diện
+  ending_type: Hớ sĩ diện
+  character_dynamic: CL-CHR-002 <-> CL-CHR-001
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0056
+  title: Bàn Tay Che Cột Điểm
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - Sổ liên lạc
+  - Bút bi
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-32 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - giấu bài kiểm tra điểm tròn
+  - bố ký sổ liên lạc hộ con
+  topic: Trẻ con & Gia đình
+  conflict: Cu Lươn canh lúc bố đang xem bóng đá vui liền đưa sổ liên lạc ký nhanh
+    với bàn tay xòe ép chặt cột điểm; bố nhấc tay lên thấy điểm 6 bình thường nên
+    xoa đầu an ủi.
+  character_ids:
+  - CL-CHR-001
+  - CL-CHR-002
+  motivations: Cu Lươn sợ điểm 6 bị cắt suất đi chơi; Bố Lé thương con không quá khắt
+    khe.
+  hook: Cu Lươn dí sổ liên lạc sát mặt bố, cả bàn tay xòe dính chặt đúng cột điểm.
+  comedy_mechanism: CM-03 (Hiểu nhầm)
+  comedy_mechanism_id: CM-03
+  financial_domain: false
+  twist: Bố Lé nhấc tay con ra thấy điểm 6 không hề tệ như tưởng tượng rồi trêu hồi
+    bé bố còn viết xấu hơn.
+  punchline: 'Bố Lé: ''Tay con dính keo vào cột điểm à, nhấc lên bố xem nào.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-32)
+  story_pattern: Xòe bàn tay che cột điểm cực lộ nhưng hóa ra điểm không tệ, bố an
+    ủi ấm áp
+  conflict_type: Học hành & Tình cha con
+  winner_character: null
+  loser_character: null
+  twist_type: Tử tế bất ngờ
+  ending_type: Ấm áp hài hước
+  character_dynamic: CL-CHR-001 <-> CL-CHR-002
+  punchline_owner: CL-CHR-002
+- idea_id: CL-IDEA-0057
+  title: Đừng Xem Điện Thoại Nữa
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Phòng khách
+  required_props:
+  - 2 điện thoại
+  - Quyển sách
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-33 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - trẻ con dùng tiếng lóng ông bà không hiểu
+  topic: Công nghệ trong sinh hoạt
+  conflict: Bố Lé dán mắt xem livestream bán cần câu nhưng cứ nhắc Cu Lươn tắt điện
+    thoại hại mắt; Cu Lươn cất máy đọc sách trước để Mẹ Lé bước ra thu luôn máy của
+    Bố Lé.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-001
+  - CL-CHR-003
+  motivations: Bố Lé muốn tỏ ra nghiêm khắc; Cu Lươn chứng minh sự công bằng bằng
+    hành động.
+  hook: Bố Lé mắt dán màn hình livestream nhưng tay chỉ nhắc Cu Lươn tắt điện thoại.
+  comedy_mechanism: CM-02 (Gậy ông đập lưng ông)
+  comedy_mechanism_id: CM-02
+  financial_domain: false
+  twist: Cu Lươn cất máy ngồi đọc sách ngoan ngoãn ngay trước lúc Mẹ Lé bước ra kiểm
+    tra.
+  punchline: 'Cu Lươn: ''Con tắt rồi ạ. Còn bố đang xem đến đoạn nào rồi bố?'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-33)
+  story_pattern: Mải xem livestream vẫn nhắc con tắt máy, con tắt trước rồi để mẹ
+    thu máy bố
+  conflict_type: Tiêu chuẩn kép công nghệ
+  winner_character: CL-CHR-001
+  loser_character: CL-CHR-002
+  twist_type: Đảo ngược giám sát
+  ending_type: Bị chơi lại
+  character_dynamic: CL-CHR-002 <-> CL-CHR-001
+  punchline_owner: CL-CHR-001
+- idea_id: CL-IDEA-0058
+  title: Quay Phim Mười Giây Đóng Băng
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Sân và cổng
+  required_props:
+  - Điện thoại hiện bộ đếm quay phim 00:09
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-35 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - chụp ảnh sống ảo góc sân nhà
+  topic: Công nghệ & Gia đình
+  conflict: Cả nhà xếp hàng cười cứng mặt chờ Ông Nội chụp ảnh suốt 10 giây đến mỏi
+    cơ má; hóa ra ông đang bấm quay phim và nghiêm túc đếm theo số giây đỏ trên màn
+    hình.
+  character_ids:
+  - CL-CHR-005
+  - CL-CHR-002
+  - CL-CHR-003
+  - CL-CHR-001
+  motivations: Cả nhà muốn ảnh đẹp; Ông Nội cẩn thận căn cho đủ nhịp.
+  hook: Ba người đứng cười nhe răng bất động trước hiên nhà trong khi mắt bắt đầu
+    giật vì mỏi.
+  comedy_mechanism: CM-03 (Hiểu nhầm)
+  comedy_mechanism_id: CM-03
+  financial_domain: false
+  twist: Ông Nội bảo máy đang đếm đến giây thứ chín -> cả nhà xem lại clip đứng đơ
+    rồi cùng bật cười.
+  punchline: 'Ông Nội: ''Cứ cười đi, máy này nó đang đếm đến giây thứ chín rồi.'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-35)
+  story_pattern: Cả nhà cười cứng mặt 10 giây tưởng chụp ảnh hóa ra Ông Nội đang quay
+    phim
+  conflict_type: Công nghệ & Gia đình
+  winner_character: null
+  loser_character: null
+  twist_type: Hài hành động tập thể ấm áp
+  ending_type: Ấm áp hài hước
+  character_dynamic: CL-CHR-005 <-> CL-CHR-002
+  punchline_owner: CL-CHR-005
+- idea_id: CL-IDEA-0059
+  title: Không Cần Quà Nhưng Hỏi Chỗ Mua
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Sân và cổng
+  required_props:
+  - Hộp bánh đặc sản có túi xách
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-37 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - quà quê mang lên chia hàng xóm
+  topic: Hàng xóm & Xã giao
+  conflict: Mẹ Lé mang bánh đặc sản sang biếu, Bà Hàng Xóm xua tay từ chối nhưng tay
+    đã đỡ quai túi hỏi giá; Mẹ Lé vờ cầm về thì bà lập tức giữ chặt túi lại rồi cả
+    hai cùng bật cười.
+  character_ids:
+  - CL-CHR-006
+  - CL-CHR-003
+  motivations: Bà Hàng Xóm giữ phép khiêm tốn nhưng thực sự thích hộp bánh; Mẹ Lé
+    trêu nhẹ thân tình.
+  hook: Bà Hàng Xóm miệng bảo không nhận đâu ngại lắm nhưng tay xoay hộp đọc nhãn
+    hiệu.
+  comedy_mechanism: CM-09 (Hài tỉnh bơ)
+  comedy_mechanism_id: CM-09
+  financial_domain: true
+  twist: Mẹ Lé vờ nói để cầm về -> Bà Hàng Xóm giữ chặt quai túi rồi mời vào bóc ăn
+    chung.
+  punchline: 'Bà Hàng Xóm: ''Ối mang về làm gì mất công, chị nhận cho em vui! Mà hộp
+    này mấy trăm thế?'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-37)
+  story_pattern: Miệng từ chối quà xã giao nhưng tay giữ chặt quai túi khi đối phương
+    vờ cầm về
+  conflict_type: Phép lịch sự xã hội
+  winner_character: null
+  loser_character: null
+  twist_type: Thử nhẹ phá lớp xã giao
+  ending_type: Ấm áp hài hước
+  character_dynamic: CL-CHR-006 <-> CL-CHR-003
+  punchline_owner: CL-CHR-006
+- idea_id: CL-IDEA-0060
+  title: Vũ Điệu Nhường Lối Đầu Ngõ
+  version: 1.0.0
+  status: INTERNAL_REVIEW
+  target_duration: 18-28s (ESTIMATED)
+  location: Đầu ngõ
+  required_props:
+  - Xe máy dựng bên lề ngõ
+  production_complexity: LOW
+  evergreen_or_trend: EVERGREEN
+  evidence_level: INTERNAL_CHECKED_ONLY
+  inspiration_source: Observation First (OBS-39 — VIETNAMESE_LIFE_OBSERVATIONS.md)
+  keywords:
+  - hàng xóm đỗ xe chắn cổng
+  topic: Đầu ngõ & Sĩ diện
+  conflict: Bố Lé và Bác Tám đi ngược chiều ở đoạn ngõ hẹp cùng né trái rồi né phải
+    3 lần liên tiếp như soi gương; Cu Lươn bình thản lách qua giữa bỏ lại hai ông
+    đứng hình.
+  character_ids:
+  - CL-CHR-002
+  - CL-CHR-004
+  - CL-CHR-001
+  motivations: Cả hai người lớn đều cố giữ vẻ lịch sự nhường đường.
+  hook: Bố Lé và Bác Tám bước sang trái cùng lúc, rồi bước sang phải cùng lúc 3 nhịp
+    liên tiếp.
+  comedy_mechanism: CM-10 (Cường điệu đời thường)
+  comedy_mechanism_id: CM-10
+  financial_domain: false
+  twist: Cu Lươn không nói gì lách gọn qua khe giữa đi thẳng; Bác Tám bảo Bố Lé đứng
+    im như cột điện.
+  punchline: 'Bác Tám: ''Chú đứng im đúng một chỗ cho bác đi vòng qua, đừng lịch sự
+    nữa!'''
+  similar_episodes: []
+  referenced_competitors:
+  - 03-story-engine/research/VIETNAMESE_HUMOR_REFERENCE.md
+  research_date: '2026-12-17'
+  research_evidence: 03-story-engine/research/VIETNAMESE_LIFE_OBSERVATIONS.md (OBS-39)
+  story_pattern: Hai người lớn tránh nhau đồng bộ 3 nhịp như múa, Cu Lươn lách thẳng
+    qua giữa
+  conflict_type: Phép lịch sự xã hội
+  winner_character: null
+  loser_character: null
+  twist_type: Hài hình thể tắt tiếng vẫn hiểu
+  ending_type: Hòa cả làng
+  character_dynamic: CL-CHR-002 <-> CL-CHR-004
+  punchline_owner: CL-CHR-004

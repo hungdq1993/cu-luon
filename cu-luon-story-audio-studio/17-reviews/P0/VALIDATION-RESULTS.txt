@@ -1,0 +1,25 @@
+=== CLSA WORKSPACE VALIDATION REPORT (PHASE-AWARE) ===
+Workspace : cu-luon-story-audio-studio
+Phase     : P0
+Mode      : FULL
+--- [A] GENERAL CHECKS ---
+[PASS] 01_REQUIRED_DIRECTORIES: Đủ 58/58 thư mục cốt lõi.
+[PASS] 02_REQUIRED_FILES: Đủ 50/50 file cốt lõi.
+[PASS] 03_UTF8_ENCODING: Tất cả 64 file văn bản hợp lệ UTF-8.
+[PASS] 04_YAML_PARSE: Parse thành công 7/7 file YAML.
+[PASS] 05_JSON_AND_MANIFEST: Parse thành công 3 file JSON + khớp 100% phase/package/SHA-256 trong 17-reviews/P0/FILE-MANIFEST.json.
+[PASS] 06_UNIQUE_REGISTRY_IDS: Tất cả 13 ID trong 13-registry/ đều duy nhất và đúng định dạng CL-*.
+[PASS] 07_CHARACTER_IDENTITY_AND_MAPPING: Khớp 7/7 nhân vật lõi với cast.js; tách bạch 4 lớp định danh cho CL-CHR-002 (Bố Lé / bo_lun / bo_le).
+[PASS] 08_INTERNAL_LINKS: Toàn bộ 396 liên kết tương đối trong 47 file Markdown đều hợp lệ.
+[PASS] 09_PROJECT_STATUS_GENERAL: Trạng thái chung hợp lệ: current_phase=P0 (WAITING_APPROVAL), thỏa mãn tiên quyết và đồng nhất review_package.
+[PASS] 10_APPROVAL_STATES: Không có trạng thái phê duyệt bất hợp lệ hoặc tự ý APPROVED/LOCKED.
+[PASS] 11_REFERENCES_AND_SECURITY: Không có tham chiếu hỏng, .env.example sạch và không phát hiện secret.
+[PASS] 12_PACKAGE_EXCLUSIONS: .gitignore đủ quy tắc và workspace sạch (0 .env, 0 nested .zip, 0 cache).
+--- [B] PHASE-SPECIFIC CHECKS (P0) ---
+[PASS] P0_01_NO_PREMATURE_LOCK: Chưa khóa Bible/Voice và 4 registry audio/episode rỗng hợp lệ tại P0.
+[PASS] P0_02_SUBSEQUENT_PHASES_IDLE: Toàn bộ P1..P12 đang ở trạng thái NOT_STARTED.
+[PASS] P0_03_P0_REVIEW_DELIVERABLES: Đủ 11/11 tài liệu hồ sơ 17-reviews/P0/.
+------------------------------------------------------------
+GENERAL   : 12/12 checks PASSED -> PASS
+PHASE(P0) : PASS
+OVERALL   : EXIT 0 (PASS)

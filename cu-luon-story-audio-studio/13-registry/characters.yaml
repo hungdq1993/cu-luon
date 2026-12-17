@@ -1,0 +1,244 @@
+# Sổ đăng ký nhân vật chính thức — CU LUON — STORY & AUDIO STUDIO (CLSA)
+# Single Source of Truth cho Character ID & Animation Role Mapping.
+# Lưu ý P0: Đây là baseline khởi tạo. Chưa khóa Character Bible (P2), chưa khóa giọng nói (P6),
+# chưa xác định tuổi chính xác và chưa tự thêm quan hệ huyết thống khi chưa có nguồn.
+
+schema_version: "1.0"
+asset_type: "character"
+last_updated: "2026-12-17"
+notes: >
+  Mô hình 4 lớp định danh nhân vật tách biệt hoàn toàn:
+  (1) display_name: Tên nhân vật dùng trong kịch bản (có thể đổi mà không làm gãy hệ thống);
+  (2) id: ID quản trị nội bộ bất biến vĩnh viễn (CL-CHR-*);
+  (3) animation_role: Mã vai ánh xạ sang cast.js ở Animation Studio downstream;
+  (4) legacy_downstream_role_aliases: Alias tương thích ngược dữ liệu cũ (không sửa source animation downstream).
+  Hỗ trợ mở rộng trong tương lai: thêm nhân vật, đổi display_name, thêm biệt danh,
+  bổ sung nghề nghiệp, mối quan hệ, voice_versions, ngừng xuất hiện (retired) và khôi phục.
+
+characters:
+  - id: "CL-CHR-001"
+    display_name: "Cu Lươn"
+    aliases: []
+    animation_role: "cu_luon"
+    animation_role_verified_source: "vn-shorts-studio-pro/skills/vu-tru-cu-luon/templates/cast.js"
+    version: "1.0.0"
+    status: "APPROVED"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/SOURCE_AUDIT.md"
+      - "02-universe/continuity/CHILD_CHARACTER_PROTECTION.md"
+    approval_evidence: "EP phê duyệt P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) ngày 2026-12-17; giữ APPROVED chưa LOCKED."
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: "02-universe/characters/CL-CHR-001_cu_luon.md"
+    checksum: null
+    baseline_personality:
+      - "Khôn lỏi"
+      - "Giả ngu"
+      - "Tỉnh bơ"
+      - "Ngây thơ đúng lúc"
+      - "Có đầu óc làm ăn"
+      - "Hỗn có duyên"
+    age: null
+    age_status: "UNKNOWN"
+    occupations: []
+    relationships_ref: "02-universe/relationships/RELATIONSHIP_MATRIX.md"
+    family_relations_locked: false
+    voice_versions: []
+    bible_locked: false
+    voice_locked: false
+    retired: false
+    notes: "Nhân vật trẻ em — tuyệt đối tuân thủ quy tắc bảo vệ nhân vật trẻ em trong CREATIVE_BASELINE.md."
+
+  - id: "CL-CHR-002"
+    display_name: "Bố Lé"
+    aliases:
+      - "Bố Lùn"
+    animation_role: "bo_lun"
+    legacy_downstream_role_aliases:
+      - "bo_le"
+    animation_role_verified_source: "vn-shorts-studio-pro/skills/vu-tru-cu-luon/templates/cast.js"
+    version: "1.0.0"
+    status: "APPROVED"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/SOURCE_AUDIT.md"
+    approval_evidence: "EP phê duyệt P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) ngày 2026-12-17; giữ APPROVED chưa LOCKED."
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: "02-universe/characters/CL-CHR-002_bo_le.md"
+    checksum: null
+    baseline_personality:
+      - "Sĩ diện"
+      - "Thích thể hiện"
+      - "Khôn vặt"
+      - "Sợ vợ"
+    age: null
+    age_status: "UNKNOWN"
+    occupations: []
+    relationships_ref: "02-universe/relationships/RELATIONSHIP_MATRIX.md"
+    family_relations_locked: false
+    voice_versions: []
+    bible_locked: false
+    voice_locked: false
+    retired: false
+    notes: "Chuẩn hóa 4 lớp tại P0.1: tên kịch bản 'Bố Lé' (alias 'Bố Lùn'), ID bất biến CL-CHR-002, mã animation cast.js 'bo_lun', legacy alias 'bo_le'. Không sửa source animation downstream và chưa khóa Character Bible tại P0."
+
+  - id: "CL-CHR-003"
+    display_name: "Mẹ Lé"
+    aliases: []
+    legacy_downstream_role_aliases:
+      - "me_ngheo"
+    animation_role: "me_le"
+    animation_role_verified_source: "vn-shorts-studio-pro/skills/vu-tru-cu-luon/templates/cast.js"
+    version: "1.0.0"
+    status: "APPROVED"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/SOURCE_AUDIT.md"
+    approval_evidence: "EP phê duyệt P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) ngày 2026-12-17; giữ APPROVED chưa LOCKED."
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: "02-universe/characters/CL-CHR-003_me_le.md"
+    checksum: null
+    baseline_personality:
+      - "Thực tế"
+      - "Sắc sảo"
+      - "Quản lý tài chính gia đình"
+    age: null
+    age_status: "UNKNOWN"
+    occupations: []
+    relationships_ref: "02-universe/relationships/RELATIONSHIP_MATRIX.md"
+    family_relations_locked: false
+    voice_versions: []
+    bible_locked: false
+    voice_locked: false
+    retired: false
+    notes: "Xung đột C1 đã ghi nhận: cast.js dùng me_le trong khi tập downstream xin-tien-nhau-noel có dùng khóa me_ngheo."
+
+  - id: "CL-CHR-004"
+    display_name: "Bác Tám"
+    aliases: []
+    animation_role: "bac_tam"
+    animation_role_verified_source: "vn-shorts-studio-pro/skills/vu-tru-cu-luon/templates/cast.js"
+    version: "1.0.0"
+    status: "APPROVED"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/SOURCE_AUDIT.md"
+    approval_evidence: "EP phê duyệt P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) ngày 2026-12-17; giữ APPROVED chưa LOCKED."
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: "02-universe/characters/CL-CHR-004_bac_tam.md"
+    checksum: null
+    baseline_personality:
+      - "Lọc lõi"
+      - "Từng trải"
+      - "Chuyên bắt bài"
+    age: null
+    age_status: "UNKNOWN"
+    occupations: []
+    relationships_ref: "02-universe/relationships/RELATIONSHIP_MATRIX.md"
+    family_relations_locked: false
+    voice_versions: []
+    bible_locked: false
+    voice_locked: false
+    retired: false
+    notes: "Vai diễn có thể mở rộng nghề nghiệp/trang phục ở downstream (tổ trưởng, thầy lang...) nhưng giữ nguyên ID CL-CHR-004."
+
+  - id: "CL-CHR-005"
+    display_name: "Ông Nội"
+    aliases: []
+    animation_role: "ong_noi"
+    animation_role_verified_source: "vn-shorts-studio-pro/skills/vu-tru-cu-luon/templates/cast.js"
+    version: "1.0.0"
+    status: "APPROVED"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/SOURCE_AUDIT.md"
+    approval_evidence: "EP phê duyệt P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) ngày 2026-12-17; giữ APPROVED chưa LOCKED."
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: "02-universe/characters/CL-CHR-005_ong_noi.md"
+    checksum: null
+    baseline_personality:
+      - "Cao thủ giả khờ"
+      - "Ít nói"
+      - "Sát thương cao"
+    age: null
+    age_status: "UNKNOWN"
+    occupations: []
+    relationships_ref: "02-universe/relationships/RELATIONSHIP_MATRIX.md"
+    family_relations_locked: false
+    voice_versions: []
+    bible_locked: false
+    voice_locked: false
+    retired: false
+    notes: "EP đã chốt Mô hình B (vai trò dịch vụ linh hoạt với lõi tính cách ổn định, TEMPORARY ROLE theo tập) ngày 2026-12-17. Chưa khóa Voice ID (thuộc P6)."
+
+  - id: "CL-CHR-006"
+    display_name: "Bà Hàng Xóm"
+    aliases: []
+    animation_role: "hang_xom"
+    animation_role_verified_source: "vn-shorts-studio-pro/skills/vu-tru-cu-luon/templates/cast.js"
+    version: "1.0.0"
+    status: "APPROVED"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/SOURCE_AUDIT.md"
+    approval_evidence: "EP phê duyệt P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) ngày 2026-12-17; giữ APPROVED chưa LOCKED."
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: "02-universe/characters/CL-CHR-006_ba_hang_xom.md"
+    checksum: null
+    baseline_personality:
+      - "Tò mò"
+      - "Thích hóng chuyện"
+      - "Hay nhờ vả"
+    age: null
+    age_status: "UNKNOWN"
+    occupations: []
+    relationships_ref: "02-universe/relationships/RELATIONSHIP_MATRIX.md"
+    family_relations_locked: false
+    voice_versions: []
+    bible_locked: false
+    voice_locked: false
+    retired: false
+    notes: "EP đã chốt Mô hình B (vai trò dịch vụ linh hoạt với lõi tính cách ổn định, TEMPORARY ROLE theo tập) ngày 2026-12-17. Chưa khóa Voice ID (thuộc P6)."
+
+  - id: "CL-CHR-007"
+    display_name: "Nhân Viên"
+    aliases: []
+    animation_role: "teller"
+    animation_role_verified_source: "vn-shorts-studio-pro/skills/vu-tru-cu-luon/templates/cast.js"
+    version: "1.0.0"
+    status: "APPROVED"
+    source: "PRODUCER_DECISION"
+    created_date: "2026-12-17"
+    updated_date: "2026-12-17"
+    dependencies:
+      - "00-governance/SOURCE_AUDIT.md"
+    approval_evidence: "EP phê duyệt P2 Character Bible (CLSA-P2-REVIEW-v1.0.zip) ngày 2026-12-17; giữ APPROVED chưa LOCKED."
+    usage_rights: "INTERNAL_IP_OWNER"
+    file_location: "02-universe/characters/CL-CHR-007_nhan_vien.md"
+    checksum: null
+    baseline_personality:
+      - "Lịch sự"
+      - "Chuyên nghiệp"
+      - "Tỉnh bơ"
+    age: null
+    age_status: "UNKNOWN"
+    occupations: []
+    relationships_ref: "02-universe/relationships/RELATIONSHIP_MATRIX.md"
+    family_relations_locked: false
+    voice_versions: []
+    bible_locked: false
+    voice_locked: false
+    retired: false
+    notes: "EP đã chốt Mô hình B (vai trò dịch vụ linh hoạt với lõi tính cách ổn định, TEMPORARY ROLE theo tập) ngày 2026-12-17. Chưa khóa Voice ID (thuộc P6)."

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clsa.local/schemas/registry-entry-base.schema.json",
+  "title": "CLSA Registry Entry Base Schema",
+  "description": "Hợp đồng metadata chuẩn 13 trường cho mọi tài sản được đăng ký trong 13-registry/*.yaml.",
+  "type": "object",
+  "required": [
+    "id",
+    "display_name",
+    "version",
+    "status",
+    "source",
+    "created_date",
+    "updated_date",
+    "dependencies",
+    "approval_evidence",
+    "usage_rights",
+    "file_location",
+    "checksum",
+    "notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CL-(CHR|SER|ARC|IDEA|EP|VO|BGM|SFX|SCRIPT|MIX|REV)-\\d{3,4}$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "INTERNAL_REVIEW",
+        "WAITING_APPROVAL",
+        "REWORK",
+        "BLOCKED",
+        "APPROVED",
+        "LOCKED",
+        "DEPRECATED",
+        "ARCHIVED"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval_evidence": {
+      "type": ["string", "null"]
+    },
+    "usage_rights": {
+      "type": ["string", "null"]
+    },
+    "file_location": {
+      "type": ["string", "null"]
+    },
+    "checksum": {
+      "type": ["string", "null"]
+    },
+    "notes": {
+      "type": ["string", "null"]
+    }
+  }
+}

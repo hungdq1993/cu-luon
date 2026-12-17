@@ -1,0 +1,9 @@
+# Sổ đăng ký âm nhạc (BGM / Themes / Motifs) — CU LUON — STORY & AUDIO STUDIO (CLSA)
+# Danh sách rỗng hợp lệ tại Phase P0 (Music Studio thuộc phạm vi Phase P7).
+
+schema_version: "1.0"
+asset_type: "music"
+last_updated: "2026-12-17"
+notes: "Chưa tạo hoặc đăng ký track nhạc tại P0. Mọi track tương lai bắt buộc có nguồn gốc và bằng chứng quyền sử dụng tại P7."
+
+music: []

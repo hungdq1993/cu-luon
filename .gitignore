@@ -1,0 +1,25 @@
+# Review & Backup Archives
+*.zip
+CLSA-*-REVIEW-*.zip
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS & Temporary Files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
