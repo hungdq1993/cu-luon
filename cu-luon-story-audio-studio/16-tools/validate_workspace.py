@@ -1320,7 +1320,7 @@ class Validator:
         # Thực thi thật story_engine_checks.py --json-summary và so sánh từng dòng kết quả + số liệu với báo cáo
         err_exec: list[str] = []
         se_script = self.root / "16-tools/story_engine_checks.py"
-        req_ids = [f"T{i:02d}" for i in range(1, 37)]
+        req_ids = [f"T{i:02d}" for i in range(1, 42)]
         req_base_24 = [f"T{i:02d}" for i in range(1, 25)]
         exec_summary: dict[str, Any] = {}
         exec_by_id: dict[str, dict[str, Any]] = {}
@@ -1362,7 +1362,7 @@ class Validator:
             ("17-reviews/P3/STORY-ENGINE-REGRESSION-REPORT.md", 3, 5),
             ("17-reviews/P3.2/EXECUTABLE-TEST-RESULTS.md", 3, 4),
         ]
-        exp_summary_tok = f"{exec_summary.get('passed_tests', 36)}/{exec_summary.get('total_tests', 36)}` PASS"
+        exp_summary_tok = f"{exec_summary.get('passed_tests', 41)}/{exec_summary.get('total_tests', 41)}` PASS"
         for rep_rel, actual_col, status_col in report_specs:
             rp = self.root / rep_rel
             if not rp.is_file():
@@ -1433,7 +1433,7 @@ class Validator:
             self.record_phase(
                 "P3_05_TARGETED_STORY_ENGINE_TESTS",
                 "PASS",
-                f"Thực thi thật story_engine_checks.py PASS {exec_summary.get('passed_tests')}/{exec_summary.get('total_tests')} (ID duy nhất T01–T36), 60 cards / 1.770 cặp thật, khớp 100% nội dung từng dòng với 4 báo cáo.",
+                f"Thực thi thật story_engine_checks.py PASS {exec_summary.get('passed_tests')}/{exec_summary.get('total_tests')} (ID duy nhất T01–T41), 60 cards / 1.770 cặp thật, khớp 100% nội dung từng dòng với 4 báo cáo.",
             )
 
         # P3_06: Biên phạm vi P3 (không khóa bible/voice/family, 4 registry audio/episode rỗng, 0 kịch bản P4)

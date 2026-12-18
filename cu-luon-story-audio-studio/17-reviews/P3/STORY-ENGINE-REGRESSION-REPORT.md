@@ -1,9 +1,9 @@
-# STORY ENGINE TARGETED & REGRESSION TESTS RESULTS (`T01`–`T36`)
+# STORY ENGINE TARGETED & REGRESSION TESTS RESULTS (`T01`–`T41`)
 
 - **Công cụ thực thi:** `16-tools/story_engine_checks.py` (chạy thực tế, không hardcode PASS)
 - **Nguồn dữ liệu kiểm thử quy tắc:** `SIMULATED_TEST_DATA` (tách biệt với lịch sử phát hành thật)
 - **Kiểm tra dữ liệu thật:** `60` Idea Cards duy nhất (`schema_errors=0`), `1770` cặp ý tưởng thật đã quét (`PUBLISHED=0`, `UNPRODUCED=60`).
-- **Tổng kết:** **`36/36` PASS**
+- **Tổng kết:** **`41/41` PASS**
 
 | Mã | Tình huống kiểm thử | Kỳ vọng | Kết quả thực tế | Bằng chứng | Trạng thái | Giới hạn đã biết |
 | :-: | :--- | :--- | :--- | :--- | :-: | :--- |
@@ -43,3 +43,8 @@
 | `T34` | Verdict DIFFERENT nhưng dữ liệu mâu thuẫn | risk_level=CONFLICTING_COMPARISON_DATA + status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'CONFLICTING_COMPARISON_DATA', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | evaluate_structured_comparison() consistency check | **PASS** | Mâu thuẫn dữ liệu bắt buộc chuyển NEEDS_HUMAN_REVIEW |
 | `T35` | Nhiều nguồn, một nguồn DIFFERENT và một nguồn DUPLICATE | risk_level=HIGH_RISK + can_claim_low_risk=False + can_confirm_plot_different=False | `{'risk_level': 'HIGH_RISK', 'status': 'CONTENT_REVIEWED', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | assess_external_originality() multi-hit aggregation | **PASS** | Một nguồn DUPLICATE phải chặn toàn bộ kết quả low_risk |
 | `T36` | Nhiều nguồn liên quan có bằng chứng đầy đủ, nhất quán và thực sự DIFFERENT | risk_level=REVIEWED_DIFFERENT + status=CONTENT_REVIEWED + can_claim_low_risk=True + can_confirm_plot_different=True | `{'risk_level': 'REVIEWED_DIFFERENT', 'status': 'CONTENT_REVIEWED', 'can_claim_low_risk': True, 'can_confirm_plot_different': True, 'requires_human_review': False}` | assess_external_originality() multi-hit all DIFFERENT | **PASS** | Chỉ cho phép low_risk khi mọi nguồn liên quan đều hợp lệ và DIFFERENT |
+| `T37` | Relevance chuẩn 'R3' với đủ bằng chứng DIFFERENT | risk_level=REVIEWED_DIFFERENT + status=CONTENT_REVIEWED + can_claim_low_risk=True | `{'risk_level': 'REVIEWED_DIFFERENT', 'status': 'CONTENT_REVIEWED', 'can_claim_low_risk': True, 'can_confirm_plot_different': True, 'requires_human_review': False}` | normalize_relevance('R3') | **PASS** | Chuẩn hóa R3 hợp lệ |
+| `T38` | Relevance có khoảng trắng & chữ thường ' r3 ' (cả DIFFERENT lẫn DUPLICATE) | Normalize thành R3 -> DIFFERENT trả REVIEWED_DIFFERENT; DUPLICATE trả HIGH_RISK | `diff=REVIEWED_DIFFERENT, dup=HIGH_RISK` | normalize_relevance(' r3 ') | **PASS** | Không bỏ lọt nguồn có relevance chưa strip/upper |
+| `T39` | Nguồn có relevance=None (null) | risk_level=UNVERIFIED_INVALID_RELEVANCE + status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'UNVERIFIED_INVALID_RELEVANCE', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | assess_external_originality() invalid_hits guard | **PASS** | Không âm thầm bỏ qua nguồn null relevance |
+| `T40` | Nguồn có relevance='unknown' | risk_level=UNVERIFIED_INVALID_RELEVANCE + status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'UNVERIFIED_INVALID_RELEVANCE', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | assess_external_originality() invalid_hits guard | **PASS** | Dữ liệu relevance ngoài R0–R5 bắt buộc human review |
+| `T41` | Mixed-source: 1 nguồn ' r3 ' DIFFERENT + 1 nguồn relevance='unknown' | Không bỏ qua nguồn lỗi -> UNVERIFIED_INVALID_RELEVANCE + NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'UNVERIFIED_INVALID_RELEVANCE', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | assess_external_originality() mixed-source guard | **PASS** | Nguồn lỗi trong danh sách nhiều nguồn phải chặn low_risk |

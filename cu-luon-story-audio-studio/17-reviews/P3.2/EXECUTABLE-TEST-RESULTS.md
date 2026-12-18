@@ -1,11 +1,11 @@
 # EXECUTABLE TEST RESULTS — BẰNG CHỨNG THỰC THI THẬT (P3.2 — FIX 04)
 
 - **Ngày chạy:** `2026-12-18`
-- **Nguyên tắc Executable QA:** `16-tools/validate_workspace.py` gọi trực tiếp `python3 16-tools/story_engine_checks.py --json-summary` qua `subprocess.run()`, kiểm tra `exit_code == 0`, kiểm tra tập ID `T01`–`T36` duy nhất, so sánh từng dòng `actual`/`status` và `real_data_metrics` giữa thực thi thật và báo cáo — **không** dùng việc đếm chuỗi `PASS` trong Markdown làm bằng chứng duy nhất.
+- **Nguyên tắc Executable QA:** `16-tools/validate_workspace.py` gọi trực tiếp `python3 16-tools/story_engine_checks.py --json-summary` qua `subprocess.run()`, kiểm tra `exit_code == 0`, kiểm tra tập ID `T01`–`T41` duy nhất, so sánh từng dòng `actual`/`status` và `real_data_metrics` giữa thực thi thật và báo cáo — **không** dùng việc đếm chuỗi `PASS` trong Markdown làm bằng chứng duy nhất.
 
-## 1. Kết quả thực thi `16-tools/story_engine_checks.py` (`T01`–`T36` + 60 cards / 1.770 cặp)
+## 1. Kết quả thực thi `16-tools/story_engine_checks.py` (`T01`–`T41` + 60 cards / 1.770 cặp)
 - **Idea Cards thật:** `60` (`schema_errors=0`) | **Cặp đã quét:** `1770` (`PUBLISHED=0`, `UNPRODUCED=60`).
-- **Targeted & External Originality Regression Tests:** **`36/36` PASS** (`T01`–`T24` cốt lõi + `T25`–`T36` External Originality strict whitelist & structured verdict, `0` ID trùng, `0` ID thiếu).
+- **Targeted & External Originality Regression Tests:** **`41/41` PASS** (`T01`–`T24` cốt lõi + `T25`–`T41` External Originality strict whitelist, structured verdict & relevance normalization, `0` ID trùng, `0` ID thiếu).
 
 | Mã | Tình huống kiểm thử | Kỳ vọng | Kết quả thực tế | Trạng thái |
 | :-: | :--- | :--- | :--- | :-: |
@@ -45,6 +45,11 @@
 | `T34` | Verdict DIFFERENT nhưng dữ liệu mâu thuẫn | risk_level=CONFLICTING_COMPARISON_DATA + status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'CONFLICTING_COMPARISON_DATA', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | **PASS** |
 | `T35` | Nhiều nguồn, một nguồn DIFFERENT và một nguồn DUPLICATE | risk_level=HIGH_RISK + can_claim_low_risk=False + can_confirm_plot_different=False | `{'risk_level': 'HIGH_RISK', 'status': 'CONTENT_REVIEWED', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | **PASS** |
 | `T36` | Nhiều nguồn liên quan có bằng chứng đầy đủ, nhất quán và thực sự DIFFERENT | risk_level=REVIEWED_DIFFERENT + status=CONTENT_REVIEWED + can_claim_low_risk=True + can_confirm_plot_different=True | `{'risk_level': 'REVIEWED_DIFFERENT', 'status': 'CONTENT_REVIEWED', 'can_claim_low_risk': True, 'can_confirm_plot_different': True, 'requires_human_review': False}` | **PASS** |
+| `T37` | Relevance chuẩn 'R3' với đủ bằng chứng DIFFERENT | risk_level=REVIEWED_DIFFERENT + status=CONTENT_REVIEWED + can_claim_low_risk=True | `{'risk_level': 'REVIEWED_DIFFERENT', 'status': 'CONTENT_REVIEWED', 'can_claim_low_risk': True, 'can_confirm_plot_different': True, 'requires_human_review': False}` | **PASS** |
+| `T38` | Relevance có khoảng trắng & chữ thường ' r3 ' (cả DIFFERENT lẫn DUPLICATE) | Normalize thành R3 -> DIFFERENT trả REVIEWED_DIFFERENT; DUPLICATE trả HIGH_RISK | `diff=REVIEWED_DIFFERENT, dup=HIGH_RISK` | **PASS** |
+| `T39` | Nguồn có relevance=None (null) | risk_level=UNVERIFIED_INVALID_RELEVANCE + status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'UNVERIFIED_INVALID_RELEVANCE', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | **PASS** |
+| `T40` | Nguồn có relevance='unknown' | risk_level=UNVERIFIED_INVALID_RELEVANCE + status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'UNVERIFIED_INVALID_RELEVANCE', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | **PASS** |
+| `T41` | Mixed-source: 1 nguồn ' r3 ' DIFFERENT + 1 nguồn relevance='unknown' | Không bỏ qua nguồn lỗi -> UNVERIFIED_INVALID_RELEVANCE + NEEDS_HUMAN_REVIEW + can_claim_low_risk=False | `{'risk_level': 'UNVERIFIED_INVALID_RELEVANCE', 'status': 'NEEDS_HUMAN_REVIEW', 'can_claim_low_risk': False, 'can_confirm_plot_different': False, 'requires_human_review': True}` | **PASS** |
 
 ## 2. Xác minh bổ sung (Negative Tests & Full Workspace Validation)
 - `python3 16-tools/validate_workspace.py --phase P3`: kiểm định toàn bộ `12/12 GENERAL` + `10/10 PHASE(P3)` gồm thực thi thật `story_engine_checks.py` (`P3_05`) và kiểm toán SSOT Mapping (`P3_10`).

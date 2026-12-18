@@ -383,18 +383,18 @@ def run_regression_suite(src_root: Path) -> list[tuple[str, str, bool, str]]:
             f"exit={p.returncode}; caught_by_P3_10={'[FAIL] P3_10_SSOT_MAPPING_INTEGRITY' in p.stdout}",
         ))
 
-    # T14 (Negative — FIX 04): Báo cáo TARGETED_TESTS_RESULTS.md giả lặp T01 36 lần phải FAIL
+    # T14 (Negative — FIX 04): Báo cáo TARGETED_TESTS_RESULTS.md giả lặp T01 41 lần phải FAIL
     with tempfile.TemporaryDirectory(prefix="clsa-t14-") as tmp:
         ws = copy_workspace(src_root, Path(tmp))
         tt = ws / "03-story-engine/originality/TARGETED_TESTS_RESULTS.md"
-        fake_lines = ["# FAKE REPORT", "- **Tổng kết:** **`36/36` PASS**", "| Mã | A | B | C | D | Trạng thái | E |", "| :-: | :-: | :-: | :-: | :-: | :-: | :-: |"]
-        fake_lines.extend(["| `T01` | fake | fake | fake | fake | **PASS** | fake |" for _ in range(36)])
+        fake_lines = ["# FAKE REPORT", "- **Tổng kết:** **`41/41` PASS**", "| Mã | A | B | C | D | Trạng thái | E |", "| :-: | :-: | :-: | :-: | :-: | :-: | :-: |"]
+        fake_lines.extend(["| `T01` | fake | fake | fake | fake | **PASS** | fake |" for _ in range(41)])
         tt.write_text("\n".join(fake_lines) + "\n", encoding="utf-8")
         p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
         ok = p.returncode != 0 and "[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS" in p.stdout
         results.append((
             "T14",
-            "[Negative] Báo cáo Markdown lặp T01 36 lần (thiếu T02–T36) phải FAIL",
+            "[Negative] Báo cáo Markdown lặp T01 41 lần (thiếu T02–T41) phải FAIL",
             ok,
             f"exit={p.returncode}; caught_by_P3_05={'[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS' in p.stdout}",
         ))
