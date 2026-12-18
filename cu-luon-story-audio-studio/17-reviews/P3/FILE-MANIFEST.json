@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T16:37:39Z",
+  "generated_at": "2026-12-18T16:50:16Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 279,
+  "total_files": 282,
   "files": [
     {
       "relative_path": ".env.example",
@@ -750,6 +750,21 @@
       "relative_path": "17-reviews/README.md",
       "size_bytes": 1552,
       "sha256": "2e262f523b7ef447e4a66b45826261a1187724dcc45c82c9fa27fd2dfc27fbc6"
+    },
+    {
+      "relative_path": "17-reviews/INDEPENDENT-CREATIVE-TEST/01-BLIND-TEST.md",
+      "size_bytes": 7787,
+      "sha256": "45e55b1f732bff7dd5782ceda2df1c4859a058c5796e991db2776ad78e7a0681"
+    },
+    {
+      "relative_path": "17-reviews/INDEPENDENT-CREATIVE-TEST/02-CREATIVE-EVALUATION.md",
+      "size_bytes": 21490,
+      "sha256": "8bfaa260e4c6d11114f5b137d4bec1fc151c789824e8c641fda0c403fc2324b6"
+    },
+    {
+      "relative_path": "17-reviews/INDEPENDENT-CREATIVE-TEST/03-VALIDATION-RESULTS.md",
+      "size_bytes": 4929,
+      "sha256": "c5905e69681b23d5f6c32cc8dc0f559b0f2f9632de2e7447c882e44fd776ff15"
     },
     {
       "relative_path": "17-reviews/P0/EXECUTIVE-SUMMARY.md",
