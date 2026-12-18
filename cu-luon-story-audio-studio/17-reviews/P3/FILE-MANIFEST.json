@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T09:31:20Z",
+  "generated_at": "2026-12-18T09:45:23Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 275,
+  "total_files": 279,
   "files": [
     {
       "relative_path": ".env.example",
@@ -1100,6 +1100,26 @@
       "relative_path": "17-reviews/P3.2/REAL-DATA-ORIGINALITY-REPORT.md",
       "size_bytes": 9295,
       "sha256": "d792cab022004b904f7cf48e828726e82c857f2f65a491c0a55e068e876e3b9f"
+    },
+    {
+      "relative_path": "17-reviews/P4-FINAL/CREATIVE-FINAL-BLIND-TEST.md",
+      "size_bytes": 5052,
+      "sha256": "e6e67f011a4c6a2eeb1c7de0671d6545d062f0f364e989ae6647a010f30848e5"
+    },
+    {
+      "relative_path": "17-reviews/P4-FINAL/CREATIVE-FINAL-EVALUATION.md",
+      "size_bytes": 6348,
+      "sha256": "52a50ca0fa56be5df352dd6a794e05b6e4bdefd3753ab82215ca628cc83a1621"
+    },
+    {
+      "relative_path": "17-reviews/P4-FINAL/PRODUCTION-CANDIDATES.md",
+      "size_bytes": 1954,
+      "sha256": "d51df4aa7692bda42758981175a06bcb8016d029d55a1f62522ac9d00723b738"
+    },
+    {
+      "relative_path": "17-reviews/P4-FINAL/VALIDATION-RESULTS.md",
+      "size_bytes": 2971,
+      "sha256": "e523c1496e67bc67998d2f818ba5f2197dfff9258e6e06c27655d86723318cf8"
     },
     {
       "relative_path": "17-reviews/P4.1/CHARACTER-DIALOGUE-DNA.md",
