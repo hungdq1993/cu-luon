@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T04:28:47Z",
+  "generated_at": "2026-12-18T05:51:11Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 248,
+  "total_files": 255,
   "files": [
     {
       "relative_path": ".env.example",
@@ -723,8 +723,8 @@
     },
     {
       "relative_path": "16-tools/hook_timing_calculator.py",
-      "size_bytes": 37594,
-      "sha256": "d73b6ac8d0b3ad0304d654f5e449403f07b978a9e07effb3a6f2f13868eec6e1"
+      "size_bytes": 38695,
+      "sha256": "938052d418afdb06b41e4a113521f2d6bd58bb76d144da444bf955524375f4d4"
     },
     {
       "relative_path": "16-tools/requirements.txt",
@@ -1213,8 +1213,8 @@
     },
     {
       "relative_path": "17-reviews/P4.3/DIALOGUE-INTERNAL-EVALUATION.md",
-      "size_bytes": 16380,
-      "sha256": "1036f136aea9e3225bb75d5730191555549f76e65153bd9f25c95e0ab957b1b0"
+      "size_bytes": 16635,
+      "sha256": "7602f28fffabbb63dc78e9ee7f518f9a85287a1013ffbdca4c6f92a7136de7ff"
     },
     {
       "relative_path": "17-reviews/P4.3/DIALOGUE-TIMING-AUDIT.md",
@@ -1235,6 +1235,41 @@
       "relative_path": "17-reviews/P4.3/VALIDATION-RESULTS.md",
       "size_bytes": 4258,
       "sha256": "45e4007a65406d772b196d57256defdf31362fe6bda8a76efeb8020a24ca573d"
+    },
+    {
+      "relative_path": "17-reviews/P4.4/CHARACTER-VOICE-TEST-V2.md",
+      "size_bytes": 1560,
+      "sha256": "eeee97c38e0d0cdd68780eb4b9b4e8776f8b21fb6ca8b46b0167f1e682aacb69"
+    },
+    {
+      "relative_path": "17-reviews/P4.4/COMEDY-BEATS-ENGINE.md",
+      "size_bytes": 14397,
+      "sha256": "db6fee6568357851e0a47752c930312b5e225acc83af987cbb56db2b09892534"
+    },
+    {
+      "relative_path": "17-reviews/P4.4/COMEDY-BLIND-TEST.md",
+      "size_bytes": 12914,
+      "sha256": "f3c9fef66794b8ec42c039fd89d72f2bcda9755fa80b4ff987cac80143e1b772"
+    },
+    {
+      "relative_path": "17-reviews/P4.4/COMEDY-INTERNAL-EVALUATION.md",
+      "size_bytes": 21669,
+      "sha256": "a0ce061e1f807068b942a72c39e0b7be9392fe31cdd62e1ea1f6c5ee8844a57a"
+    },
+    {
+      "relative_path": "17-reviews/P4.4/COMEDY-TIMING-AUDIT.md",
+      "size_bytes": 21278,
+      "sha256": "630c6276c6cf0df175987ecfdaaf0681ceef77d07a97c8f6aabd991811bfcfc6"
+    },
+    {
+      "relative_path": "17-reviews/P4.4/PRODUCER-READ-FIRST.md",
+      "size_bytes": 2982,
+      "sha256": "f50dc77db995a3ad97f3587777a6fbcd992c9a912469ecd1967e54bb78b1c01f"
+    },
+    {
+      "relative_path": "17-reviews/P4.4/VALIDATION-RESULTS.md",
+      "size_bytes": 2862,
+      "sha256": "88ef2bb8e3c0ea1f7dda85b607a7be70dce75f8d4c8355b8450298195c6b0cd6"
     },
     {
       "relative_path": "99-archive/.gitkeep",

@@ -37,7 +37,7 @@
 | `PPB-07` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `WARN` (`17.5s`) | `OK` | `OK` | `D10`: Sát ngưỡng `18.0s` (`17.5s`) với 2 lượt 10 tiếng sát biên (`NEEDS_VOICE_VERIFICATION`); cần đảm bảo ống điều hòa lộ rõ trên nền trước khi Bác Tám bê chậu sang. |
 | `PPB-08` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` (`17.2s`) | `OK` | `OK` | Câu *"gọng phối màu"* ở ranh giới giữa sĩ diện duyên và hơi khéo lời; cần giọng Bố Lé hơi gượng gạo để giữ chất tự nhiên. |
 | `PPB-09` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` | `OK` (`10.9s`) | `OK` | `OK` | Hai lượt gắp chuyền im lặng (`2.2–6.2s`) đòi hỏi ánh mắt và nhịp đặt đũa dứt khoát; nếu diễn chậm sẽ bị trống thoại `4s`. |
-| `PPB-10` | `OK` | `OK` | `OK` | `WARN` | `WARN` | `OK` | `OK` | `OK` | `OK` | `WARN` (`14.1s`) | `OK` | `OK` | `D04`/`D05`/`D10`: Câu Mẹ Lé 14 tiếng (*"Cái này ruột giấy..."*) hơi dài và sát biên (`NEEDS_VOICE_VERIFICATION`); có thể rút gọn nếu hình ảnh cho thấy rõ phong bì rỗng. |
+| `PPB-10` | `WARN` | `OK` | `FAIL` | `WARN` | `WARN` | `FAIL` | `OK` | `OK` | `OK` | `WARN` (`14.1s`) | `OK` | `OK` | `D01`/`D03`/`D06` (**MẪU TIÊU CỰC — 5.4/10**): Hành vi Mẹ Lé chuẩn bị sẵn phong bì rỗng ruột giấy ghi tên Bố Lé thiếu logic đời thường (đi ăn cưới không có lý do mang sẵn phong bì rỗng) và lệch cá tính Mẹ Lé (thực tế, sòng phẳng, không làm trò gian dối tại đám cưới). Không dùng làm mẫu tích cực; câu 14 tiếng đồng thời sát biên (`NEEDS_VOICE_VERIFICATION`). |
 
 ---
 

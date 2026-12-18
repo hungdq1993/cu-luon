@@ -471,6 +471,11 @@ def render_dialogue_audit_markdown(
     speech_rate: float,
     min_duration: float,
     max_duration: float,
+    phase_label: str = "P4.3",
+    title_prefix: str = "DIALOGUE TIMING AUDIT",
+    blind_filename: str = "PING-PONG-BLIND-TEST.md",
+    prefix: str = "PPB",
+    mode_name: str = "dialogue",
 ) -> str:
     n = len(dialogues)
     over = sum(1 for d in dialogues if d["overall_status"] == "TIMING_OVERFLOW")
@@ -478,20 +483,20 @@ def render_dialogue_audit_markdown(
     verify = sum(1 for d in dialogues if d["overall_status"] == "NEEDS_VOICE_VERIFICATION")
 
     lines = [
-        f"# DIALOGUE TIMING AUDIT — KIỂM ĐỊNH THỜI LƯỢNG {n} ĐOẠN THOẠI (P4.3)",
+        f"# {title_prefix} — KIỂM ĐỊNH THỜI LƯỢNG {n} ĐOẠN THOẠI ({phase_label})",
         "",
-        "- **Công cụ tính toán khách quan:** `16-tools/hook_timing_calculator.py --mode dialogue` (không chấm độ hài, không dùng giới hạn cứng 5s của Hook Engine).",
-        f"- **Giả định dự toán:** `speech_rate = {speech_rate} tiếng/giây`, `pause = {DEFAULT_TURN_PAUSE:.2f}s` cho mỗi lượt có thoại, khung mục tiêu `{min_duration:.1f}–{max_duration:.1f}s` (**chưa phải voice thật**).",
-        "- **Đối chiếu đồng bộ:** 100% tên nhân vật và lời thoại trong nguồn timestamp đã được đối chiếu khớp tuyệt đối với [PING-PONG-BLIND-TEST.md](PING-PONG-BLIND-TEST.md).",
+        f"- **Công cụ tính toán khách quan:** `16-tools/hook_timing_calculator.py --mode {mode_name}` (không chấm độ hài, không dùng giới hạn cứng 5s của Hook Engine).",
+        f"- **Giả định dự toán (`ESTIMATED` — `NEEDS_VOICE_VERIFICATION`):** `speech_rate = {speech_rate} tiếng/giây`, `pause = {DEFAULT_TURN_PAUSE:.2f}s` cho mỗi lượt có thoại, khung mục tiêu `{min_duration:.1f}–{max_duration:.1f}s` (**chưa phải voice thật**).",
+        f"- **Đối chiếu đồng bộ:** 100% tên nhân vật và lời thoại trong nguồn timestamp đã được đối chiếu khớp tuyệt đối với [{blind_filename}]({blind_filename}).",
         "",
         "## 1. Tóm tắt kiểm định tổng thể",
-        f"- **Tổng số đoạn thoại kiểm định:** **`{n}`** (`PPB-01`..`PPB-{n:02d}`).",
+        f"- **Tổng số đoạn kiểm định:** **`{n}`** (`{prefix}-01`..`{prefix}-{n:02d}`).",
         f"- **Kết quả timing:** **`{over}/{n}`** `TIMING_OVERFLOW`, **`{passed}/{n}`** `PASS`, **`{verify}/{n}`** `NEEDS_VOICE_VERIFICATION`.",
-        f"- **Phạm vi thời lượng thực tế:** `{min(d['declared_end'] for d in dialogues):.1f}s` – `{max(d['declared_end'] for d in dialogues):.1f}s` (đạt khung `{min_duration:.1f}–{max_duration:.1f}s` ở đúng `{speech_rate} tiếng/giây`, không tăng tốc độ đọc).",
+        f"- **Phạm vi thời lượng thực tế (`ESTIMATED`):** `{min(d['declared_end'] for d in dialogues):.1f}s` – `{max(d['declared_end'] for d in dialogues):.1f}s` (đạt khung `{min_duration:.1f}–{max_duration:.1f}s` ở đúng `{speech_rate} tiếng/giây`, không tăng tốc độ đọc).",
         "",
         "---",
         "",
-        f"## 2. Bảng tổng hợp {n} đoạn thoại P4.3",
+        f"## 2. Bảng tổng hợp {n} đoạn ({phase_label})",
         "",
         "| Mã Blind | Số lượt | Tiếng thoại | `speech_dur` (`3.4/s`) | `silent_act` | `pause` | Tổng cần | Khai báo | Trạng thái tổng |",
         "| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |",
@@ -505,7 +510,7 @@ def render_dialogue_audit_markdown(
         "",
         "---",
         "",
-        f"## 3. Chi tiết từng lượt thoại — {n} đoạn P4.3",
+        f"## 3. Chi tiết từng lượt thoại — {n} đoạn ({phase_label})",
         "",
         "| Mã | Lượt | Nhân vật | `spoken_text` (số tiếng) | `acting_direction` (song song) | `silent_action` | `pause` | `start–end` | `avail` | `est_speech` | Trạng thái |",
         "| :-: | :-: | :--- | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: |",
@@ -673,7 +678,7 @@ def main() -> int:
         description="Tính timing khách quan cho Shorts Hook (P4.2/P4.2.1) và Dialogue Lab (P4.3)."
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--mode", choices=["hooks", "dialogue"], default="hooks")
+    parser.add_argument("--mode", choices=["hooks", "dialogue", "comedy"], default="hooks")
     parser.add_argument("--input", type=Path, default=None, help="Kiểm tra một file markdown độc lập.")
     parser.add_argument("--blind-test", type=Path, default=None, help="File Blind Test đối chiếu parity (chế độ dialogue).")
     parser.add_argument("--prefix", type=str, default=None)
@@ -706,13 +711,23 @@ def main() -> int:
             print(f"  [ERROR] {e}")
         return 0 if (not errors and over == 0 and len(items) > 0) else 1
 
-    if args.mode == "dialogue":
-        src_path = args.root / "17-reviews/P4.3/DIALOGUE-INTERNAL-EVALUATION.md"
-        blind_path = args.blind_test or (args.root / "17-reviews/P4.3/PING-PONG-BLIND-TEST.md")
+    if args.mode in ("dialogue", "comedy"):
+        is_comedy = args.mode == "comedy"
+        src_path = args.root / (
+            "17-reviews/P4.4/COMEDY-INTERNAL-EVALUATION.md" if is_comedy else "17-reviews/P4.3/DIALOGUE-INTERNAL-EVALUATION.md"
+        )
+        blind_path = args.blind_test or (
+            args.root / ("17-reviews/P4.4/COMEDY-BLIND-TEST.md" if is_comedy else "17-reviews/P4.3/PING-PONG-BLIND-TEST.md")
+        )
+        audit_path = args.root / (
+            "17-reviews/P4.4/COMEDY-TIMING-AUDIT.md" if is_comedy else "17-reviews/P4.3/DIALOGUE-TIMING-AUDIT.md"
+        )
         min_d = 10.0 if args.min_duration is None else args.min_duration
-        max_d = 18.0 if args.max_duration is None else args.max_duration
-        exp_n = 10 if args.expected_count is None else args.expected_count
-        prefix = args.prefix or "PPB"
+        max_d = (20.0 if is_comedy else 18.0) if args.max_duration is None else args.max_duration
+        exp_n = (14 if is_comedy else 10) if args.expected_count is None else args.expected_count
+        prefix = args.prefix or ("CBT" if is_comedy else "PPB")
+        phase_label = "P4.4" if is_comedy else "P4.3"
+        title_prefix = "COMEDY TIMING AUDIT" if is_comedy else "DIALOGUE TIMING AUDIT"
 
         dialogues, errors = parse_timed_blocks(
             src_path,
@@ -727,15 +742,24 @@ def main() -> int:
         over = sum(1 for d in dialogues if d["overall_status"] == "TIMING_OVERFLOW")
 
         if args.write_audit and not all_errors:
-            audit_path = args.root / "17-reviews/P4.3/DIALOGUE-TIMING-AUDIT.md"
             audit_path.parent.mkdir(parents=True, exist_ok=True)
             audit_path.write_text(
-                render_dialogue_audit_markdown(dialogues, args.speech_rate, min_d, max_d),
+                render_dialogue_audit_markdown(
+                    dialogues,
+                    args.speech_rate,
+                    min_d,
+                    max_d,
+                    phase_label=phase_label,
+                    title_prefix=title_prefix,
+                    blind_filename=blind_path.name,
+                    prefix=prefix,
+                    mode_name=args.mode,
+                ),
                 encoding="utf-8",
             )
 
-        print(f"=== DIALOGUE TIMING CALCULATOR (speech_rate={args.speech_rate} tiếng/s, bounds={min_d:.1f}-{max_d:.1f}s) ===")
-        print(f"P4.3 dialogues ({len(dialogues)}): overflow={over}/{len(dialogues)}, errors={len(all_errors)}")
+        print(f"=== {title_prefix} (speech_rate={args.speech_rate} tiếng/s, bounds={min_d:.1f}-{max_d:.1f}s) ===")
+        print(f"{phase_label} blocks ({len(dialogues)}): overflow={over}/{len(dialogues)}, errors={len(all_errors)}")
         for d in dialogues:
             print(
                 f"  {d['hook_id']}: turns={len(d['turns'])} | syl={d['total_syllables']:2d} | "
