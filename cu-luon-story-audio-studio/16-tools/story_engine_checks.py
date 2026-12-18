@@ -92,10 +92,28 @@ INVALID_EVIDENCE_PLACEHOLDERS = {
     "", "unknown", "empty", "missing_evidence", "none", "n/a", "null", "metadata_only", "source_access_limited",
 }
 
+VALID_SIMILARITY_LEVELS = {"NONE", "LOW", "PARTIAL", "HIGH", "SAME"}
+
+VALID_COMPARISON_VERDICTS = {
+    "DIFFERENT",
+    "PARTIAL_OVERLAP",
+    "HIGH_SIMILARITY",
+    "DUPLICATE",
+    "INCONCLUSIVE",
+}
+
+REQUIRED_COMPARISON_FIELDS = (
+    "situation_similarity",
+    "mechanism_similarity",
+    "twist_similarity",
+    "punchline_similarity",
+    "comparison_verdict",
+)
+
 PUBLISHED_STATUSES = {"PUBLISHED", "RELEASED", "LIVE"}
 
 REQUIRED_BASE_TEST_IDS = [f"T{i:02d}" for i in range(1, 25)]
-REQUIRED_ALL_TEST_IDS = [f"T{i:02d}" for i in range(1, 31)]
+REQUIRED_ALL_TEST_IDS = [f"T{i:02d}" for i in range(1, 37)]
 
 
 def extract_cm_id(value: Any) -> str | None:
@@ -146,17 +164,60 @@ def jaccard(a: str, b: str) -> float:
     return len(sa & sb) / len(sa | sb)
 
 
-def has_valid_content_evidence(hit: dict[str, Any]) -> bool:
-    """Chỉ chấp nhận bằng chứng đối chiếu nội dung thật, không chấp nhận metadata hay placeholder."""
+def evaluate_structured_comparison(hit: dict[str, Any]) -> tuple[str, str]:
+    """
+    Đánh giá đối chiếu nội dung có cấu trúc cho từng nguồn liên quan (FIX 01 — P3.2.1).
+    KHÔNG dùng keyword matching đơn giản trên chuỗi ghi chú để suy đoán DIFFERENT.
+    Bắt buộc có reviewed flag + ghi chú thực + đủ 5 trường cấu trúc không mâu thuẫn.
+    """
     if not isinstance(hit, dict):
-        return False
+        return "MISSING_OR_INVALID_STRUCTURED_COMPARISON", "hit_not_dict"
+
     reviewed_flag = hit.get("content_reviewed") is True or hit.get("transcript_reviewed") is True
-    if not reviewed_flag:
-        return False
     notes = str(hit.get("content_comparison") or hit.get("evidence_notes") or "").strip()
-    if len(notes) < 10 or notes.lower() in INVALID_EVIDENCE_PLACEHOLDERS:
-        return False
-    return True
+    if (not reviewed_flag) or len(notes) < 10 or notes.lower() in INVALID_EVIDENCE_PLACEHOLDERS:
+        return "MISSING_OR_INVALID_STRUCTURED_COMPARISON", "missing_review_flag_or_notes"
+
+    for field in REQUIRED_COMPARISON_FIELDS:
+        if field not in hit or hit.get(field) is None or not str(hit.get(field)).strip():
+            return "MISSING_OR_INVALID_STRUCTURED_COMPARISON", f"missing_{field}"
+
+    sit_sim = str(hit["situation_similarity"]).strip().upper()
+    mech_sim = str(hit["mechanism_similarity"]).strip().upper()
+    twist_sim = str(hit["twist_similarity"]).strip().upper()
+    punch_sim = str(hit["punchline_similarity"]).strip().upper()
+    verdict = str(hit["comparison_verdict"]).strip().upper()
+    rel = str(hit.get("relevance") or "").strip().upper()
+
+    if any(v not in VALID_SIMILARITY_LEVELS for v in (sit_sim, mech_sim, twist_sim, punch_sim)):
+        return "MISSING_OR_INVALID_STRUCTURED_COMPARISON", "invalid_similarity_level"
+    if verdict not in VALID_COMPARISON_VERDICTS:
+        return "MISSING_OR_INVALID_STRUCTURED_COMPARISON", "invalid_comparison_verdict"
+
+    punchline_overlap = punch_sim in {"HIGH", "SAME"}
+    mech_twist_overlap = (mech_sim in {"HIGH", "SAME"}) and (twist_sim in {"HIGH", "SAME"})
+    any_non_low = any(v in {"PARTIAL", "HIGH", "SAME"} for v in (sit_sim, mech_sim, twist_sim, punch_sim))
+    all_none = all(v == "NONE" for v in (sit_sim, mech_sim, twist_sim, punch_sim))
+
+    # Kiểm tra mâu thuẫn dữ liệu có cấu trúc (không suy đoán từ text tự do)
+    if verdict == "DIFFERENT" and (any_non_low or rel in {"R4", "R5"}):
+        return "CONTRADICTORY_DATA", "verdict_different_conflicts_with_similarity_or_relevance"
+    if verdict in {"PARTIAL_OVERLAP", "INCONCLUSIVE"} and (punchline_overlap or mech_twist_overlap):
+        return "CONTRADICTORY_DATA", "soft_verdict_conflicts_with_high_overlap"
+    if verdict in {"DUPLICATE", "HIGH_SIMILARITY"} and all_none:
+        return "CONTRADICTORY_DATA", "high_risk_verdict_with_all_none_similarity"
+
+    if verdict in {"DUPLICATE", "HIGH_SIMILARITY"} or punchline_overlap or mech_twist_overlap or rel in {"R4", "R5"}:
+        return "HIGH_RISK", verdict
+    if verdict in {"PARTIAL_OVERLAP", "INCONCLUSIVE"}:
+        return f"REVIEWED_{verdict}", verdict
+    return "DIFFERENT", "DIFFERENT"
+
+
+def has_valid_content_evidence(hit: dict[str, Any]) -> bool:
+    """Giữ tương thích API: chỉ True khi đủ bằng chứng cấu trúc và không mâu thuẫn."""
+    state, _ = evaluate_structured_comparison(hit)
+    return state not in {"MISSING_OR_INVALID_STRUCTURED_COMPARISON", "CONTRADICTORY_DATA"}
 
 
 def check_internal_originality_pair(cand: dict[str, Any], ref: dict[str, Any]) -> tuple[str, list[str]]:
@@ -227,29 +288,19 @@ def check_internal_originality_pair(cand: dict[str, Any], ref: dict[str, Any]) -
 
 def assess_external_originality(hits: list[dict[str, Any]] | None, evidence_mode: str | None) -> dict[str, Any]:
     """
-    Đánh giá External Originality theo thang R0–R5 bằng STRICT WHITELIST (FIX 02):
-    - Xử lý thận trọng mọi trạng thái: SOURCE_ACCESS_LIMITED, METADATA_ONLY, UNKNOWN, EMPTY,
-      MISSING_EVIDENCE và bất kỳ chuỗi nào ngoài VALID_CONTENT_REVIEW_MODES.
-    - Không bao giờ cho phép can_claim_low_risk=True hoặc can_confirm_plot_different=True khi chưa
-      đọc và đối chiếu nội dung nguồn với bằng chứng hợp lệ.
-    - Chỉ trả status="CONTENT_REVIEWED" khi evidence_mode thuộc VALID_CONTENT_REVIEW_MODES VÀ
-      mọi nguồn liên quan (R2/R3) đều có bằng chứng đối chiếu nội dung hợp lệ.
+    Đánh giá External Originality theo thang R0–R5 bằng STRICT WHITELIST + STRUCTURED VERDICT (P3.2.1):
+    - Xử lý thận trọng SOURCE_ACCESS_LIMITED, METADATA_ONLY, UNKNOWN, EMPTY, MISSING_EVIDENCE và
+      mọi giá trị ngoài VALID_CONTENT_REVIEW_MODES.
+    - Không suy luận DIFFERENT chỉ vì có ghi chú văn bản.
+    - Chỉ cho phép can_claim_low_risk=True và can_confirm_plot_different=True khi TẤT CẢ nguồn
+      liên quan (R2/R3) đều có bằng chứng cấu trúc hợp lệ, comparison_verdict=DIFFERENT và
+      không có mâu thuẫn dữ liệu.
     """
     safe_hits = hits if isinstance(hits, list) else []
     mode = "" if evidence_mode is None else str(evidence_mode).strip().upper()
 
     relevant = [h for h in safe_hits if isinstance(h, dict) and h.get("relevance") in {"R2", "R3", "R4", "R5"}]
-    high_risk = [h for h in safe_hits if isinstance(h, dict) and h.get("relevance") in {"R4", "R5"}]
-
-    if high_risk:
-        all_hr_evidenced = mode in VALID_CONTENT_REVIEW_MODES and all(has_valid_content_evidence(h) for h in high_risk)
-        return {
-            "risk_level": "HIGH_RISK",
-            "status": "CONTENT_REVIEWED" if all_hr_evidenced else "NEEDS_HUMAN_REVIEW",
-            "can_claim_low_risk": False,
-            "can_confirm_plot_different": False,
-            "requires_human_review": True,
-        }
+    high_risk_rel = [h for h in safe_hits if isinstance(h, dict) and h.get("relevance") in {"R4", "R5"}]
 
     if not safe_hits or not relevant:
         return {
@@ -261,6 +312,14 @@ def assess_external_originality(hits: list[dict[str, Any]] | None, evidence_mode
         }
 
     if mode in CONSERVATIVE_EVIDENCE_MODES or mode not in VALID_CONTENT_REVIEW_MODES:
+        if high_risk_rel:
+            return {
+                "risk_level": "HIGH_RISK",
+                "status": "NEEDS_HUMAN_REVIEW",
+                "can_claim_low_risk": False,
+                "can_confirm_plot_different": False,
+                "requires_human_review": True,
+            }
         risk_suffix = mode if mode else "EMPTY"
         return {
             "risk_level": f"UNVERIFIED_{risk_suffix}",
@@ -270,21 +329,64 @@ def assess_external_originality(hits: list[dict[str, Any]] | None, evidence_mode
             "requires_human_review": True,
         }
 
-    if not all(has_valid_content_evidence(h) for h in relevant):
+    evals = [evaluate_structured_comparison(h) for h in relevant]
+    states = [st for st, _ in evals]
+
+    if "HIGH_RISK" in states or high_risk_rel:
+        all_structured_valid = all(
+            st not in {"MISSING_OR_INVALID_STRUCTURED_COMPARISON", "CONTRADICTORY_DATA"} for st in states
+        )
         return {
-            "risk_level": "UNVERIFIED_MISSING_CONTENT_EVIDENCE",
+            "risk_level": "HIGH_RISK",
+            "status": "CONTENT_REVIEWED" if all_structured_valid else "NEEDS_HUMAN_REVIEW",
+            "can_claim_low_risk": False,
+            "can_confirm_plot_different": False,
+            "requires_human_review": True,
+        }
+
+    if "CONTRADICTORY_DATA" in states:
+        return {
+            "risk_level": "CONFLICTING_COMPARISON_DATA",
             "status": "NEEDS_HUMAN_REVIEW",
             "can_claim_low_risk": False,
             "can_confirm_plot_different": False,
             "requires_human_review": True,
         }
 
+    if "MISSING_OR_INVALID_STRUCTURED_COMPARISON" in states:
+        return {
+            "risk_level": "UNVERIFIED_MISSING_VERDICT_OR_EVIDENCE",
+            "status": "NEEDS_HUMAN_REVIEW",
+            "can_claim_low_risk": False,
+            "can_confirm_plot_different": False,
+            "requires_human_review": True,
+        }
+
+    for soft_state in ("REVIEWED_INCONCLUSIVE", "REVIEWED_PARTIAL_OVERLAP"):
+        if soft_state in states:
+            return {
+                "risk_level": soft_state,
+                "status": "NEEDS_HUMAN_REVIEW",
+                "can_claim_low_risk": False,
+                "can_confirm_plot_different": False,
+                "requires_human_review": True,
+            }
+
+    if all(st == "DIFFERENT" for st in states):
+        return {
+            "risk_level": "REVIEWED_DIFFERENT",
+            "status": "CONTENT_REVIEWED",
+            "can_claim_low_risk": True,
+            "can_confirm_plot_different": True,
+            "requires_human_review": False,
+        }
+
     return {
-        "risk_level": "REVIEWED_DIFFERENT",
-        "status": "CONTENT_REVIEWED",
-        "can_claim_low_risk": True,
-        "can_confirm_plot_different": True,
-        "requires_human_review": False,
+        "risk_level": "UNVERIFIED_CONSERVATIVE_FALLBACK",
+        "status": "NEEDS_HUMAN_REVIEW",
+        "can_claim_low_risk": False,
+        "can_confirm_plot_different": False,
+        "requires_human_review": True,
     }
 
 
@@ -473,8 +575,8 @@ def run_real_data_validation(all_cards: list[dict[str, Any]], ssot_data: dict[st
     }
 
 
-def run_targeted_tests_t01_t30() -> list[dict[str, Any]]:
-    """Chạy thật 30 bài test (T01–T30) với ID duy nhất — không hardcode PASS."""
+def run_targeted_tests_t01_t36() -> list[dict[str, Any]]:
+    """Chạy thật 36 bài test (T01–T36) với ID duy nhất — không hardcode PASS."""
     rows: list[dict[str, Any]] = []
 
     def add(tid: str, inp: str, exp: str, act: str, ev: str, ok: bool, limit: str) -> None:
@@ -627,10 +729,118 @@ def run_targeted_tests_t01_t30() -> list[dict[str, Any]]:
         "relevance": "R3",
         "transcript_reviewed": True,
         "content_comparison": "Đã đối chiếu toàn bộ transcript: khác hoàn toàn cơ chế phản đòn và câu chốt.",
+        "situation_similarity": "LOW",
+        "mechanism_similarity": "NONE",
+        "twist_similarity": "NONE",
+        "punchline_similarity": "NONE",
+        "comparison_verdict": "DIFFERENT",
     }], "CONTENT_REVIEWED")
-    add("T30", "CONTENT_REVIEWED có đầy đủ bằng chứng đối chiếu nội dung hợp lệ cho R3", "status=CONTENT_REVIEWED + can_claim_low_risk=True + can_confirm_plot_different=True", str(r30), "assess_external_originality() + has_valid_content_evidence()", r30["status"] == "CONTENT_REVIEWED" and r30["can_claim_low_risk"] and r30["can_confirm_plot_different"] and (not r30["requires_human_review"]), "Chỉ cấp phép khi có bằng chứng đối chiếu nội dung thật")
+    add("T30", "CONTENT_REVIEWED có đầy đủ bằng chứng cấu trúc và verdict DIFFERENT (schema mới)", "status=CONTENT_REVIEWED + can_claim_low_risk=True + can_confirm_plot_different=True", str(r30), "assess_external_originality() + evaluate_structured_comparison()", r30["status"] == "CONTENT_REVIEWED" and r30["risk_level"] == "REVIEWED_DIFFERENT" and r30["can_claim_low_risk"] and r30["can_confirm_plot_different"] and (not r30["requires_human_review"]), "Chỉ cấp phép khi đủ 5 trường cấu trúc và verdict=DIFFERENT")
+
+    # T31..T36 (P3.2.1 — FIX 01 Structured External Originality Verdict)
+    r31 = assess_external_originality([{
+        "title": "Video R3 đã review nhưng trùng câu chốt",
+        "relevance": "R3",
+        "content_reviewed": True,
+        "content_comparison": "Đã xem trọn video: tình huống gần nhau và trùng nguyên câu chốt cuối.",
+        "situation_similarity": "PARTIAL",
+        "mechanism_similarity": "HIGH",
+        "twist_similarity": "HIGH",
+        "punchline_similarity": "SAME",
+        "comparison_verdict": "DUPLICATE",
+    }], "CONTENT_REVIEWED")
+    add("T31", "Reviewed nhưng trùng punchline", "risk_level=HIGH_RISK + can_claim_low_risk=False + can_confirm_plot_different=False + requires_human_review=True", str(r31), "evaluate_structured_comparison()", r31["risk_level"] == "HIGH_RISK" and (not r31["can_claim_low_risk"]) and (not r31["can_confirm_plot_different"]) and r31["requires_human_review"], "Trùng punchline luôn chặn low_risk dù đã review")
+
+    r32 = assess_external_originality([{
+        "title": "Video R3 đã review nhưng trùng mechanism và twist",
+        "relevance": "R3",
+        "content_reviewed": True,
+        "content_comparison": "Đã đọc transcript: khác câu chốt nhưng trùng cơ chế phản đòn và cú lật.",
+        "situation_similarity": "PARTIAL",
+        "mechanism_similarity": "SAME",
+        "twist_similarity": "HIGH",
+        "punchline_similarity": "LOW",
+        "comparison_verdict": "HIGH_SIMILARITY",
+    }], "CONTENT_REVIEWED")
+    add("T32", "Reviewed nhưng trùng mechanism và twist", "risk_level=HIGH_RISK + can_claim_low_risk=False + can_confirm_plot_different=False + requires_human_review=True", str(r32), "evaluate_structured_comparison()", r32["risk_level"] == "HIGH_RISK" and (not r32["can_claim_low_risk"]) and (not r32["can_confirm_plot_different"]) and r32["requires_human_review"], "Trùng mechanism + twist luôn trả HIGH_RISK")
+
+    r33 = assess_external_originality([{
+        "relevance": "R3",
+        "content_reviewed": True,
+        "content_comparison": "Hai video có cùng tình huống và trùng nguyên câu chốt.",
+    }], "CONTENT_REVIEWED")
+    add("T33", "Thiếu comparison_verdict (tái hiện case false positive của Producer)", "status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False + can_confirm_plot_different=False", str(r33), "evaluate_structured_comparison()", r33["status"] == "NEEDS_HUMAN_REVIEW" and (not r33["can_claim_low_risk"]) and (not r33["can_confirm_plot_different"]) and r33["requires_human_review"], "Không suy luận DIFFERENT chỉ vì có ghi chú")
+
+    r34 = assess_external_originality([{
+        "title": "Video R3 khai verdict DIFFERENT nhưng trùng punchline",
+        "relevance": "R3",
+        "content_reviewed": True,
+        "content_comparison": "Bản đối chiếu ghi nhầm verdict khác với chỉ số trùng lặp.",
+        "situation_similarity": "PARTIAL",
+        "mechanism_similarity": "HIGH",
+        "twist_similarity": "HIGH",
+        "punchline_similarity": "SAME",
+        "comparison_verdict": "DIFFERENT",
+    }], "CONTENT_REVIEWED")
+    add("T34", "Verdict DIFFERENT nhưng dữ liệu mâu thuẫn", "risk_level=CONFLICTING_COMPARISON_DATA + status=NEEDS_HUMAN_REVIEW + can_claim_low_risk=False", str(r34), "evaluate_structured_comparison() consistency check", r34["risk_level"] == "CONFLICTING_COMPARISON_DATA" and r34["status"] == "NEEDS_HUMAN_REVIEW" and (not r34["can_claim_low_risk"]) and (not r34["can_confirm_plot_different"]) and r34["requires_human_review"], "Mâu thuẫn dữ liệu bắt buộc chuyển NEEDS_HUMAN_REVIEW")
+
+    r35 = assess_external_originality([
+        {
+            "title": "Nguồn 1 khác hoàn toàn",
+            "relevance": "R2",
+            "content_reviewed": True,
+            "content_comparison": "Đã đối chiếu video 1: chỉ chung chủ đề, khác toàn bộ cấu trúc.",
+            "situation_similarity": "NONE",
+            "mechanism_similarity": "NONE",
+            "twist_similarity": "NONE",
+            "punchline_similarity": "NONE",
+            "comparison_verdict": "DIFFERENT",
+        },
+        {
+            "title": "Nguồn 2 trùng câu chốt",
+            "relevance": "R3",
+            "content_reviewed": True,
+            "content_comparison": "Đã đối chiếu video 2: trùng nguyên cơ chế và câu chốt.",
+            "situation_similarity": "SAME",
+            "mechanism_similarity": "SAME",
+            "twist_similarity": "SAME",
+            "punchline_similarity": "SAME",
+            "comparison_verdict": "DUPLICATE",
+        },
+    ], "CONTENT_REVIEWED")
+    add("T35", "Nhiều nguồn, một nguồn DIFFERENT và một nguồn DUPLICATE", "risk_level=HIGH_RISK + can_claim_low_risk=False + can_confirm_plot_different=False", str(r35), "assess_external_originality() multi-hit aggregation", r35["risk_level"] == "HIGH_RISK" and (not r35["can_claim_low_risk"]) and (not r35["can_confirm_plot_different"]) and r35["requires_human_review"], "Một nguồn DUPLICATE phải chặn toàn bộ kết quả low_risk")
+
+    r36 = assess_external_originality([
+        {
+            "title": "Nguồn 1 R2 đã đối chiếu khác biệt",
+            "relevance": "R2",
+            "transcript_reviewed": True,
+            "content_comparison": "Đã đọc transcript nguồn 1: khác hoàn toàn xung đột, twist và câu chốt.",
+            "situation_similarity": "LOW",
+            "mechanism_similarity": "NONE",
+            "twist_similarity": "NONE",
+            "punchline_similarity": "NONE",
+            "comparison_verdict": "DIFFERENT",
+        },
+        {
+            "title": "Nguồn 2 R3 đã đối chiếu khác biệt",
+            "relevance": "R3",
+            "content_reviewed": True,
+            "content_comparison": "Đã xem nguồn 2: chỉ chung bối cảnh rộng, khác toàn bộ tuyến hành động và câu chốt.",
+            "situation_similarity": "LOW",
+            "mechanism_similarity": "LOW",
+            "twist_similarity": "NONE",
+            "punchline_similarity": "NONE",
+            "comparison_verdict": "DIFFERENT",
+        },
+    ], "CONTENT_REVIEWED")
+    add("T36", "Nhiều nguồn liên quan có bằng chứng đầy đủ, nhất quán và thực sự DIFFERENT", "risk_level=REVIEWED_DIFFERENT + status=CONTENT_REVIEWED + can_claim_low_risk=True + can_confirm_plot_different=True", str(r36), "assess_external_originality() multi-hit all DIFFERENT", r36["risk_level"] == "REVIEWED_DIFFERENT" and r36["status"] == "CONTENT_REVIEWED" and r36["can_claim_low_risk"] and r36["can_confirm_plot_different"] and (not r36["requires_human_review"]), "Chỉ cho phép low_risk khi mọi nguồn liên quan đều hợp lệ và DIFFERENT")
 
     return rows
+
+
+# Giữ tên hàm tương thích ngược nếu script ngoài gọi
+run_targeted_tests_t01_t30 = run_targeted_tests_t01_t36
 
 
 def load_all_idea_cards(root: Path) -> list[dict[str, Any]]:
@@ -646,7 +856,7 @@ def load_all_idea_cards(root: Path) -> list[dict[str, Any]]:
 def write_targeted_reports(root: Path, all_ideas: list[dict[str, Any]], t_rows: list[dict[str, Any]], real_res: dict[str, Any]) -> None:
     passed = sum(1 for r in t_rows if r["pass"])
     lines = [
-        "# STORY ENGINE TARGETED & REGRESSION TESTS RESULTS (`T01`–`T30`)",
+        "# STORY ENGINE TARGETED & REGRESSION TESTS RESULTS (`T01`–`T36`)",
         "",
         "- **Công cụ thực thi:** `16-tools/story_engine_checks.py` (chạy thực tế, không hardcode PASS)",
         "- **Nguồn dữ liệu kiểm thử quy tắc:** `SIMULATED_TEST_DATA` (tách biệt với lịch sử phát hành thật)",
@@ -667,7 +877,7 @@ def write_targeted_reports(root: Path, all_ideas: list[dict[str, Any]], t_rows: 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Kiểm tra Story Engine P3.2: 60 cards, 1.770 cặp thật & 30 tests (T01–T30).")
+    parser = argparse.ArgumentParser(description="Kiểm tra Story Engine P3.2.1: 60 cards, 1.770 cặp thật & 36 tests (T01–T36).")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--write-report", action="store_true")
     parser.add_argument("--json-summary", action="store_true")
@@ -688,7 +898,7 @@ def main() -> int:
         if errs:
             schema_errors.append(f"{cid}: {errs}")
 
-    t_rows = run_targeted_tests_t01_t30()
+    t_rows = run_targeted_tests_t01_t36()
     test_ids = [r["id"] for r in t_rows]
     dup_ids = sorted([k for k, v in Counter(test_ids).items() if v > 1])
     missing_req = [tid for tid in REQUIRED_ALL_TEST_IDS if tid not in set(test_ids)]
@@ -721,17 +931,32 @@ def main() -> int:
             "test_ids": test_ids,
             "duplicate_test_ids": dup_ids,
             "missing_required_ids": missing_req,
+            "test_results": [
+                {"id": r["id"], "actual": str(r["actual"]).replace("|", "/"), "pass": bool(r["pass"])}
+                for r in t_rows
+            ],
             "real_pairs_checked": real_res["total_pairs_checked"],
             "published_count": real_res["published_count"],
             "unproduced_count": real_res["unproduced_count"],
             "suspected_pairs_count": len(real_res["suspected_pairs"]),
             "same_topic_only_allowed_pairs": real_res["same_topic_only_allowed_pairs"],
+            "real_data_metrics": {
+                "total_cards": real_res["total_cards"],
+                "published_count": real_res["published_count"],
+                "unproduced_count": real_res["unproduced_count"],
+                "total_pairs_checked": real_res["total_pairs_checked"],
+                "warn_or_reject": real_res["engine_status_counts"].get("WARN_OR_REJECT", 0),
+                "editorial_review_required": real_res["engine_status_counts"].get("EDITORIAL_REVIEW_REQUIRED", 0),
+                "suspected_pairs_count": len(real_res["suspected_pairs"]),
+                "same_topic_only_allowed_pairs": real_res["same_topic_only_allowed_pairs"],
+                "same_mechanism_pairs": real_res["flag_counts"].get("LEVEL_3_SAME_MECHANISM", 0),
+            },
             "exit_code": 0 if ok_overall else 1,
         }
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0 if ok_overall else 1
 
-    print("=== CLSA STORY ENGINE P3.2 CHECKS (T01–T30 + 60 CARDS / 1,770 PAIRS) ===")
+    print("=== CLSA STORY ENGINE P3.2.1 CHECKS (T01–T36 + 60 CARDS / 1,770 PAIRS) ===")
     print(f"Idea Cards validated : {len(seen_ids)} unique IDs (schema_errors={len(schema_errors)})")
     print(
         f"Real Data Pairs      : {real_res['total_pairs_checked']} pairs checked | "

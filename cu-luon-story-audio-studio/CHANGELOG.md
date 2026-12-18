@@ -4,6 +4,14 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn p
 
 ---
 
+## [0.4.2-p3.2.1] — 2026-12-18
+
+### Fixed (Phase P3.2.1 — Final Integrity Patch trên nhánh `beta`, baseline `a0f1249`)
+- **FIX 01 — Structured External Originality Verdict (`16-tools/story_engine_checks.py`):** Bổ sung `evaluate_structured_comparison()` yêu cầu đủ 5 trường cấu trúc (`situation_similarity`, `mechanism_similarity`, `twist_similarity`, `punchline_similarity`, `comparison_verdict`), chặn suy luận `DIFFERENT` chỉ từ ghi chú, chặn mâu thuẫn dữ liệu -> `NEEDS_HUMAN_REVIEW`, cập nhật `T30` theo schema mới và bổ sung `T31`–`T36` (`36/36 PASS`).
+- **FIX 02 — Report Integrity & Mapping Uniqueness (`16-tools/validate_workspace.py`, `16-tools/test_validation_regression.py`):** Đối chiếu trực tiếp từng dòng `(id, actual, status)` của 3 báo cáo test và toàn bộ `real_data_metrics` của `REAL-DATA-ORIGINALITY-REPORT.md` với JSON thực thi thật; kiểm tra đủ và duy nhất 10/10 dòng mapping trên 5 báo cáo lựa chọn; bổ sung 4 negative tests `T18`–`T21` (`21/21 PASS`).
+
+---
+
 ## [0.4.2-p3.2] — 2026-12-18
 
 ### Fixed & Added (Phase P3.2 — Story Engine Integrity & Validation Fix trên nhánh `beta`)

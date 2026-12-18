@@ -10,7 +10,7 @@ Mode      : FULL
 [PASS] 05_JSON_AND_MANIFEST: Parse thành công 6 file JSON + khớp 100% phase/package/SHA-256 trong 17-reviews/P3/FILE-MANIFEST.json.
 [PASS] 06_UNIQUE_REGISTRY_IDS: Tất cả 73 ID trong 13-registry/ đều duy nhất và đúng định dạng CL-*.
 [PASS] 07_CHARACTER_IDENTITY_AND_MAPPING: Khớp 7/7 nhân vật lõi với cast.js; tách bạch 4 lớp định danh cho CL-CHR-002 (Bố Lé / bo_lun / bo_le).
-[PASS] 08_INTERNAL_LINKS: Toàn bộ 825 liên kết tương đối trong 143 file Markdown đều hợp lệ.
+[PASS] 08_INTERNAL_LINKS: Toàn bộ 826 liên kết tương đối trong 143 file Markdown đều hợp lệ.
 [PASS] 09_PROJECT_STATUS_GENERAL: Trạng thái chung hợp lệ: current_phase=P3 (WAITING_APPROVAL), thỏa mãn tiên quyết và đồng nhất review_package.
 [PASS] 10_APPROVAL_STATES: Không có trạng thái phê duyệt bất hợp lệ hoặc tự ý APPROVED/LOCKED.
 [PASS] 11_REFERENCES_AND_SECURITY: Không có tham chiếu hỏng, .env.example sạch và không phát hiện secret.
@@ -20,7 +20,7 @@ Mode      : FULL
 [PASS] P3_02_STORY_ENGINE_DELIVERABLES: Đủ 20/20 tài liệu Story Engine, registry ideas và tool kiểm thử.
 [PASS] P3_03_RESEARCH_KEYWORDS_TRENDS_COMPETITORS: Đạt chuẩn nghiên cứu: 120 từ khóa/18 nhóm, 17 kênh/36 URL công khai thật, 40 quan sát/10 nhóm, đủ 6 trạng thái trend.
 [PASS] P3_04_IDEA_FUNNEL_AND_22_FIELDS: Đủ phễu P3+P3.1 với 60 Permanent Idea ID duy nhất hợp lệ 32/32 trường (22 ARCHITECTURE + 10 quản trị).
-[PASS] P3_05_TARGETED_STORY_ENGINE_TESTS: Thực thi thật story_engine_checks.py PASS 30/30 (ID duy nhất T01–T30), 60 cards / 1.770 cặp thật, báo cáo đồng bộ 100%.
+[PASS] P3_05_TARGETED_STORY_ENGINE_TESTS: Thực thi thật story_engine_checks.py PASS 36/36 (ID duy nhất T01–T36), 60 cards / 1.770 cặp thật, khớp 100% nội dung từng dòng với 4 báo cáo.
 [PASS] P3_06_SCOPE_AND_NO_PREMATURE_LOCK: Đúng phạm vi P3: chưa khóa Bible/Voice/Family, 0 tài sản P4–P10.
 [PASS] P3_07_P3_REVIEW_DELIVERABLES: Đủ 29/29 tài liệu hồ sơ 17-reviews/P3/.
 [PASS] P3_08_CLEAN_BLIND_TESTS_AND_NO_OVERCLAIMS: IDEA-BLIND-TEST.md (10/10), IDEA-BLIND-TEST-V2.md (10/10) và CHARACTER-BLIND-TEST-V2.md (21/7) đều sạch 0 rò rỉ; 0 cụm tự khen.

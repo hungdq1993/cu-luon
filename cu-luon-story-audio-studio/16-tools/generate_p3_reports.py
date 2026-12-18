@@ -396,11 +396,11 @@ def build_executable_test_results(all_ideas: list[dict[str, Any]], t_rows: list[
         "# EXECUTABLE TEST RESULTS — BẰNG CHỨNG THỰC THI THẬT (P3.2 — FIX 04)",
         "",
         "- **Ngày chạy:** `2026-12-18`",
-        "- **Nguyên tắc Executable QA:** `16-tools/validate_workspace.py` gọi trực tiếp `python3 16-tools/story_engine_checks.py --json-summary` qua `subprocess.run()`, kiểm tra `exit_code == 0`, kiểm tra tập ID `T01`–`T30` duy nhất, kiểm tra `1.770` cặp dữ liệu thật, và đối chiếu đồng bộ với báo cáo — **không** dùng việc đếm chuỗi `PASS` trong Markdown làm bằng chứng duy nhất.",
+        "- **Nguyên tắc Executable QA:** `16-tools/validate_workspace.py` gọi trực tiếp `python3 16-tools/story_engine_checks.py --json-summary` qua `subprocess.run()`, kiểm tra `exit_code == 0`, kiểm tra tập ID `T01`–`T36` duy nhất, so sánh từng dòng `actual`/`status` và `real_data_metrics` giữa thực thi thật và báo cáo — **không** dùng việc đếm chuỗi `PASS` trong Markdown làm bằng chứng duy nhất.",
         "",
-        "## 1. Kết quả thực thi `16-tools/story_engine_checks.py` (`T01`–`T30` + 60 cards / 1.770 cặp)",
+        "## 1. Kết quả thực thi `16-tools/story_engine_checks.py` (`T01`–`T36` + 60 cards / 1.770 cặp)",
         f"- **Idea Cards thật:** `{len(all_ideas)}` (`schema_errors=0`) | **Cặp đã quét:** `{real_res['total_pairs_checked']}` (`PUBLISHED={real_res['published_count']}`, `UNPRODUCED={real_res['unproduced_count']}`).",
-        f"- **Targeted & External Originality Regression Tests:** **`{passed}/{len(t_rows)}` PASS** (`T01`–`T24` cốt lõi + `T25`–`T30` FIX 02 whitelist, `0` ID trùng, `0` ID thiếu).",
+        f"- **Targeted & External Originality Regression Tests:** **`{passed}/{len(t_rows)}` PASS** (`T01`–`T24` cốt lõi + `T25`–`T36` External Originality strict whitelist & structured verdict, `0` ID trùng, `0` ID thiếu).",
         "",
         "| Mã | Tình huống kiểm thử | Kỳ vọng | Kết quả thực tế | Trạng thái |",
         "| :-: | :--- | :--- | :--- | :-: |",
@@ -414,7 +414,7 @@ def build_executable_test_results(all_ideas: list[dict[str, Any]], t_rows: list[
         "",
         "## 2. Xác minh bổ sung (Negative Tests & Full Workspace Validation)",
         "- `python3 16-tools/validate_workspace.py --phase P3`: kiểm định toàn bộ `12/12 GENERAL` + `10/10 PHASE(P3)` gồm thực thi thật `story_engine_checks.py` (`P3_05`) và kiểm toán SSOT Mapping (`P3_10`).",
-        "- `python3 16-tools/test_validation_regression.py`: chạy `17/17` regression & negative tests (`T01`–`T12` phase guard/atomic manifest + `T13`–`T17` negative tests cho sai mapping, báo cáo giả/lặp ID, test thật fail dù Markdown ghi PASS, phá whitelist External Originality, và tự duyệt ứng viên).",
+        "- `python3 16-tools/test_validation_regression.py`: chạy `21/21` regression & negative tests (`T01`–`T12` phase guard/atomic manifest + `T13`–`T21` negative tests cho sai mapping, lặp dòng mapping, báo cáo giả/lặp ID, sửa cột `actual`/số liệu báo cáo, test thật fail dù Markdown ghi PASS, phá whitelist/verdict External Originality, và tự duyệt ứng viên).",
     ])
     return "\n".join(lines) + "\n"
 
@@ -426,7 +426,7 @@ def main() -> int:
 
     bundle = load_ssot_bundle(args.root)
     real_res = sec.run_real_data_validation(bundle["cards"], bundle["ssot"])
-    t_rows = sec.run_targeted_tests_t01_t30()
+    t_rows = sec.run_targeted_tests_t01_t36()
 
     p32_dir = args.root / "17-reviews/P3.2"
     p32_dir.mkdir(parents=True, exist_ok=True)

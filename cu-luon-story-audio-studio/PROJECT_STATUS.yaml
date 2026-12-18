@@ -10,7 +10,7 @@ project:
   brand: "VŨ TRỤ CU LƯƠN"
   main_series_id: "CL-SER-001"
   main_series_name: "XÓM AI CŨNG KHÔN"
-  version: "0.4.2-p3.2"
+  version: "0.4.2-p3.2.1"
 
 current_phase: "P3"
 last_updated: "2026-12-18"
@@ -59,7 +59,7 @@ phases:
     status: "WAITING_APPROVAL"
     internal_qa_status: "PASS"
     approval_evidence: null
-    notes: "Hoàn thành P3.2 Integrity & Validation Fix trên nhánh beta (baseline a9661d7): chuẩn hóa SSOT P3_SELECTION_SSOT.yaml & sinh báo cáo tự động (0 sai lệch 10/10 Blind Test V2 & 60/60 registry), siết strict whitelist External Originality (T25–T30), quét thật 1.770 cặp trên 60 Idea Cards, Executable QA thực thi thật + 17/17 regression & negative tests, đánh dấu 5 ứng viên Producer quan tâm (chưa tự phê duyệt); không tạo ZIP mới, chờ WAITING_PRODUCER_REVIEW."
+    notes: "Hoàn thành P3.2 + P3.2.1 Final Integrity Patch trên nhánh beta: chuẩn hóa SSOT & sinh báo cáo tự động, External Originality strict whitelist + structured comparison verdict (T01–T36), quét thật 1.770 cặp trên 60 Idea Cards (giữ nguyên bất biến 60 cards), Executable QA so sánh từng dòng kết quả thực thi + kiểm tra uniqueness 10/10 trên 5 báo cáo (21/21 regression & negative tests), đánh dấu 5 ứng viên Producer quan tâm (chưa tự phê duyệt); không tạo ZIP mới, chờ WAITING_PRODUCER_REVIEW."
   P4:
     name: "Script Engine"
     status: "NOT_STARTED"

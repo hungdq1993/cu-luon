@@ -383,18 +383,18 @@ def run_regression_suite(src_root: Path) -> list[tuple[str, str, bool, str]]:
             f"exit={p.returncode}; caught_by_P3_10={'[FAIL] P3_10_SSOT_MAPPING_INTEGRITY' in p.stdout}",
         ))
 
-    # T14 (Negative — FIX 04): Báo cáo TARGETED_TESTS_RESULTS.md giả lặp T01 30 lần phải FAIL
+    # T14 (Negative — FIX 04): Báo cáo TARGETED_TESTS_RESULTS.md giả lặp T01 36 lần phải FAIL
     with tempfile.TemporaryDirectory(prefix="clsa-t14-") as tmp:
         ws = copy_workspace(src_root, Path(tmp))
         tt = ws / "03-story-engine/originality/TARGETED_TESTS_RESULTS.md"
-        fake_lines = ["# FAKE REPORT", "| Mã | A | B | C | D | Trạng thái | E |", "| :-: | :-: | :-: | :-: | :-: | :-: | :-: |"]
-        fake_lines.extend(["| `T01` | fake | fake | fake | fake | **PASS** | fake |" for _ in range(30)])
+        fake_lines = ["# FAKE REPORT", "- **Tổng kết:** **`36/36` PASS**", "| Mã | A | B | C | D | Trạng thái | E |", "| :-: | :-: | :-: | :-: | :-: | :-: | :-: |"]
+        fake_lines.extend(["| `T01` | fake | fake | fake | fake | **PASS** | fake |" for _ in range(36)])
         tt.write_text("\n".join(fake_lines) + "\n", encoding="utf-8")
         p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
         ok = p.returncode != 0 and "[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS" in p.stdout
         results.append((
             "T14",
-            "[Negative] Báo cáo Markdown lặp T01 30 lần (thiếu T02–T30) phải FAIL",
+            "[Negative] Báo cáo Markdown lặp T01 36 lần (thiếu T02–T36) phải FAIL",
             ok,
             f"exit={p.returncode}; caught_by_P3_05={'[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS' in p.stdout}",
         ))
@@ -453,11 +453,81 @@ def run_regression_suite(src_root: Path) -> list[tuple[str, str, bool, str]]:
             f"exit={p.returncode}; caught_by_P3_10={'[FAIL] P3_10_SSOT_MAPPING_INTEGRITY' in p.stdout}",
         ))
 
+    # T18 (Negative — P3.2.1 FIX 02): Sửa sai cột actual của T01 trong EXECUTABLE-TEST-RESULTS.md (vẫn đủ T01-T36 & PASS) phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t18-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        et = ws / "17-reviews/P3.2/EXECUTABLE-TEST-RESULTS.md"
+        txt = et.read_text(encoding="utf-8")
+        et.write_text(txt.replace("ALLOW ['LEVEL_1_SAME_TOPIC_ALLOWED']", "ALLOW ['TAMPERED_ACTUAL']", 1), encoding="utf-8")
+        p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
+        ok = p.returncode != 0 and "[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS" in p.stdout
+        results.append((
+            "T18",
+            "[Negative] Sửa sai cột actual trong EXECUTABLE-TEST-RESULTS.md (vẫn giữ PASS) phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_by_P3_05={'[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS' in p.stdout}",
+        ))
+
+    # T19 (Negative — P3.2.1 FIX 02): Sửa sai số WATCH_NEAR_SIMILAR trong REAL-DATA-ORIGINALITY-REPORT.md phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t19-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        rd = ws / "17-reviews/P3.2/REAL-DATA-ORIGINALITY-REPORT.md"
+        txt = rd.read_text(encoding="utf-8")
+        rd.write_text(txt.replace("(`WATCH_NEAR_SIMILAR`) | `23`", "(`WATCH_NEAR_SIMILAR`) | `99`", 1), encoding="utf-8")
+        p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
+        ok = p.returncode != 0 and "[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS" in p.stdout
+        results.append((
+            "T19",
+            "[Negative] Sửa sai số liệu trong REAL-DATA-ORIGINALITY-REPORT.md phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_by_P3_05={'[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS' in p.stdout}",
+        ))
+
+    # T20 (Negative — P3.2.1 FIX 02): Lặp dòng IB2-05 thay cho IB2-06 trong IDEA-SELECTION-REPORT.md (vẫn đủ 10 dòng hợp lệ riêng lẻ) phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t20-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        isr = ws / "17-reviews/P3/IDEA-SELECTION-REPORT.md"
+        lines = isr.read_text(encoding="utf-8").splitlines()
+        row_ib2_05 = next(ln for ln in lines if "| `IB2-05` |" in ln)
+        new_lines = [row_ib2_05 if "| `IB2-06` |" in ln else ln for ln in lines]
+        isr.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+        p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
+        ok = p.returncode != 0 and "[FAIL] P3_10_SSOT_MAPPING_INTEGRITY" in p.stdout
+        results.append((
+            "T20",
+            "[Negative] Lặp dòng IB2-05 thay cho IB2-06 trong IDEA-SELECTION-REPORT.md phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_by_P3_10={'[FAIL] P3_10_SSOT_MAPPING_INTEGRITY' in p.stdout}",
+        ))
+
+    # T21 (Negative — P3.2.1 FIX 01): Tiêm lại lỗ hổng cho phép hit R3 thiếu comparison_verdict trả REVIEWED_DIFFERENT -> story_engine_checks phải FAIL ở T33
+    with tempfile.TemporaryDirectory(prefix="clsa-t21-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        sec_path = ws / "16-tools/story_engine_checks.py"
+        sec_txt = sec_path.read_text(encoding="utf-8")
+        inject = (
+            '    if hit.get("relevance") == "R3" and hit.get("content_reviewed") is True and "comparison_verdict" not in hit:\n'
+            '        return "DIFFERENT", "INJECTED_FALSE_POSITIVE"\n'
+            '    for field in REQUIRED_COMPARISON_FIELDS:'
+        )
+        sec_path.write_text(
+            sec_txt.replace("    for field in REQUIRED_COMPARISON_FIELDS:", inject, 1),
+            encoding="utf-8",
+        )
+        p = run_tool(ws, "16-tools/story_engine_checks.py", [])
+        ok = p.returncode != 0 and "[FAIL] T33" in p.stdout
+        results.append((
+            "T21",
+            "[Negative] Tiêm lỗ hổng thiếu comparison_verdict trả DIFFERENT phải FAIL ở T33",
+            ok,
+            f"exit={p.returncode}; caught_T33={'[FAIL] T33' in p.stdout}",
+        ))
+
     return results
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Chạy 17 regression & negative tests (T01–T17) trên bản sao tạm.")
+    parser = argparse.ArgumentParser(description="Chạy 21 regression & negative tests (T01–T21) trên bản sao tạm.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     args = parser.parse_args()
 
