@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T09:05:25Z",
+  "generated_at": "2026-12-18T09:31:20Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 269,
+  "total_files": 275,
   "files": [
     {
       "relative_path": ".env.example",
@@ -723,8 +723,8 @@
     },
     {
       "relative_path": "16-tools/hook_timing_calculator.py",
-      "size_bytes": 56285,
-      "sha256": "f31e2b8c31e521b51b19966fc340d1873a4a1114647170e18561ad70f2d0cea5"
+      "size_bytes": 56904,
+      "sha256": "96e2874b1f38704db786ccd808149ecb5e3b3d7b3872d167dc4c5d492d0dd906"
     },
     {
       "relative_path": "16-tools/requirements.txt",
@@ -1340,6 +1340,36 @@
       "relative_path": "17-reviews/P4.6/VALIDATION-RESULTS.md",
       "size_bytes": 2910,
       "sha256": "07e2e0e19d93d217339769bf35f9ce22f116639817d24f26e2e91ea39ea1465a"
+    },
+    {
+      "relative_path": "17-reviews/P4.6.1/CREATIVE-HISTORY-AUDIT.md",
+      "size_bytes": 7906,
+      "sha256": "22e290ea9f2f3b479b02e3eff72df81298221d7afe9b1ecf6eebb4ab017466d3"
+    },
+    {
+      "relative_path": "17-reviews/P4.6.1/FINAL-SCRIPT-BLIND-TEST.md",
+      "size_bytes": 6438,
+      "sha256": "593ee7bb2a1b0b21ce7bb552a1828780818aded467e81b97095695f677f17745"
+    },
+    {
+      "relative_path": "17-reviews/P4.6.1/FINAL-SCRIPT-EVALUATION.md",
+      "size_bytes": 8406,
+      "sha256": "531f2ada46964d38d96c868965916ad0a68c19b36e8c87f8db969d4e97721167"
+    },
+    {
+      "relative_path": "17-reviews/P4.6.1/FINAL-TIMING-AUDIT.md",
+      "size_bytes": 9554,
+      "sha256": "87ae811290369cfea7234bdaf5bae9959fe057b79ef65a04e33f7dec9a77e12e"
+    },
+    {
+      "relative_path": "17-reviews/P4.6.1/PRODUCER-READ-FIRST.md",
+      "size_bytes": 2735,
+      "sha256": "38be3715a880018f6cf67ed8036068df562c6714cafd1f3142a0a29533707e00"
+    },
+    {
+      "relative_path": "17-reviews/P4.6.1/VALIDATION-RESULTS.md",
+      "size_bytes": 3249,
+      "sha256": "7609cf8d5c793e1ceeb1624265a38c56a83861ac63742ea7607ee36d7894fb85"
     },
     {
       "relative_path": "99-archive/.gitkeep",

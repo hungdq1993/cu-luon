@@ -854,6 +854,8 @@ def render_fullscript_audit_markdown(
     min_duration: float,
     max_duration: float,
     blind_filename: str = "FULL-SCRIPT-BLIND-TEST.md",
+    phase_label: str = "P4.6",
+    prefix: str = "FSB",
 ) -> str:
     n = len(rows)
     robust = sum(1 for r in rows if r["sensitivity"] == "ROBUST")
@@ -861,14 +863,14 @@ def render_fullscript_audit_markdown(
     rework = sum(1 for r in rows if r["sensitivity"] == "TIMING_REWORK")
 
     lines = [
-        f"# FULL SCRIPT TIMING AUDIT — KIỂM ĐỊNH ĐỘ NHẠY 3 TỐC ĐỘ CHO {n} KỊCH BẢN (P4.6)",
+        f"# FULL SCRIPT TIMING AUDIT — KIỂM ĐỊNH ĐỘ NHẠY 3 TỐC ĐỘ CHO {n} KỊCH BẢN ({phase_label})",
         "",
-        "- **Công cụ tính toán khách quan:** `16-tools/hook_timing_calculator.py --mode fullscript` (đọc trực tiếp nguồn sự thật duy nhất từ [FULL-SCRIPT-BLIND-TEST.md](FULL-SCRIPT-BLIND-TEST.md), không chấm độ hài).",
+        f"- **Công cụ tính toán khách quan:** `16-tools/hook_timing_calculator.py --mode fullscript` (đọc trực tiếp nguồn sự thật duy nhất từ [{blind_filename}]({blind_filename}), không chấm độ hài).",
         f"- **3 tốc độ dự toán (`ESTIMATED` — chưa phải voice thật, chưa sinh audio):** `3.2 tiếng/giây`, `3.4 tiếng/giây`, `3.6 tiếng/giây`; `pause = {DEFAULT_TURN_PAUSE:.2f}s`/lượt thoại; khung linh hoạt `{min_duration:.1f}–{max_duration:.1f}s`.",
         "- **Nguyên tắc tách lớp:** Tách riêng `spoken_text`, `acting_direction` (song song — không tính trùng thời lượng), `silent_action`, `pause`, `reaction_beat`, và `total_estimated_duration`.",
         "",
         "## 1. Tóm tắt độ nhạy timing tổng thể",
-        f"- **Tổng số kịch bản kiểm định:** **`{n}`** (`FSB-01`..`FSB-{n:02d}`).",
+        f"- **Tổng số kịch bản kiểm định:** **`{n}`** (`{prefix}-01`..`{prefix}-{n:02d}`).",
         f"- **Phân loại 3 tốc độ:** **`{robust}/{n}`** `ROBUST` | **`{sensitive}/{n}`** `VOICE_SENSITIVE` | **`{rework}/{n}`** `TIMING_REWORK`.",
         f"- **Phạm vi thời lượng thực tế (`ESTIMATED`):** `{min(r['declared_end'] for r in rows):.1f}s` – `{max(r['declared_end'] for r in rows):.1f}s`.",
         "",
@@ -917,6 +919,9 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--mode", choices=["hooks", "dialogue", "comedy", "twist", "fullscript"], default="hooks")
     parser.add_argument("--input", type=Path, default=None, help="Kiểm tra một file markdown độc lập.")
+    parser.add_argument("--source", type=Path, default=None, help="Ghi đè file nguồn cho chế độ fullscript.")
+    parser.add_argument("--audit-output", type=Path, default=None, help="Ghi đè đường dẫn xuất báo cáo audit.")
+    parser.add_argument("--phase-label", type=str, default=None, help="Nhãn phase cho báo cáo audit.")
     parser.add_argument("--blind-test", type=Path, default=None, help="File Blind Test đối chiếu parity (chế độ dialogue).")
     parser.add_argument("--prefix", type=str, default=None)
     parser.add_argument("--speech-rate", type=float, default=DEFAULT_SPEECH_RATE)
@@ -949,12 +954,13 @@ def main() -> int:
         return 0 if (not errors and over == 0 and len(items) > 0) else 1
 
     if args.mode == "fullscript":
-        src_path = args.root / "17-reviews/P4.6/FULL-SCRIPT-BLIND-TEST.md"
-        audit_path = args.root / "17-reviews/P4.6/FULL-SCRIPT-TIMING-AUDIT.md"
+        src_path = args.source or (args.root / "17-reviews/P4.6/FULL-SCRIPT-BLIND-TEST.md")
+        audit_path = args.audit_output or (args.root / "17-reviews/P4.6/FULL-SCRIPT-TIMING-AUDIT.md")
         min_d = 10.0 if args.min_duration is None else args.min_duration
         max_d = 35.0 if args.max_duration is None else args.max_duration
         exp_n = 5 if args.expected_count is None else args.expected_count
         prefix = args.prefix or "FSB"
+        phase_label = args.phase_label or "P4.6"
 
         rows, by_rate, base_errors = evaluate_timing_sensitivity(
             src_path,
@@ -971,13 +977,16 @@ def main() -> int:
         if args.write_audit and not base_errors and rework == 0:
             audit_path.parent.mkdir(parents=True, exist_ok=True)
             audit_path.write_text(
-                render_fullscript_audit_markdown(rows, base_items, min_d, max_d, blind_filename=src_path.name),
+                render_fullscript_audit_markdown(
+                    rows, base_items, min_d, max_d,
+                    blind_filename=src_path.name, phase_label=phase_label, prefix=prefix,
+                ),
                 encoding="utf-8",
             )
 
-        print(f"=== FULL SCRIPT TIMING SENSITIVITY (rates=3.2/3.4/3.6 tiếng/s, bounds={min_d:.1f}-{max_d:.1f}s) ===")
+        print(f"=== FULL SCRIPT TIMING SENSITIVITY ({phase_label}, rates=3.2/3.4/3.6 tiếng/s, bounds={min_d:.1f}-{max_d:.1f}s) ===")
         print(
-            f"P4.6 scripts ({len(rows)}): ROBUST={robust}/{len(rows)}, "
+            f"{phase_label} scripts ({len(rows)}): ROBUST={robust}/{len(rows)}, "
             f"VOICE_SENSITIVE={sensitive}/{len(rows)}, TIMING_REWORK={rework}/{len(rows)}, errors={len(base_errors)}"
         )
         for r, b in zip(rows, base_items):
