@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T03:17:06Z",
+  "generated_at": "2026-12-18T03:26:46Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 229,
+  "total_files": 235,
   "files": [
     {
       "relative_path": ".env.example",
@@ -1140,6 +1140,36 @@
       "relative_path": "17-reviews/P4.1.1/INTERNAL-EVALUATION-V2.md",
       "size_bytes": 6398,
       "sha256": "1e732219744e3a257e64135e618ca9b39a4d365a12fdddd8f56185400f6b6966"
+    },
+    {
+      "relative_path": "17-reviews/P4.2/HOOK-BLIND-TEST.md",
+      "size_bytes": 7320,
+      "sha256": "a739db1d6744fc5d4f8c58221a12a4ec967052b1f6fb37a8ec893f8d80d9ab78"
+    },
+    {
+      "relative_path": "17-reviews/P4.2/HOOK-ENGINE.md",
+      "size_bytes": 10131,
+      "sha256": "b0c98ead88f658fe7f1af77c91c123b1786be4927bbe680cdcac61095949736d"
+    },
+    {
+      "relative_path": "17-reviews/P4.2/HOOK-FAILURE-CASES.md",
+      "size_bytes": 3094,
+      "sha256": "21aa358bc85c818b3a7b5259b3dd0135b89d93e77ad9eb940be94834088be890"
+    },
+    {
+      "relative_path": "17-reviews/P4.2/HOOK-INTERNAL-EVALUATION.md",
+      "size_bytes": 13642,
+      "sha256": "c528c9069b0cfb72fa41772cbb11ae959e818bace4c28109ed0b4166a718c9c9"
+    },
+    {
+      "relative_path": "17-reviews/P4.2/PRODUCER-READ-FIRST.md",
+      "size_bytes": 2926,
+      "sha256": "fdf2f16e502719f453be52a6734bd75a3272e98e58931e7d3be61d7e2c7dab40"
+    },
+    {
+      "relative_path": "17-reviews/P4.2/VALIDATION-RESULTS.md",
+      "size_bytes": 2144,
+      "sha256": "6f2d30d4ed9a221970d36f988d54da44faa7a75c03cb0f55f1fc5a48b3dd2f0a"
     },
     {
       "relative_path": "99-archive/.gitkeep",
