@@ -179,6 +179,7 @@ def parse_timed_blocks(
         total_syllables = 0
         total_speech_dur = 0.0
         total_silent_dur = 0.0
+        total_reaction_dur = 0.0
         total_pause_dur = 0.0
         declared_end = 0.0
         prev_start = -1.0
@@ -192,6 +193,7 @@ def parse_timed_blocks(
                 not s
                 or s == "---"
                 or s.startswith("**Bối cảnh:**")
+                or s.startswith("**Điểm cắt kết thúc:**")
                 or s.startswith("<!--")
                 or s.startswith("> ")
                 or s.startswith("*(")
@@ -233,6 +235,7 @@ def parse_timed_blocks(
                 if syl > 0:
                     acting_dir = "; ".join(directions)
                     silent_act = ""
+                    reaction_beat = ""
                     pause = DEFAULT_TURN_PAUSE
                     est_speech = round(syl / speech_rate, 2)
                     req_dur = round(est_speech + pause, 2)
@@ -250,7 +253,24 @@ def parse_timed_blocks(
                     total_pause_dur += pause
                 else:
                     acting_dir = ""
-                    silent_act = "; ".join(directions)
+                    dir_text = "; ".join(directions)
+                    low_dir = dir_text.lower()
+                    is_reaction = any(
+                        kw in low_dir
+                        for kw in (
+                            "đứng hình", "khựng", "nhướn mày", "dừng tay",
+                            "nín cười", "thở dài", "chớp mắt", "nhìn chằm chằm",
+                            "nhìn ", "ngước", "đơ", "cất tiền", "rút lui",
+                        )
+                    )
+                    if is_reaction:
+                        silent_act = ""
+                        reaction_beat = dir_text
+                        total_reaction_dur += avail
+                    else:
+                        silent_act = dir_text
+                        reaction_beat = ""
+                        total_silent_dur += avail
                     pause = 0.0
                     est_speech = 0.0
                     if avail < 0.70:
@@ -258,7 +278,6 @@ def parse_timed_blocks(
                         any_turn_verify = True
                     else:
                         status = "PASS"
-                    total_silent_dur += avail
 
                 turns.append({
                     "turn_no": len(turns) + 1,
@@ -268,6 +287,7 @@ def parse_timed_blocks(
                     "spoken_syllables": syl,
                     "acting_direction": acting_dir,
                     "silent_action": silent_act,
+                    "reaction_beat": reaction_beat,
                     "pause": pause,
                     "start_time": st_f,
                     "end_time": en_f,
@@ -280,7 +300,7 @@ def parse_timed_blocks(
             errors.append(f"EMPTY_TURNS: Block `{block_id}` không có lượt thoại hợp lệ nào.")
 
         total_speech_exact = round(total_syllables / speech_rate, 2)
-        total_required = round(total_speech_exact + total_silent_dur + total_pause_dur, 2)
+        total_required = round(total_speech_exact + total_silent_dur + total_reaction_dur + total_pause_dur, 2)
         exceeds_total_declared = total_speech_exact > declared_end
         exceeds_max = max_duration is not None and declared_end > max_duration + 1e-9
         below_min = min_duration is not None and declared_end < min_duration - 1e-9
@@ -307,6 +327,7 @@ def parse_timed_blocks(
             "total_syllables": total_syllables,
             "total_speech_duration": total_speech_exact,
             "total_silent_duration": round(total_silent_dur, 2),
+            "total_reaction_duration": round(total_reaction_dur, 2),
             "total_pause_duration": round(total_pause_dur, 2),
             "total_required_duration": total_required,
             "declared_end": round(declared_end, 2),
@@ -819,12 +840,82 @@ def run_self_tests() -> int:
     return 0 if passed == len(results) else 1
 
 
+def _classify_duration_tier(sec: float) -> str:
+    if sec <= 15.0:
+        return "Micro Short (10–15s)"
+    if sec <= 25.0:
+        return "Standard Short (16–25s)"
+    return "Extended Short (26–35s)"
+
+
+def render_fullscript_audit_markdown(
+    rows: list[dict[str, Any]],
+    base_items: list[dict[str, Any]],
+    min_duration: float,
+    max_duration: float,
+    blind_filename: str = "FULL-SCRIPT-BLIND-TEST.md",
+) -> str:
+    n = len(rows)
+    robust = sum(1 for r in rows if r["sensitivity"] == "ROBUST")
+    sensitive = sum(1 for r in rows if r["sensitivity"] == "VOICE_SENSITIVE")
+    rework = sum(1 for r in rows if r["sensitivity"] == "TIMING_REWORK")
+
+    lines = [
+        f"# FULL SCRIPT TIMING AUDIT — KIỂM ĐỊNH ĐỘ NHẠY 3 TỐC ĐỘ CHO {n} KỊCH BẢN (P4.6)",
+        "",
+        "- **Công cụ tính toán khách quan:** `16-tools/hook_timing_calculator.py --mode fullscript` (đọc trực tiếp nguồn sự thật duy nhất từ [FULL-SCRIPT-BLIND-TEST.md](FULL-SCRIPT-BLIND-TEST.md), không chấm độ hài).",
+        f"- **3 tốc độ dự toán (`ESTIMATED` — chưa phải voice thật, chưa sinh audio):** `3.2 tiếng/giây`, `3.4 tiếng/giây`, `3.6 tiếng/giây`; `pause = {DEFAULT_TURN_PAUSE:.2f}s`/lượt thoại; khung linh hoạt `{min_duration:.1f}–{max_duration:.1f}s`.",
+        "- **Nguyên tắc tách lớp:** Tách riêng `spoken_text`, `acting_direction` (song song — không tính trùng thời lượng), `silent_action`, `pause`, `reaction_beat`, và `total_estimated_duration`.",
+        "",
+        "## 1. Tóm tắt độ nhạy timing tổng thể",
+        f"- **Tổng số kịch bản kiểm định:** **`{n}`** (`FSB-01`..`FSB-{n:02d}`).",
+        f"- **Phân loại 3 tốc độ:** **`{robust}/{n}`** `ROBUST` | **`{sensitive}/{n}`** `VOICE_SENSITIVE` | **`{rework}/{n}`** `TIMING_REWORK`.",
+        f"- **Phạm vi thời lượng thực tế (`ESTIMATED`):** `{min(r['declared_end'] for r in rows):.1f}s` – `{max(r['declared_end'] for r in rows):.1f}s`.",
+        "",
+        "---",
+        "",
+        f"## 2. Ma trận độ nhạy 3 tốc độ (`3.2` / `3.4` / `3.6 tiếng/s`) — {n} kịch bản",
+        "",
+        "| Mã | Phân khúc thời lượng | Lượt | Tiếng | `speech (3.4)` | `silent_act` | `reaction_beat` | `pause` | `total_est` | `3.2/s` | `3.4/s` | `3.6/s` | Phân loại |",
+        "| :-: | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |",
+    ]
+    for r, b in zip(rows, base_items):
+        tier = _classify_duration_tier(r["declared_end"])
+        lines.append(
+            f"| `{r['hook_id']}` | {tier} | `{r['turns_count']}` | `{r['total_syllables']}` | "
+            f"`{b['total_speech_duration']:.2f}s` | `{b['total_silent_duration']:.2f}s` | `{b['total_reaction_duration']:.2f}s` | "
+            f"`{b['total_pause_duration']:.2f}s` | `{r['declared_end']:.1f}s` | "
+            f"`{r['status_32']}` | `{r['status_34']}` | `{r['status_36']}` | **`{r['sensitivity']}`** |"
+        )
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        f"## 3. Chi tiết tách lớp từng lượt thoại ở mức cơ sở `3.4 tiếng/giây` — {n} kịch bản",
+        "",
+        "| Mã | Lượt | Nhân vật | `spoken_text` (số tiếng) | `acting_direction` (song song) | `silent_action` | `reaction_beat` | `pause` | `start–end` | `avail` | `est_3.4` | Trạng thái |",
+        "| :-: | :-: | :--- | :--- | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: |",
+    ])
+    for b in base_items:
+        for t in b["turns"]:
+            sp = f"{t['spoken_text']} (`{t['spoken_syllables']}`)" if t["spoken_syllables"] > 0 else "—"
+            ad = t["acting_direction"] or "—"
+            sa = t["silent_action"] or "—"
+            rb = t["reaction_beat"] or "—"
+            lines.append(
+                f"| `{b['hook_id']}` | `{t['turn_no']}` | {t['character_name']} | {sp} | {ad} | {sa} | {rb} | `{t['pause']:.2f}s` | `{t['start_time']:.1f}–{t['end_time']:.1f}s` | `{t['available_duration']:.2f}s` | `{t['estimated_speech_duration']:.2f}s` | `{t['status']}` |"
+            )
+
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Tính timing khách quan cho Shorts Hook (P4.2/P4.2.1) và Dialogue Lab (P4.3)."
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--mode", choices=["hooks", "dialogue", "comedy", "twist"], default="hooks")
+    parser.add_argument("--mode", choices=["hooks", "dialogue", "comedy", "twist", "fullscript"], default="hooks")
     parser.add_argument("--input", type=Path, default=None, help="Kiểm tra một file markdown độc lập.")
     parser.add_argument("--blind-test", type=Path, default=None, help="File Blind Test đối chiếu parity (chế độ dialogue).")
     parser.add_argument("--prefix", type=str, default=None)
@@ -856,6 +947,48 @@ def main() -> int:
         for e in errors:
             print(f"  [ERROR] {e}")
         return 0 if (not errors and over == 0 and len(items) > 0) else 1
+
+    if args.mode == "fullscript":
+        src_path = args.root / "17-reviews/P4.6/FULL-SCRIPT-BLIND-TEST.md"
+        audit_path = args.root / "17-reviews/P4.6/FULL-SCRIPT-TIMING-AUDIT.md"
+        min_d = 10.0 if args.min_duration is None else args.min_duration
+        max_d = 35.0 if args.max_duration is None else args.max_duration
+        exp_n = 5 if args.expected_count is None else args.expected_count
+        prefix = args.prefix or "FSB"
+
+        rows, by_rate, base_errors = evaluate_timing_sensitivity(
+            src_path,
+            prefix=prefix,
+            min_duration=min_d,
+            max_duration=max_d,
+            expected_count=exp_n,
+        )
+        base_items = by_rate[3.4]
+        rework = sum(1 for r in rows if r["sensitivity"] == "TIMING_REWORK")
+        sensitive = sum(1 for r in rows if r["sensitivity"] == "VOICE_SENSITIVE")
+        robust = sum(1 for r in rows if r["sensitivity"] == "ROBUST")
+
+        if args.write_audit and not base_errors and rework == 0:
+            audit_path.parent.mkdir(parents=True, exist_ok=True)
+            audit_path.write_text(
+                render_fullscript_audit_markdown(rows, base_items, min_d, max_d, blind_filename=src_path.name),
+                encoding="utf-8",
+            )
+
+        print(f"=== FULL SCRIPT TIMING SENSITIVITY (rates=3.2/3.4/3.6 tiếng/s, bounds={min_d:.1f}-{max_d:.1f}s) ===")
+        print(
+            f"P4.6 scripts ({len(rows)}): ROBUST={robust}/{len(rows)}, "
+            f"VOICE_SENSITIVE={sensitive}/{len(rows)}, TIMING_REWORK={rework}/{len(rows)}, errors={len(base_errors)}"
+        )
+        for r, b in zip(rows, base_items):
+            print(
+                f"  {r['hook_id']}: tier={_classify_duration_tier(r['declared_end'])} | turns={r['turns_count']} | "
+                f"syl={r['total_syllables']:2d} | silent={b['total_silent_duration']:.1f}s | react={b['total_reaction_duration']:.1f}s | "
+                f"3.2={r['status_32']} | 3.4={r['status_34']} | 3.6={r['status_36']} | decl={r['declared_end']:.1f}s | class={r['sensitivity']}"
+            )
+        for e in base_errors:
+            print(f"  [ERROR] {e}")
+        return 0 if (not base_errors and rework == 0) else 1
 
     if args.mode == "twist":
         src_path = args.root / "17-reviews/P4.5/TWIST-INTERNAL-EVALUATION.md"
