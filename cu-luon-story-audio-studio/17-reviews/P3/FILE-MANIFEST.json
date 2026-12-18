@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T03:26:46Z",
+  "generated_at": "2026-12-18T03:34:20Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 235,
+  "total_files": 241,
   "files": [
     {
       "relative_path": ".env.example",
@@ -722,6 +722,11 @@
       "sha256": "1e13235412e3367ef3edb80722774866bd5678d3c743869e5853534849642975"
     },
     {
+      "relative_path": "16-tools/hook_timing_calculator.py",
+      "size_bytes": 15112,
+      "sha256": "83d17712783bbb43f27088f6872764e84a072a55b970fb1243e2a3b388386867"
+    },
+    {
       "relative_path": "16-tools/requirements.txt",
       "size_bytes": 152,
       "sha256": "4154a09251588e8c78162fe320fb12eb26ebf3c5d0146fb3fe727187c6d389ef"
@@ -1170,6 +1175,31 @@
       "relative_path": "17-reviews/P4.2/VALIDATION-RESULTS.md",
       "size_bytes": 2144,
       "sha256": "6f2d30d4ed9a221970d36f988d54da44faa7a75c03cb0f55f1fc5a48b3dd2f0a"
+    },
+    {
+      "relative_path": "17-reviews/P4.2.1/HOOK-BLIND-TEST-V2.md",
+      "size_bytes": 2680,
+      "sha256": "bdc2bc2910cda90dd553b34e2cc600a03edd50eaf7ca436a16f2284676fa5eeb"
+    },
+    {
+      "relative_path": "17-reviews/P4.2.1/HOOK-INTERNAL-EVALUATION-V2.md",
+      "size_bytes": 4287,
+      "sha256": "576a7ed93e041d3d93881a4fa7030e706d490a78ad90515a93f98e0fdcd7ff1f"
+    },
+    {
+      "relative_path": "17-reviews/P4.2.1/HOOK-TIMING-AUDIT.md",
+      "size_bytes": 18863,
+      "sha256": "7b742b20dd091b7b5103a1780cb9c2afa54f908e1c7431689815eb5519b8e73a"
+    },
+    {
+      "relative_path": "17-reviews/P4.2.1/PRODUCER-READ-FIRST.md",
+      "size_bytes": 2531,
+      "sha256": "015cf0e12b4f2b6c916f90062af1ed1bff302fc545e584320bc40ad5bb4d9280"
+    },
+    {
+      "relative_path": "17-reviews/P4.2.1/VALIDATION-RESULTS.md",
+      "size_bytes": 2133,
+      "sha256": "c994278c991b6b0b88a6a80cde319f680b5c7b1095e66c4eaa8f04ad6c6c2334"
     },
     {
       "relative_path": "99-archive/.gitkeep",
