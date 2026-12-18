@@ -1,8 +1,8 @@
 # OPEN QUESTIONS — CÁC QUYẾT ĐỊNH CẦN EXECUTIVE PRODUCER CHỐT (PHASE P3.1)
 
-1. **Kết quả đọc [IDEA-BLIND-TEST-V2.md](IDEA-BLIND-TEST-V2.md) & Chốt Top 5 V2 sang Phase P4:**
-   - Sau khi đọc 10 ý tưởng xáo trộn không điểm rồi đối chiếu [CREATIVE-QUALITY-REVIEW.md](CREATIVE-QUALITY-REVIEW.md) và [IDEA-SELECTION-REPORT.md](IDEA-SELECTION-REPORT.md), Executive Producer và Creative Director có đồng ý đưa Top 5 V2 (`CL-IDEA-0031`, `0037`, `0045`, `0041`, `0003 v1.1.0`) sang Phase P4 không?
-   - Riêng `CL-IDEA-0045` (*Cần Câu Một Trăm Nghìn*) đã gắn cờ cảnh báo mô-típ khai giảm giá đồ chơi câu cá vốn phổ biến ngoài đời: Executive Producer muốn **giữ** để khai thác qua góc nhìn Ông Nội – Bố Lé hay **hoán đổi** với một ứng viên dự bị trong Top 10 V2 (`CL-IDEA-0033`, `0039`, `0046`, `0053`, `0007`)?
+1. **Kết quả đọc [IDEA-BLIND-TEST-V2.md](IDEA-BLIND-TEST-V2.md) & Chốt ứng viên sang Phase P4:**
+   - Sau khi đồng bộ SSOT tại P3.2 ([../P3.2/MAPPING-AUDIT.md](../P3.2/MAPPING-AUDIT.md), [IDEA-SELECTION-REPORT.md](IDEA-SELECTION-REPORT.md)), Producer đã đánh dấu 5 ứng viên quan tâm (`CL-IDEA-0033`, `0039`, `0031`, `0037`, `0041` — hiện giữ trạng thái `WAITING_PRODUCER_REVIEW`, chưa tự phê duyệt). Producer có chốt chính thức nhóm 5 ứng viên này sang Phase P4 hay điều chỉnh thêm?
+   - Lưu ý xếp lịch: `CL-IDEA-0037` và `CL-IDEA-0039` cùng cặp `Bố Lé – Bác Tám` & `CM-09`, nên xếp cách nhau ít nhất 2–3 tập nếu cùng sản xuất.
 2. **Kiểm chứng thủ công External Originality cho Top 5 chốt cuối:**
    - Do truy vấn tự động trên YouTube chỉ trả về `R0` (`INSUFFICIENT_RELEVANT_EVIDENCE` + `NEEDS_HUMAN_REVIEW`) và TikTok/Facebook Reels ở mức `SOURCE_ACCESS_LIMITED`, Executive Producer có duyệt bước rà soát thủ công ngắn trên điện thoại trước khi viết kịch bản chính thức ở P4 không?
 3. **Backlog Character Blind Test độc lập trước khi khóa kịch bản P4:**

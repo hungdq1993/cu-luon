@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-17T15:10:34Z",
+  "generated_at": "2026-12-18T02:29:51Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 213,
+  "total_files": 220,
   "files": [
     {
       "relative_path": ".env.example",
@@ -23,13 +23,13 @@
     },
     {
       "relative_path": "CHANGELOG.md",
-      "size_bytes": 21047,
-      "sha256": "1f68f7c73acd36ea38d54b88658169a0c0b4abade0ca2f630e8d76622cf5f87f"
+      "size_bytes": 23029,
+      "sha256": "654b1001dc134ff30014db04a36af1d04cd5f8c69ac42a1d8cefad1e5881e342"
     },
     {
       "relative_path": "PROJECT_STATUS.yaml",
-      "size_bytes": 5946,
-      "sha256": "37e8ae0836918fc82bcd41e7c712ca29427884502286930fabd3a43c6638ea59"
+      "size_bytes": 6086,
+      "sha256": "5a8ca176e10a404f50d9f92ae2bb53572fc97f69a80d6504eee61679562721bf"
     },
     {
       "relative_path": "README.md",
@@ -58,8 +58,8 @@
     },
     {
       "relative_path": "00-governance/DECISION_LOG.md",
-      "size_bytes": 13369,
-      "sha256": "ae0f03f8b48633df29715487fb7a4b873a145529c468fbf6a6ca92a667b73b4f"
+      "size_bytes": 14118,
+      "sha256": "c41aa1a5fb8f0202f244d1bd496cce93af65878dca21bc3adff5151a37a5209b"
     },
     {
       "relative_path": "00-governance/NAMING_VERSIONING.md",
@@ -273,8 +273,8 @@
     },
     {
       "relative_path": "03-story-engine/README.md",
-      "size_bytes": 4371,
-      "sha256": "3e26037b2b8f38d5b77a7873cc26d68099bf783dfbae2be3a41d85b91aea8de5"
+      "size_bytes": 4575,
+      "sha256": "9eb03daa9ee2941b43f361870079115215ac6c6ce21b75c8b1574abd6614a9b5"
     },
     {
       "relative_path": "03-story-engine/archive/.gitkeep",
@@ -317,6 +317,11 @@
       "sha256": "7ece785760ea138a569a6ae317a38936f0631834bb4d4ccfb7c184c8f5c3e2cf"
     },
     {
+      "relative_path": "03-story-engine/ideas/P3_SELECTION_SSOT.yaml",
+      "size_bytes": 6791,
+      "sha256": "292714b1e906c553c256e02151df7f6f7801a9283317d33a17c92e9f34bb0d23"
+    },
+    {
       "relative_path": "03-story-engine/ideas/RAW_PREMISES_60.md",
       "size_bytes": 15767,
       "sha256": "b2b75dc611e6aee1a4832d7763aae1292a4929a05f2628ace51b687e2f882be2"
@@ -338,8 +343,8 @@
     },
     {
       "relative_path": "03-story-engine/originality/TARGETED_TESTS_RESULTS.md",
-      "size_bytes": 7341,
-      "sha256": "cf55eb233444f6b4cbce2ffc61de401180dd362e6952cfb14fc8285e800b0893"
+      "size_bytes": 9741,
+      "sha256": "093e237fe6fe68fad4b96d12a9464c42ea8b583463791558a09605ba59426de8"
     },
     {
       "relative_path": "03-story-engine/research/.gitkeep",
@@ -653,8 +658,8 @@
     },
     {
       "relative_path": "13-registry/ideas.yaml",
-      "size_bytes": 32501,
-      "sha256": "59d169fea0ba3c49b0c809afe21806642527685284a4ca6ad73a6b41f040609f"
+      "size_bytes": 34326,
+      "sha256": "e0689cb041a70cac1416b574506e2b60faec4ec978acfe5bfaed257dd7ffe0b0"
     },
     {
       "relative_path": "13-registry/music.yaml",
@@ -712,24 +717,29 @@
       "sha256": "611d1020afee18f3a58d88d999ecde19c0cc0771ba1c3d9824a6102fa89a42a2"
     },
     {
+      "relative_path": "16-tools/generate_p3_reports.py",
+      "size_bytes": 29171,
+      "sha256": "06618f4c26f45629c363a10b797f339520aa49509e363909d804b1cfb6f35f77"
+    },
+    {
       "relative_path": "16-tools/requirements.txt",
       "size_bytes": 152,
       "sha256": "4154a09251588e8c78162fe320fb12eb26ebf3c5d0146fb3fe727187c6d389ef"
     },
     {
       "relative_path": "16-tools/story_engine_checks.py",
-      "size_bytes": 29164,
-      "sha256": "d0e0cc69d5fd3b639d79df106afa32634ca668cddca5853b4679d03a64e5e05c"
+      "size_bytes": 43873,
+      "sha256": "57d61018bb5b7c6052689a739ad5bb88b64fab094feab11248a07ea4cfec748b"
     },
     {
       "relative_path": "16-tools/test_validation_regression.py",
-      "size_bytes": 17947,
-      "sha256": "a68d62dd969be956e8c428ad2ce61f85b6c2fa1e3735567394194269ba5e1664"
+      "size_bytes": 23056,
+      "sha256": "da5d81a25f8dd6ee44af02b95fec537aa5f0dc9c9f824d2b13e94ed831ae9b7a"
     },
     {
       "relative_path": "16-tools/validate_workspace.py",
-      "size_bytes": 78060,
-      "sha256": "139cc6fd3ac2b47a5a0a8831698e6777e97f4a49324ef902b5a878776bfcc44b"
+      "size_bytes": 91811,
+      "sha256": "e97709561b7ff5d6bf432845213b8d257ebd6216b8e0b57b9d6f11961a4405ce"
     },
     {
       "relative_path": "17-reviews/README.md",
@@ -963,8 +973,8 @@
     },
     {
       "relative_path": "17-reviews/P3/CREATIVE-QUALITY-REVIEW.md",
-      "size_bytes": 17927,
-      "sha256": "9252de764c061d404ab933d1b2bbac3356adf95f633bc5c6693a07427fe4815c"
+      "size_bytes": 17970,
+      "sha256": "0e1559eab35ae322284f3544e66911abf07fcc295e57e14f064e2fa78c4861e2"
     },
     {
       "relative_path": "17-reviews/P3/EXECUTIVE-SUMMARY.md",
@@ -983,8 +993,8 @@
     },
     {
       "relative_path": "17-reviews/P3/IDEA-SELECTION-REPORT.md",
-      "size_bytes": 3772,
-      "sha256": "a40a9f4be0b60bce9d4595b5c738f09cf41ccb5debf9eadd0ae4d2282a3d965e"
+      "size_bytes": 4725,
+      "sha256": "ad8995e316442f90c5759b76ca0123f83f41cf109e9cbd3bb7905e07ca4aac5a"
     },
     {
       "relative_path": "17-reviews/P3/KEYWORD-LIBRARY.md",
@@ -993,8 +1003,8 @@
     },
     {
       "relative_path": "17-reviews/P3/KNOWN-ISSUES.md",
-      "size_bytes": 4000,
-      "sha256": "f05a4370622232c02af147fd4088eff603ee82a0fd767c6047e540e17460da90"
+      "size_bytes": 4425,
+      "sha256": "a0650a67035ac6473046f8c257502575db29b0141e638a4049af655cc7a3f22e"
     },
     {
       "relative_path": "17-reviews/P3/MARKET-RESEARCH-REPORT.md",
@@ -1003,8 +1013,8 @@
     },
     {
       "relative_path": "17-reviews/P3/OPEN-QUESTIONS.md",
-      "size_bytes": 1876,
-      "sha256": "6e8a53c890f78eed20c5978d4cc751ecf27e13a99470e6bc66ea38532c12fd55"
+      "size_bytes": 1764,
+      "sha256": "d7fbdb78f97ec5febf9ff1a7bb226e32d9f926c85013552d4de7d0549f344df1"
     },
     {
       "relative_path": "17-reviews/P3/ORIGINALITY-EVIDENCE-RECHECK.md",
@@ -1018,8 +1028,8 @@
     },
     {
       "relative_path": "17-reviews/P3/P3-QA-REPORT.md",
-      "size_bytes": 5336,
-      "sha256": "5e8c4bbf6abdd5089355b40bc5baac1a238e94133e6b57142cad144819c1297b"
+      "size_bytes": 5834,
+      "sha256": "1848ee8d55424392022471f68ea087d4fc912e7a8758bd11837eff222a1bf7c5"
     },
     {
       "relative_path": "17-reviews/P3/P3.1-REWORK-REPORT.md",
@@ -1028,13 +1038,13 @@
     },
     {
       "relative_path": "17-reviews/P3/PRODUCER-READ-FIRST.md",
-      "size_bytes": 4583,
-      "sha256": "30d261d3805802c90503616e87149f3e3d45a13142d4214961f30520e699a18e"
+      "size_bytes": 4277,
+      "sha256": "c49a971b3a26fbecab921dcb82fb47b905e6d116f094cbe24de8671f2e386cb7"
     },
     {
       "relative_path": "17-reviews/P3/PRODUCTION-FEASIBILITY.md",
-      "size_bytes": 3432,
-      "sha256": "2c11c29862404cfbea9b063bc3ac831312dca4a483cc212e3881ba90ec20c39a"
+      "size_bytes": 3505,
+      "sha256": "d534cb8d192144f815da0fe68c7849e7db6b7bc4de8cf9f0c1b9171518d5ebd6"
     },
     {
       "relative_path": "17-reviews/P3/REQUIREMENTS-TRACEABILITY.md",
@@ -1043,23 +1053,48 @@
     },
     {
       "relative_path": "17-reviews/P3/REVIEW-INDEX.md",
-      "size_bytes": 3858,
-      "sha256": "7de0dfa5c9466cc19b99abbb6eede37ef0b8c7470dabf0787d7ea3fd4e6a1f03"
+      "size_bytes": 4249,
+      "sha256": "0bcc33a7c2134a49a7a112ec57711e72365f8d3f0f740a222fbfb826a083009c"
     },
     {
       "relative_path": "17-reviews/P3/SERIES-VARIETY-REPORT.md",
-      "size_bytes": 4101,
-      "sha256": "77a3be1f256ffc9120d86b9cdad981bd6a101d385c05275692cc982f4f4caf14"
+      "size_bytes": 5003,
+      "sha256": "d263c7d84eb82e38b30d419b06172ef8618d84ad36787f07748d37bad5fa525c"
     },
     {
       "relative_path": "17-reviews/P3/STORY-ENGINE-REGRESSION-REPORT.md",
-      "size_bytes": 7341,
-      "sha256": "cf55eb233444f6b4cbce2ffc61de401180dd362e6952cfb14fc8285e800b0893"
+      "size_bytes": 9741,
+      "sha256": "093e237fe6fe68fad4b96d12a9464c42ea8b583463791558a09605ba59426de8"
     },
     {
       "relative_path": "17-reviews/P3/VALIDATION-RESULTS.txt",
-      "size_bytes": 2977,
-      "sha256": "c2d20726bd001f971854d15568c0e275ada92a5dc4d1a5f538d689bfe23fc60c"
+      "size_bytes": 3243,
+      "sha256": "885b47c1d2e017071ae644ab88f51660ac52c8cd3ce33568203bb8caa866fa80"
+    },
+    {
+      "relative_path": "17-reviews/P3.2/EXECUTABLE-TEST-RESULTS.md",
+      "size_bytes": 8038,
+      "sha256": "268dc6fcd9ddf4e98195679c58bc01bb0cea3d2a993b47451fca23e131f14233"
+    },
+    {
+      "relative_path": "17-reviews/P3.2/FIX-REPORT.md",
+      "size_bytes": 4785,
+      "sha256": "843704e99c4fa38262eae4208eff26a9ced3b32ace6a5af6dc14b2da156948df"
+    },
+    {
+      "relative_path": "17-reviews/P3.2/MAPPING-AUDIT.md",
+      "size_bytes": 4536,
+      "sha256": "720b58f5c5b250760a645e441d6674e68e5c5e1cf7ebfea9d4c8e6316ac13f3f"
+    },
+    {
+      "relative_path": "17-reviews/P3.2/PRODUCER-READ-FIRST.md",
+      "size_bytes": 5089,
+      "sha256": "0b5dd465ac7c51d61b4e62830890f0421ae8f0223eb4a9d4963a62d3cd127fe8"
+    },
+    {
+      "relative_path": "17-reviews/P3.2/REAL-DATA-ORIGINALITY-REPORT.md",
+      "size_bytes": 9295,
+      "sha256": "d792cab022004b904f7cf48e828726e82c857f2f65a491c0a55e068e876e3b9f"
     },
     {
       "relative_path": "99-archive/.gitkeep",

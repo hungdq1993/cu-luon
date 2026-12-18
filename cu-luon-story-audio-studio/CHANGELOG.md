@@ -4,6 +4,20 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn p
 
 ---
 
+## [0.4.2-p3.2] — 2026-12-18
+
+### Fixed & Added (Phase P3.2 — Story Engine Integrity & Validation Fix trên nhánh `beta`)
+- **FIX 01 — Single Source of Truth (`03-story-engine/ideas/P3_SELECTION_SSOT.yaml`, `16-tools/generate_p3_reports.py`):** Chuẩn hóa ánh xạ `blind_id -> idea_id -> title -> character -> score -> ranking`, tự động sinh các báo cáo P3/P3.2 từ YAML gốc (khắc phục triệt để 10/10 sai lệch v1.1), và bật check `P3_10_SSOT_MAPPING_INTEGRITY` trong `validate_workspace.py`.
+- **FIX 02 — External Originality Strict Whitelist (`16-tools/story_engine_checks.py`):** Xử lý thận trọng `SOURCE_ACCESS_LIMITED`, `METADATA_ONLY`, `UNKNOWN`, `EMPTY`, `MISSING_EVIDENCE`; chỉ cho phép `CONTENT_REVIEWED` khi có bằng chứng đối chiếu nội dung hợp lệ; bổ sung regression tests `T25`–`T30`.
+- **FIX 03 — Real Data Validation (`17-reviews/P3.2/REAL-DATA-ORIGINALITY-REPORT.md`):** Quét thật đủ `1.770` cặp trên `60` Idea Cards (`PUBLISHED=0`, `UNPRODUCED=60`), xuất danh sách `23` cặp nghi trùng/cần lưu ý (`WATCH_NEAR_SIMILAR`) kèm lý do, giữ nguyên `22` cặp `LEVEL_1_SAME_TOPIC_ALLOWED` không tự động loại.
+- **FIX 04 — Executable QA (`16-tools/validate_workspace.py`, `16-tools/test_validation_regression.py`):** `P3_05` thực thi thật `story_engine_checks.py --json-summary`, kiểm tra ID duy nhất `T01`–`T30` + `1.770` cặp thật + chống báo cáo cũ/giả; bổ sung 5 negative tests `T13`–`T17`.
+- **FIX 05 — Producer Review (`17-reviews/P3.2/`):** Đánh dấu 5 ứng viên Producer quan tâm (`0033`, `0039`, `0031`, `0037`, `0041`) trong SSOT & registry với `approved: false` (chưa tự phê duyệt); không tạo ZIP mới, không tạo PR, không merge `main`, không mở P4.
+
+### Status
+- `P0`: `APPROVED` | `P1`: `APPROVED` | `P2`: `APPROVED` | `P3`: `WAITING_APPROVAL` (`WAITING_PRODUCER_REVIEW`) | `P4`–`P12`: `NOT_STARTED`.
+
+---
+
 ## [0.4.1-p3.1] — 2026-12-17
 
 ### Changed & Added (Phase P3.1 — Creative Quality & Research Rework)

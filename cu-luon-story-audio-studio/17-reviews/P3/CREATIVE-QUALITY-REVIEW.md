@@ -58,8 +58,8 @@
 
 - **Kiểm tra ràng buộc Top 10 V2 & Top 5 V2:**
   - **8/10 ý tưởng trong Top 10 V2 là ý tưởng mới P3.1** (`>= 7/10`).
-  - **Top 5 V2 (`0031`, `0037`, `0045`, `0041`, `0003 v1.1`)** thỏa đủ 5 điều kiện:
-    1. `4` cơ chế hài khác nhau (`CM-02`, `CM-09`, `CM-02/khóa miệng`, `CM-03 ấm áp`, `CM-03 lật định kiến` -> `>= 3`).
+  - **Top 5 V2 (`0031`, `0037`, `0041`, `0045`, `0003 v1.1`)** thỏa đủ 5 điều kiện (đối chiếu SSOT YAML gốc):
+    1. `3` mã cơ chế hài (`CM-ID`) khác nhau (`CM-02` cho `0031` & `0045`, `CM-09` cho `0037`, `CM-03` cho `0041` & `0003` -> đạt `>= 3`).
     2. `2/5` hoàn toàn không liên quan tiền (`0031`, `0037` -> `>= 2`).
     3. Có hài hành động mạnh (`0037` dịch chậu cây theo vòi nước; `0031` lật chọn thịt; `0041` ra dấu trước gương -> `>= 1`).
     4. Có sự láu cá đặc trưng của Cu Lươn (`0031`: gắp trả miếng nạc khô bằng đúng câu nói của bố -> `>= 1`).

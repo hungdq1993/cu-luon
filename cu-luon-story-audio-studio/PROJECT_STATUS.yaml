@@ -10,10 +10,10 @@ project:
   brand: "VŨ TRỤ CU LƯƠN"
   main_series_id: "CL-SER-001"
   main_series_name: "XÓM AI CŨNG KHÔN"
-  version: "0.4.1-p3.1"
+  version: "0.4.2-p3.2"
 
 current_phase: "P3"
-last_updated: "2026-12-17"
+last_updated: "2026-12-18"
 updated_by: "Production AI"
 
 review_package:
@@ -59,7 +59,7 @@ phases:
     status: "WAITING_APPROVAL"
     internal_qa_status: "PASS"
     approval_evidence: null
-    notes: "Hoàn thành CLSA-P3.1 Rework (v1.1): 40 quan sát sinh hoạt VN, Reference Study quá Siêu, 60 Idea Cards duy nhất (CL-IDEA-0001..0060, sửa CL-IDEA-0003 v1.1.0), Top 10 V2 / Top 5 V2, IDEA-BLIND-TEST-V2.md sạch, External Originality thang R0–R5, 24/24 targeted tests (T01–T24) và gói CLSA-P3-REVIEW-v1.1.zip; chờ Human Review & phê duyệt."
+    notes: "Hoàn thành P3.2 Integrity & Validation Fix trên nhánh beta (baseline a9661d7): chuẩn hóa SSOT P3_SELECTION_SSOT.yaml & sinh báo cáo tự động (0 sai lệch 10/10 Blind Test V2 & 60/60 registry), siết strict whitelist External Originality (T25–T30), quét thật 1.770 cặp trên 60 Idea Cards, Executable QA thực thi thật + 17/17 regression & negative tests, đánh dấu 5 ứng viên Producer quan tâm (chưa tự phê duyệt); không tạo ZIP mới, chờ WAITING_PRODUCER_REVIEW."
   P4:
     name: "Script Engine"
     status: "NOT_STARTED"
@@ -116,4 +116,4 @@ phases:
     notes: "Chờ P10/P11 có dữ liệu phát hành thực tế."
 
 blocking_issues: []
-next_action: "Executive Producer và Creative Director đọc thử độc lập 17-reviews/P3/IDEA-BLIND-TEST-V2.md trước khi xem CREATIVE-QUALITY-REVIEW.md, ORIGINALITY-EVIDENCE-RECHECK.md, P3.1-REWORK-REPORT.md và CLSA-P3-REVIEW-v1.1.zip để quyết định phê duyệt Phase P3."
+next_action: "Executive Producer rà soát 17-reviews/P3.2/PRODUCER-READ-FIRST.md, FIX-REPORT.md, MAPPING-AUDIT.md, REAL-DATA-ORIGINALITY-REPORT.md và EXECUTABLE-TEST-RESULTS.md trên nhánh beta (WAITING_PRODUCER_REVIEW) trước khi quyết định phê duyệt P3 hay mở P4."

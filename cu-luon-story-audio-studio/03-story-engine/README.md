@@ -27,6 +27,7 @@
 - [IDEA_CARDS_30.md](ideas/IDEA_CARDS_30.md) — Bản tóm tắt đọc nhanh 30 Idea Card P3 v1.0
 - [P3.1-NEW-PREMISES.md](ideas/P3.1-NEW-PREMISES.md) — 30 premise hoàn toàn mới P3.1 (`CL-IDEA-0031`..`0060`) xuất phát từ `OBS-01`..`OBS-40`
 - [IDEA_CARDS_P3_1.yaml](ideas/IDEA_CARDS_P3_1.yaml) — 30 Idea Card P3.1 chuẩn máy đọc (`CL-IDEA-0031`..`0060`) đủ 22+10 trường
+- [P3_SELECTION_SSOT.yaml](ideas/P3_SELECTION_SSOT.yaml) — Nguồn sự thật duy nhất cho ánh xạ Blind Test V2, điểm Rubric V2 và 5 ứng viên Producer quan tâm (`WAITING_PRODUCER_REVIEW`)
 
 ### 4. Originality & Series Variety (`originality/`)
 - [ORIGINALITY_ENGINE.md](originality/ORIGINALITY_ENGINE.md) — Quy chuẩn Internal Originality (`60` premise), giới hạn Jaccard & External Originality thang `R0`–`R5`

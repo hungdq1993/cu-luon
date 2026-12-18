@@ -1,26 +1,48 @@
-# SERIES VARIETY REPORT — BÁO CÁO ĐA DẠNG HÓA SERIES (P3.1)
+# SERIES VARIETY REPORT — BÁO CÁO ĐA DẠNG HÓA SERIES (SINH TỰ ĐỘNG TỪ SSOT, P3.2)
 
-- **Nguồn chi tiết (SSOT):** [../../03-story-engine/originality/SERIES_VARIETY_ENGINE.md](../../03-story-engine/originality/SERIES_VARIETY_ENGINE.md) và [STORY-ENGINE-REGRESSION-REPORT.md](STORY-ENGINE-REGRESSION-REPORT.md).
-- **Minh bạch:** Mọi ngưỡng cảnh báo là **đề xuất biên tập nội bộ**, không phải quy luật YouTube; kiểm thử cửa sổ 5/10/30 chạy trên dữ liệu mô phỏng gắn nhãn **`SIMULATED_TEST_DATA`**, không trộn vào lịch sử thật.
+- **Nguồn chi tiết (SSOT):** Sinh tự động bởi `16-tools/generate_p3_reports.py` từ YAML gốc `IDEA_CARDS_30.yaml` + `IDEA_CARDS_P3_1.yaml` và `16-tools/story_engine_checks.py`.
+- **Phân tách dữ liệu thật vs mô phỏng:**
+  - Kho ý tưởng thật CLSA: **`60`** ý tưởng (`PUBLISHED = 0`, `UNPRODUCED = 60`).
+  - Kiểm thử quy tắc cửa sổ (`T05`–`T07`, `T13`–`T16`) chạy trên `SIMULATED_TEST_DATA`, tách biệt hoàn toàn khỏi kho ý tưởng thật.
 
-## 1. Phân bố đa dạng trên Top 5 V2 đề xuất sang P4
-| Chiều theo dõi | Phân bố trên Top 5 V2 (`0031`, `0037`, `0045`, `0041`, `0003 v1.1`) | Loại kiểm định | Đánh giá |
-| :--- | :--- | :---: | :---: |
-| **Nhân vật tham gia** | Phủ **6/7 nhân vật lõi** (`001`..`006`); `2/5` tập **không có Cu Lươn** (`0037`, `0045`) | `AUTOMATED_CHECK` | Cân bằng tốt |
-| **Người thắng (`winner_character`)** | `CL-CHR-003` (`0031`), `CL-CHR-002` (`0037`, `0003 v1.1`), `CL-CHR-005` (`0045`), `CL-CHR-001` (`0041`) | `AUTOMATED_CHECK` | 4 nhân vật thắng khác nhau |
-| **Người thua (`loser_character`)** | `CL-CHR-002` (`0031`), `CL-CHR-004` (`0037`), `CL-CHR-002` (`0045`), `CL-CHR-005` (`0041`), `null` (`0003 v1.1`) | `AUTOMATED_CHECK` | Không có chuỗi thua liên tiếp |
-| **Người chốt câu (`punchline_owner`)** | `003`, `002`, `005`, `001`, `006` (5 nhân vật khác nhau hoàn toàn) | `AUTOMATED_CHECK` | 0 trùng lặp |
-| **Phân loại tài chính (`FINANCIAL_TAXONOMY`)** | `2/5` phi tài chính (`0031` bữa cơm, `0037` tưới cây), `3/5` có yếu tố mua bán/quà/tiền lẻ (`0045`, `0041`, `0003 v1.1` = `60%`, không vượt ngưỡng `> 60%`) | `AUTOMATED_CHECK` | Trong ngưỡng biên tập |
-| **Cơ chế hài (`CM-ID` chuẩn hóa)** | `CM-04`, `CM-09`, `CM-02`, `CM-06`, `CM-03` (5 mã `CM-ID` khác nhau) | `AUTOMATED_CHECK` | 0 trùng lặp |
-| **Bối cảnh** | `Bàn ăn gia đình`, `Sân và cổng`, `Phòng khách`, `Phòng khách`, `Sân và cổng` | `AUTOMATED_CHECK` | Đều ưu tiên bối cảnh sẵn có |
-| **Mức tình người / cảm xúc / nhịp thoại** | Có đủ hài bữa cơm (`0031`), hài hình thể tỉnh bơ (`0037`), sĩ diện đồ chơi (`0045`), ông cháu (`0041`), tình hàng xóm ấm áp (`0003 v1.1`) | `EDITORIAL_CHECK` | Đủ đa dạng sắc thái |
+## 1. Phân bố đa dạng trên Top 5 V2 đề xuất (SSOT)
 
-## 2. Phân tách 12 chiều theo dõi (`AUTOMATED_CHECK` vs `EDITORIAL_CHECK`)
-- **8 chiều `AUTOMATED_CHECK`** (đã có logic thực thi trong `16-tools/story_engine_checks.py`): `character_ids`, `winner_character`, `loser_character` (membership check cho cả string và list), `punchline_owner` (membership check), `financial_domain` (theo `FINANCIAL_TAXONOMY`), `comedy_mechanism_id` (chuẩn hóa `CM-XX`), `location`, `twist_type` (bỏ qua `null`).
-- **4 chiều `EDITORIAL_CHECK`** (do người biên tập đánh giá, không tự động hóa giả): sắc thái cảm xúc/tình người, chiều sâu quan sát sinh hoạt, nhịp thoại/độ dài dự kiến, mức độ phụ thuộc hình ảnh vs thoại.
+| Idea ID | Tiêu đề (SSOT) | Nhân vật | Bối cảnh | `CM-ID` | `winner_character` | `loser_character` | `punchline_owner` | Tài chính |
+| :-: | :--- | :--- | :--- | :-: | :--- | :--- | :--- | :-: |
+| `CL-IDEA-0031` | Miếng Ngon Gắp Cho Con | Bố Lé, Cu Lươn, Mẹ Lé | Phòng khách | `CM-02` | Cu Lươn (`CL-CHR-001`) | Bố Lé (`CL-CHR-002`) | Cu Lươn (`CL-CHR-001`) | Không |
+| `CL-IDEA-0037` | Tưới Cây Hứng Ké | Bố Lé, Bác Tám | Sân và cổng | `CM-09` | Bác Tám (`CL-CHR-004`) | Bố Lé (`CL-CHR-002`) | Bác Tám (`CL-CHR-004`) | Không |
+| `CL-IDEA-0041` | Mật Thư Hai Mươi Nghìn | Ông Nội, Cu Lươn, Mẹ Lé | Phòng khách | `CM-03` | `null` | `null` | Mẹ Lé (`CL-CHR-003`) | Có |
+| `CL-IDEA-0045` | Cần Câu Một Trăm Nghìn | Bố Lé, Mẹ Lé, Bác Tám | Phòng khách | `CM-02` | Bác Tám (`CL-CHR-004`) | Bố Lé (`CL-CHR-002`) | Mẹ Lé (`CL-CHR-003`) | Có |
+| `CL-IDEA-0003` | Gói Hàng Trả Hộ | Bà Hàng Xóm, Bố Lé | Sân và cổng | `CM-03` | `null` | `null` | Bà Hàng Xóm (`CL-CHR-006`) | Có |
 
-## 3. Kết quả kiểm thử bổ sung P3.1 (`SIMULATED_TEST_DATA`, `T01`–`T24`)
-- **Membership check trên danh sách nhiều nhân vật:** `T13` (`loser_character` dạng list chứa Bố Lé 5 tập liên tiếp), `T14` (`punchline_owner` dạng list chứa Cu Lươn 10 tập liên tiếp), `T15` (`punchline_owner` dạng list chứa Mẹ Lé 4/5 tập) -> **3/3 PASS**.
-- **Nhận diện tài chính mở rộng (`FINANCIAL_TAXONOMY`):** `T16` (5 tập COD, lãi suất, khuyến mãi, hoàn tiền, mặc cả dù không chứa chữ `"tiền"` trong `topic`) -> bắt đúng `WARN_FINANCIAL_TOPIC_OVERUSE (5/5)` -> **PASS**.
-- **Phân tầng Internal & External Originality:** `T17`–`T24` (`LEVEL_2`, `LEVEL_3`, `EDITORIAL_REVIEW_REQUIRED`, `R0`/`R1`/`METADATA_ONLY`, `CM-ID`, `twist=None`) -> **8/8 PASS**.
-- **Tổng hợp:** **24/24 targeted tests (`T01`–`T24`) PASS** (`exit code 0`).
+- **Phủ nhân vật:** `6/7` nhân vật lõi; không có Cu Lươn: `3/5`.
+- **Cơ chế hài (`CM-ID`):** `3` mã khác nhau (`CM-02`, `CM-03`, `CM-09`).
+- **Tài chính (`FINANCIAL_TAXONOMY`):** `3/5`.
+- **Bối cảnh:** Phòng khách (`3`), Sân và cổng (`2`).
+- **Cảnh báo tự động từ `check_series_variety_window()`:** `Không có cảnh báo`.
+
+## 2. Phân bố đa dạng trên 5 ứng viên Producer quan tâm (FIX 05 — Chưa phê duyệt)
+
+| Idea ID | Tiêu đề (SSOT) | Nhân vật | Bối cảnh | `CM-ID` | `winner_character` | `loser_character` | `punchline_owner` | Tài chính |
+| :-: | :--- | :--- | :--- | :-: | :--- | :--- | :--- | :-: |
+| `CL-IDEA-0033` | Chuyên Gia Thời Sự Mất Canh | Bố Lé, Ông Nội, Cu Lươn | Phòng khách | `CM-09` | Ông Nội (`CL-CHR-005`), Cu Lươn (`CL-CHR-001`) | Bố Lé (`CL-CHR-002`) | Ông Nội (`CL-CHR-005`) | Không |
+| `CL-IDEA-0039` | Quét Mãi Một Chiếc Lá | Bố Lé, Bác Tám | Đầu ngõ | `CM-09` | Bác Tám (`CL-CHR-004`) | `null` | Bác Tám (`CL-CHR-004`) | Không |
+| `CL-IDEA-0031` | Miếng Ngon Gắp Cho Con | Bố Lé, Cu Lươn, Mẹ Lé | Phòng khách | `CM-02` | Cu Lươn (`CL-CHR-001`) | Bố Lé (`CL-CHR-002`) | Cu Lươn (`CL-CHR-001`) | Không |
+| `CL-IDEA-0037` | Tưới Cây Hứng Ké | Bố Lé, Bác Tám | Sân và cổng | `CM-09` | Bác Tám (`CL-CHR-004`) | Bố Lé (`CL-CHR-002`) | Bác Tám (`CL-CHR-004`) | Không |
+| `CL-IDEA-0041` | Mật Thư Hai Mươi Nghìn | Ông Nội, Cu Lươn, Mẹ Lé | Phòng khách | `CM-03` | `null` | `null` | Mẹ Lé (`CL-CHR-003`) | Có |
+
+- **Phủ nhân vật:** `5/7` nhân vật lõi; không có Cu Lươn: `2/5`.
+- **Cơ chế hài (`CM-ID`):** `3` mã khác nhau (`CM-02`, `CM-03`, `CM-09`).
+- **Tài chính (`FINANCIAL_TAXONOMY`):** `1/5`.
+- **Bối cảnh:** Phòng khách (`3`), Đầu ngõ (`1`), Sân và cổng (`1`).
+- **Cảnh báo tự động từ `check_series_variety_window()`:** `WARN_PAIR_AND_MECHANISM_REPEAT (CL-CHR-002+CL-CHR-004 + CM-09: 2/5)`.
+
+## 3. Phân bố tổng thể kho 60 ý tưởng chưa sản xuất (`UNPRODUCED = 60`, `PUBLISHED = 0`)
+- **Bối cảnh duy nhất:** `11` | **Mã `CM-ID` duy nhất:** `11` | **Chủ đề duy nhất:** `43`.
+- **Tỷ lệ tài chính (`FINANCIAL_TAXONOMY`):** `34/60` (`56.7%`).
+- **Tỷ lệ không có Cu Lươn:** `34/60` (`56.7%`).
+- **Lưu ý xếp lịch sản xuất:** Trong nhóm 5 ứng viên Producer quan tâm, `CL-IDEA-0037` (*Tưới Cây Hứng Ké*) và `CL-IDEA-0039` (*Quét Mãi Một Chiếc Lá*) cùng cặp `Bố Lé – Bác Tám` và cùng cơ chế `CM-09` (`WARN_PAIR_AND_MECHANISM_REPEAT`), nên nếu được Producer duyệt sản xuất cần xếp cách nhau ít nhất 2–3 tập.
+
+## 4. Trạng thái 12 chiều theo dõi (`AUTOMATED_CHECK` vs `EDITORIAL_CHECK`)
+- `11` chiều cấu trúc chạy `AUTOMATED_CHECK` trong `16-tools/story_engine_checks.py`; riêng chiều `hook` giữ `EDITORIAL_CHECK` (đánh giá bởi người biên tập).
+- Xem chi tiết kết quả 30 targeted/regression tests tại [STORY-ENGINE-REGRESSION-REPORT.md](STORY-ENGINE-REGRESSION-REPORT.md) và [../P3.2/EXECUTABLE-TEST-RESULTS.md](../P3.2/EXECUTABLE-TEST-RESULTS.md).

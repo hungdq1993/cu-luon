@@ -8,6 +8,7 @@
 ---
 
 ## 1. Đường đọc nhanh (Đọc Blind Test V2 trước khi mở phân tích!)
+0. **Hồ sơ sửa lỗi toàn vẹn P3.2 (mới nhất):** [../P3.2/PRODUCER-READ-FIRST.md](../P3.2/PRODUCER-READ-FIRST.md) | [../P3.2/FIX-REPORT.md](../P3.2/FIX-REPORT.md) | [../P3.2/MAPPING-AUDIT.md](../P3.2/MAPPING-AUDIT.md) | [../P3.2/REAL-DATA-ORIGINALITY-REPORT.md](../P3.2/REAL-DATA-ORIGINALITY-REPORT.md) | [../P3.2/EXECUTABLE-TEST-RESULTS.md](../P3.2/EXECUTABLE-TEST-RESULTS.md).
 1. **[IDEA-BLIND-TEST-V2.md](IDEA-BLIND-TEST-V2.md)** — Đọc thử Top 10 V2 xáo trộn (`IB2-01`..`IB2-10`, không điểm, không nhãn `CL-IDEA-`, không lộ Top 5).
 2. **[CREATIVE-QUALITY-REVIEW.md](CREATIVE-QUALITY-REVIEW.md)** — Phản biện Top 10 cũ, Rubric mới 9 tiêu chí 4 mức (`100` điểm), 10 câu Comedy Potential Test và Top 5 V2.
 3. **[P3.1-REWORK-REPORT.md](P3.1-REWORK-REPORT.md)** & **[PRODUCER-READ-FIRST.md](PRODUCER-READ-FIRST.md)** — Đối chiếu toàn bộ yêu cầu P3.1 và tóm tắt cho Executive Producer.

@@ -1,0 +1,258 @@
+# Single Source of Truth cho ánh xạ Blind Test V2, điểm Rubric V2 và danh sách Producer quan tâm (CLSA-P3.2)
+# Lưu ý: KHÔNG sao chép tay title, character_ids, location, comedy_mechanism, winner_character,
+# loser_character, punchline_owner hay financial_domain vào đây. Mọi thông tin đó luôn được đọc
+# trực tiếp từ 03-story-engine/ideas/IDEA_CARDS_30.yaml và IDEA_CARDS_P3_1.yaml.
+
+schema_version: "1.0"
+last_updated: "2026-12-18"
+source_files:
+  - "03-story-engine/ideas/IDEA_CARDS_30.yaml"
+  - "03-story-engine/ideas/IDEA_CARDS_P3_1.yaml"
+  - "13-registry/characters.yaml"
+  - "13-registry/ideas.yaml"
+
+blind_test_v2:
+  - blind_id: "IB2-01"
+    idea_id: "CL-IDEA-0039"
+  - blind_id: "IB2-02"
+    idea_id: "CL-IDEA-0041"
+  - blind_id: "IB2-03"
+    idea_id: "CL-IDEA-0037"
+  - blind_id: "IB2-04"
+    idea_id: "CL-IDEA-0046"
+  - blind_id: "IB2-05"
+    idea_id: "CL-IDEA-0031"
+  - blind_id: "IB2-06"
+    idea_id: "CL-IDEA-0007"
+  - blind_id: "IB2-07"
+    idea_id: "CL-IDEA-0045"
+  - blind_id: "IB2-08"
+    idea_id: "CL-IDEA-0053"
+  - blind_id: "IB2-09"
+    idea_id: "CL-IDEA-0003"
+  - blind_id: "IB2-10"
+    idea_id: "CL-IDEA-0033"
+
+rubric_v2_scores:
+  - idea_id: "CL-IDEA-0031"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 17
+      vn_charm: 18
+      hook: 12
+      simplicity: 9
+      originality: 7
+      character_fit: 9
+      physical_comedy: 4
+      memorable_detail: 4
+      production: 5
+    selection_tier: "TOP_5_V2_PROPOSED"
+    editorial_note: ""
+  - idea_id: "CL-IDEA-0037"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 16
+      vn_charm: 17
+      hook: 13
+      simplicity: 9
+      originality: 7
+      character_fit: 9
+      physical_comedy: 5
+      memorable_detail: 4
+      production: 5
+    selection_tier: "TOP_5_V2_PROPOSED"
+    editorial_note: ""
+  - idea_id: "CL-IDEA-0041"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 15
+      vn_charm: 18
+      hook: 12
+      simplicity: 9
+      originality: 7
+      character_fit: 9
+      physical_comedy: 4
+      memorable_detail: 4
+      production: 5
+    selection_tier: "TOP_5_V2_PROPOSED"
+    editorial_note: ""
+  - idea_id: "CL-IDEA-0045"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 17
+      vn_charm: 17
+      hook: 13
+      simplicity: 8
+      originality: 6
+      character_fit: 9
+      physical_comedy: 4
+      memorable_detail: 4
+      production: 5
+    selection_tier: "TOP_5_V2_PROPOSED"
+    editorial_note: "Cảnh báo mô-típ khai giảm giá đồ câu quen trên mạng -> NEEDS_HUMAN_REVIEW."
+  - idea_id: "CL-IDEA-0003"
+    source_batch: "v1.0 Sửa (v1.1.0)"
+    scores:
+      humor: 16
+      vn_charm: 16
+      hook: 12
+      simplicity: 9
+      originality: 7
+      character_fit: 9
+      physical_comedy: 3
+      memorable_detail: 4
+      production: 5
+    selection_tier: "TOP_5_V2_PROPOSED"
+    editorial_note: "Đã sửa nhất quán kết cục tại version 1.1.0."
+  - idea_id: "CL-IDEA-0039"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 15
+      vn_charm: 16
+      hook: 12
+      simplicity: 9
+      originality: 7
+      character_fit: 8
+      physical_comedy: 4
+      memorable_detail: 4
+      production: 5
+    selection_tier: "TOP_10_V2_RESERVE"
+    editorial_note: "Cùng cặp Bố Lé – Bác Tám và CM-09 với CL-IDEA-0037 -> không xếp phát sát nhau."
+  - idea_id: "CL-IDEA-0033"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 15
+      vn_charm: 16
+      hook: 11
+      simplicity: 8
+      originality: 7
+      character_fit: 9
+      physical_comedy: 4
+      memorable_detail: 3
+      production: 5
+    selection_tier: "TOP_10_V2_RESERVE"
+    editorial_note: ""
+  - idea_id: "CL-IDEA-0053"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 14
+      vn_charm: 16
+      hook: 12
+      simplicity: 9
+      originality: 6
+      character_fit: 8
+      physical_comedy: 4
+      memorable_detail: 4
+      production: 5
+    selection_tier: "TOP_10_V2_RESERVE"
+    editorial_note: "Mô-típ mở ngược sách quen -> nhấn mạnh kết ấm áp."
+  - idea_id: "CL-IDEA-0046"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 14
+      vn_charm: 16
+      hook: 11
+      simplicity: 9
+      originality: 6
+      character_fit: 9
+      physical_comedy: 4
+      memorable_detail: 3
+      production: 4
+    selection_tier: "TOP_10_V2_RESERVE"
+    editorial_note: ""
+  - idea_id: "CL-IDEA-0007"
+    source_batch: "v1.0 Giữ"
+    scores:
+      humor: 14
+      vn_charm: 15
+      hook: 11
+      simplicity: 9
+      originality: 6
+      character_fit: 9
+      physical_comedy: 3
+      memorable_detail: 3
+      production: 5
+    selection_tier: "TOP_10_V2_RESERVE"
+    editorial_note: ""
+  - idea_id: "CL-IDEA-0043"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 14
+      vn_charm: 15
+      hook: 11
+      simplicity: 9
+      originality: 5
+      character_fit: 8
+      physical_comedy: 3
+      memorable_detail: 3
+      production: 5
+    selection_tier: "ELIMINATED_TOP_15"
+    editorial_note: "Mô-típ sợ vợ quen."
+  - idea_id: "CL-IDEA-0058"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 13
+      vn_charm: 15
+      hook: 10
+      simplicity: 9
+      originality: 6
+      character_fit: 8
+      physical_comedy: 4
+      memorable_detail: 3
+      production: 5
+    selection_tier: "ELIMINATED_TOP_15"
+    editorial_note: "Gần chủ đề chụp ảnh MS01."
+  - idea_id: "CL-IDEA-0038"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 13
+      vn_charm: 16
+      hook: 10
+      simplicity: 8
+      originality: 6
+      character_fit: 8
+      physical_comedy: 4
+      memorable_detail: 3
+      production: 4
+    selection_tier: "ELIMINATED_TOP_15"
+    editorial_note: "Dễ kéo dài quá 30s."
+  - idea_id: "CL-IDEA-0047"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 13
+      vn_charm: 15
+      hook: 10
+      simplicity: 9
+      originality: 5
+      character_fit: 8
+      physical_comedy: 4
+      memorable_detail: 3
+      production: 4
+    selection_tier: "ELIMINATED_TOP_15"
+    editorial_note: "Mô-típ mặc cả khá quen."
+  - idea_id: "CL-IDEA-0060"
+    source_batch: "P3.1 Mới"
+    scores:
+      humor: 12
+      vn_charm: 14
+      hook: 10
+      simplicity: 9
+      originality: 5
+      character_fit: 7
+      physical_comedy: 5
+      memorable_detail: 2
+      production: 5
+    selection_tier: "ELIMINATED_TOP_15"
+    editorial_note: "Thiếu chiều sâu đối thoại."
+
+producer_interested_candidates:
+  approval_status: "WAITING_PRODUCER_REVIEW"
+  approved: false
+  approval_evidence: null
+  note: "Các ứng viên Producer đánh dấu quan tâm tại P3.2 — tuyệt đối KHÔNG tự phê duyệt."
+  idea_ids:
+    - "CL-IDEA-0033"
+    - "CL-IDEA-0039"
+    - "CL-IDEA-0031"
+    - "CL-IDEA-0037"
+    - "CL-IDEA-0041"

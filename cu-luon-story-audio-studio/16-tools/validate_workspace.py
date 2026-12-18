@@ -21,7 +21,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -293,12 +295,14 @@ P3_STORY_ENGINE_FILES = [
     "03-story-engine/ideas/IDEA_CARDS_30.md",
     "03-story-engine/ideas/P3.1-NEW-PREMISES.md",
     "03-story-engine/ideas/IDEA_CARDS_P3_1.yaml",
+    "03-story-engine/ideas/P3_SELECTION_SSOT.yaml",
     "03-story-engine/originality/ORIGINALITY_ENGINE.md",
     "03-story-engine/originality/SERIES_VARIETY_ENGINE.md",
     "03-story-engine/originality/TARGETED_TESTS_RESULTS.md",
     "03-story-engine/archive/REJECTED_PREMISES.md",
     "13-registry/ideas.yaml",
     "16-tools/story_engine_checks.py",
+    "16-tools/generate_p3_reports.py",
 ]
 
 P3_REVIEW_FILES = [
@@ -326,6 +330,11 @@ P3_REVIEW_FILES = [
     "17-reviews/P3/OPEN-QUESTIONS.md",
     "17-reviews/P3/VALIDATION-RESULTS.txt",
     "17-reviews/P3/FILE-MANIFEST.json",
+    "17-reviews/P3.2/PRODUCER-READ-FIRST.md",
+    "17-reviews/P3.2/FIX-REPORT.md",
+    "17-reviews/P3.2/MAPPING-AUDIT.md",
+    "17-reviews/P3.2/REAL-DATA-ORIGINALITY-REPORT.md",
+    "17-reviews/P3.2/EXECUTABLE-TEST-RESULTS.md",
 ]
 
 REQUIRED_GITIGNORE_TOKENS = [
@@ -1307,17 +1316,63 @@ class Validator:
         else:
             self.record_phase("P3_04_IDEA_FUNNEL_AND_22_FIELDS", "PASS", f"Đủ phễu P3+P3.1 với {len(seen_idea_ids)} Permanent Idea ID duy nhất hợp lệ 32/32 trường (22 ARCHITECTURE + 10 quản trị).")
 
-        # P3_05: Xác minh báo cáo 24 targeted tests Story Engine (T01–T24) PASS
-        tt_path = self.root / "03-story-engine/originality/TARGETED_TESTS_RESULTS.md"
-        if tt_path.is_file():
-            tt_txt = tt_path.read_text(encoding="utf-8")
-            pass_cnt = len(re.findall(r"\|\s*`T(?:0[1-9]|1\d|2[0-4])`\s*\|.*\|\s*\*\*PASS\*\*\s*\|", tt_txt))
-            if pass_cnt == 24 and "SIMULATED_TEST_DATA" in tt_txt:
-                self.record_phase("P3_05_TARGETED_STORY_ENGINE_TESTS", "PASS", "24/24 targeted tests Story Engine (T01–T24) PASS trên SIMULATED_TEST_DATA.")
-            else:
-                self.record_phase("P3_05_TARGETED_STORY_ENGINE_TESTS", "FAIL", f"TARGETED_TESTS_RESULTS.md chỉ đạt {pass_cnt}/24 PASS.")
+        # P3_05 (FIX 04 — EXECUTABLE QA): Thực thi thật story_engine_checks.py --json-summary và đối chiếu báo cáo
+        err_exec: list[str] = []
+        se_script = self.root / "16-tools/story_engine_checks.py"
+        req_ids = [f"T{i:02d}" for i in range(1, 31)]
+        req_base_24 = [f"T{i:02d}" for i in range(1, 25)]
+        exec_summary: dict[str, Any] = {}
+        if not se_script.is_file():
+            err_exec.append("Thiếu 16-tools/story_engine_checks.py")
         else:
-            self.record_phase("P3_05_TARGETED_STORY_ENGINE_TESTS", "FAIL", "Thiếu 03-story-engine/originality/TARGETED_TESTS_RESULTS.md.")
+            proc = subprocess.run(
+                [sys.executable, str(se_script), "--root", str(self.root), "--json-summary"],
+                capture_output=True,
+                text=True,
+            )
+            if proc.returncode != 0:
+                err_exec.append(f"story_engine_checks.py trả về exit_code={proc.returncode} (FAIL thực thi thật)")
+            try:
+                exec_summary = json.loads(proc.stdout)
+            except Exception as exc:
+                err_exec.append(f"Không parse được JSON output của story_engine_checks.py: {exc}")
+            if exec_summary:
+                if exec_summary.get("exit_code") != 0 or exec_summary.get("failed_tests", 1) != 0:
+                    err_exec.append(f"Thực thi thật có test thất bại: failed_tests={exec_summary.get('failed_tests')}")
+                if exec_summary.get("duplicate_test_ids"):
+                    err_exec.append(f"Trùng test ID trong thực thi: {exec_summary.get('duplicate_test_ids')}")
+                got_ids = set(exec_summary.get("test_ids") or [])
+                miss_24 = [x for x in req_base_24 if x not in got_ids]
+                miss_30 = [x for x in req_ids if x not in got_ids]
+                if miss_24 or miss_30:
+                    err_exec.append(f"Thiếu test ID bắt buộc khi thực thi thật: {miss_30}")
+                if exec_summary.get("idea_cards_count") != 60 or exec_summary.get("real_pairs_checked") != 1770:
+                    err_exec.append(
+                        f"Dữ liệu thật không đủ: cards={exec_summary.get('idea_cards_count')}/60, pairs={exec_summary.get('real_pairs_checked')}/1770"
+                    )
+
+        # Đối chiếu đồng bộ báo cáo Markdown (không chấp nhận báo cáo cũ, thiếu ID hoặc lặp ID giả)
+        for rep_rel in ("03-story-engine/originality/TARGETED_TESTS_RESULTS.md", "17-reviews/P3.2/EXECUTABLE-TEST-RESULTS.md"):
+            rp = self.root / rep_rel
+            if not rp.is_file():
+                err_exec.append(f"Thiếu báo cáo {rep_rel}")
+                continue
+            rtxt = rp.read_text(encoding="utf-8")
+            found_pass_ids = re.findall(r"^\|\s*`(T\d{2})`\s*\|.*\|\s*\*\*PASS\*\*\s*\|", rtxt, flags=re.M)
+            id_counts = Counter(found_pass_ids)
+            dups_md = sorted(k for k, v in id_counts.items() if v != 1)
+            miss_md = [x for x in req_ids if id_counts.get(x, 0) != 1]
+            if dups_md or miss_md:
+                err_exec.append(f"{rep_rel} lệch/thiếu/lặp ID (dups={dups_md}, missing={miss_md[:5]})")
+
+        if err_exec:
+            self.record_phase("P3_05_TARGETED_STORY_ENGINE_TESTS", "FAIL", f"Lỗi Executable QA P3: {err_exec}")
+        else:
+            self.record_phase(
+                "P3_05_TARGETED_STORY_ENGINE_TESTS",
+                "PASS",
+                f"Thực thi thật story_engine_checks.py PASS {exec_summary.get('passed_tests')}/{exec_summary.get('total_tests')} (ID duy nhất T01–T30), 60 cards / 1.770 cặp thật, báo cáo đồng bộ 100%.",
+            )
 
         # P3_06: Biên phạm vi P3 (không khóa bible/voice/family, 4 registry audio/episode rỗng, 0 kịch bản P4)
         err_scope: list[str] = []
@@ -1417,6 +1472,162 @@ class Validator:
             "PASS",
             "Validator kỹ thuật chỉ xác nhận cấu trúc/bằng chứng/schema/độ sạch Blind Test; đánh giá độ hài Top 10 và tỷ lệ nhận diện nhân vật bắt buộc qua Human Review.",
         )
+
+        # P3_10 (FIX 01 & FIX 05): Kiểm toán SSOT Mapping (blind_id -> idea_id -> title -> character -> score -> ranking) & Producer Watchlist
+        err_map: list[str] = []
+        ssot_path = self.root / "03-story-engine/ideas/P3_SELECTION_SSOT.yaml"
+        ssot = self.yaml_cache.get(ssot_path) if ssot_path.is_file() else None
+        if not isinstance(ssot, dict):
+            err_map.append("Thiếu hoặc không đọc được 03-story-engine/ideas/P3_SELECTION_SSOT.yaml")
+        else:
+            cards_by_id = {c["idea_id"]: c for c in ideas_list if isinstance(c, dict) and c.get("idea_id")}
+            char_map = {
+                ch["id"]: ch["display_name"]
+                for ch in (char_data.get("characters") or [])
+                if isinstance(ch, dict) and ch.get("id")
+            }
+            reg_ideas = (self.yaml_cache.get(self.root / "13-registry/ideas.yaml", {}) or {}).get("ideas") or []
+            reg_by_id = {x["id"]: x for x in reg_ideas if isinstance(x, dict) and x.get("id")}
+
+            # 1) 60/60 registry display_name == YAML title
+            for cid, card in cards_by_id.items():
+                ritem = reg_by_id.get(cid)
+                if not ritem:
+                    err_map.append(f"13-registry/ideas.yaml thiếu {cid}")
+                elif ritem.get("display_name") != card.get("title"):
+                    err_map.append(f"13-registry/ideas.yaml lệch title {cid}: {ritem.get('display_name')!r} != {card.get('title')!r}")
+
+            # 2) Tính kỳ vọng chuẩn từ SSOT
+            blind_rows = ssot.get("blind_test_v2") or []
+            if len(blind_rows) != 10:
+                err_map.append(f"P3_SELECTION_SSOT.yaml phải có đủ 10 blind_test_v2 entries (thực tế {len(blind_rows)})")
+            blind_to_idea = {r["blind_id"]: r["idea_id"] for r in blind_rows if isinstance(r, dict)}
+            idea_to_blind = {r["idea_id"]: r["blind_id"] for r in blind_rows if isinstance(r, dict)}
+            if len(blind_to_idea) != 10 or len(idea_to_blind) != 10:
+                err_map.append("blind_test_v2 có mã blind_id hoặc idea_id trùng lặp")
+
+            score_by_idea: dict[str, int] = {}
+            for r in ssot.get("rubric_v2_scores") or []:
+                if isinstance(r, dict) and r.get("idea_id") and isinstance(r.get("scores"), dict):
+                    score_by_idea[r["idea_id"]] = sum(int(v) for v in r["scores"].values())
+
+            top10_sorted = sorted(
+                [(cid, score_by_idea.get(cid, -1)) for cid in idea_to_blind],
+                key=lambda x: (-x[1], x[0]),
+            )
+            rank_by_idea = {cid: idx for idx, (cid, _) in enumerate(top10_sorted, start=1)}
+
+            # 3) Kiểm tra 17-reviews/P3/IDEA-BLIND-TEST-V2.md (10/10 blind_id -> title -> characters)
+            if ibt2_path.is_file():
+                i2_txt = ibt2_path.read_text(encoding="utf-8")
+                blocks = re.findall(r"^## `(IB2-\d{2})` — (.+?)\n- \*\*Nhân vật:\*\* (.+?)\n", i2_txt, flags=re.M)
+                if len(blocks) != 10:
+                    err_map.append(f"IDEA-BLIND-TEST-V2.md chỉ parse được {len(blocks)}/10 block chuẩn")
+                for bid, b_title, b_chars in blocks:
+                    exp_id = blind_to_idea.get(bid)
+                    if not exp_id or exp_id not in cards_by_id:
+                        err_map.append(f"IDEA-BLIND-TEST-V2.md: {bid} không có trong SSOT")
+                        continue
+                    exp_card = cards_by_id[exp_id]
+                    exp_chars = ", ".join(char_map.get(x, x) for x in exp_card["character_ids"])
+                    if b_title.strip() != exp_card["title"]:
+                        err_map.append(f"IDEA-BLIND-TEST-V2.md sai title {bid}: {b_title.strip()!r} != {exp_card['title']!r}")
+                    if b_chars.strip() != exp_chars:
+                        err_map.append(f"IDEA-BLIND-TEST-V2.md sai nhân vật {bid}: {b_chars.strip()!r} != {exp_chars!r}")
+
+            # 4) Kiểm tra 17-reviews/P3/IDEA-SELECTION-REPORT.md (rank, blind_id, idea_id, title, characters, score)
+            isr_path = self.root / "17-reviews/P3/IDEA-SELECTION-REPORT.md"
+            if isr_path.is_file():
+                isr_txt = isr_path.read_text(encoding="utf-8")
+                isr_rows = re.findall(
+                    r"^\|\s*`(\d+)`\s*\|\s*`(IB2-\d{2})`\s*\|\s*`(CL-IDEA-\d{4})`\s*\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|[^|]+\|[^|]+\|\s*`(\d+)`\s*\|",
+                    isr_txt,
+                    flags=re.M,
+                )
+                if len(isr_rows) != 10:
+                    err_map.append(f"IDEA-SELECTION-REPORT.md chỉ có {len(isr_rows)}/10 dòng ánh xạ chuẩn")
+                for r_rank, bid, cid, r_title, r_chars, r_score in isr_rows:
+                    if blind_to_idea.get(bid) != cid:
+                        err_map.append(f"IDEA-SELECTION-REPORT.md sai mapping {bid}->{cid} (SSOT={blind_to_idea.get(bid)})")
+                        continue
+                    exp_card = cards_by_id[cid]
+                    exp_chars = ", ".join(char_map.get(x, x) for x in exp_card["character_ids"])
+                    if r_title.strip() != exp_card["title"]:
+                        err_map.append(f"IDEA-SELECTION-REPORT.md sai title {cid}: {r_title.strip()!r} != {exp_card['title']!r}")
+                    if r_chars.strip() != exp_chars:
+                        err_map.append(f"IDEA-SELECTION-REPORT.md sai nhân vật {cid}: {r_chars.strip()!r} != {exp_chars!r}")
+                    if int(r_score) != score_by_idea.get(cid):
+                        err_map.append(f"IDEA-SELECTION-REPORT.md sai điểm {cid}: {r_score} != {score_by_idea.get(cid)}")
+                    if int(r_rank) != rank_by_idea.get(cid):
+                        err_map.append(f"IDEA-SELECTION-REPORT.md sai ranking {cid}: {r_rank} != {rank_by_idea.get(cid)}")
+
+            # 5) Kiểm tra 17-reviews/P3/CREATIVE-QUALITY-REVIEW.md (10/10 blind_id -> idea_id -> title -> score)
+            cqr_path = self.root / "17-reviews/P3/CREATIVE-QUALITY-REVIEW.md"
+            if cqr_path.is_file():
+                cqr_txt = cqr_path.read_text(encoding="utf-8")
+                cqr_rows = re.findall(
+                    r"^\|\s*`(IB2-\d{2})`\s*\|\s*`(CL-IDEA-\d{4})`\s*\|\s*([^|]+?)\s*\|(?:[^|]+\|){10}\s*(?:\*\*)?`(\d+)`(?:\*\*)?\s*\|",
+                    cqr_txt,
+                    flags=re.M,
+                )
+                if len(cqr_rows) != 10:
+                    err_map.append(f"CREATIVE-QUALITY-REVIEW.md chỉ có {len(cqr_rows)}/10 dòng Top 10 V2")
+                for bid, cid, raw_title, r_score in cqr_rows:
+                    clean_title = re.sub(r"\s*\(`v[\d.]+`\)", "", raw_title.replace("**", "")).strip()
+                    if blind_to_idea.get(bid) != cid:
+                        err_map.append(f"CREATIVE-QUALITY-REVIEW.md sai mapping {bid}->{cid}")
+                        continue
+                    if clean_title != cards_by_id[cid]["title"]:
+                        err_map.append(f"CREATIVE-QUALITY-REVIEW.md sai title {cid}: {clean_title!r} != {cards_by_id[cid]['title']!r}")
+                    if int(r_score) != score_by_idea.get(cid):
+                        err_map.append(f"CREATIVE-QUALITY-REVIEW.md sai điểm {cid}: {r_score} != {score_by_idea.get(cid)}")
+
+            # 6) Kiểm tra 17-reviews/P3.2/MAPPING-AUDIT.md (10/10 blind_id -> idea_id -> title -> chars -> score -> rank)
+            ma_path = self.root / "17-reviews/P3.2/MAPPING-AUDIT.md"
+            if ma_path.is_file():
+                ma_txt = ma_path.read_text(encoding="utf-8")
+                ma_rows = re.findall(
+                    r"^\|\s*`(IB2-\d{2})`\s*\|\s*`(CL-IDEA-\d{4})`\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|[^|]+\|[^|]+\|\s*`(\d+)`\s*\|\s*`(\d+)`\s*\|",
+                    ma_txt,
+                    flags=re.M,
+                )
+                if len(ma_rows) != 10:
+                    err_map.append(f"17-reviews/P3.2/MAPPING-AUDIT.md chỉ có {len(ma_rows)}/10 dòng kiểm toán")
+                for bid, cid, m_title, m_chars, m_score, m_rank in ma_rows:
+                    if blind_to_idea.get(bid) != cid:
+                        err_map.append(f"MAPPING-AUDIT.md sai mapping {bid}->{cid}")
+                        continue
+                    exp_card = cards_by_id[cid]
+                    exp_chars = ", ".join(char_map.get(x, x) for x in exp_card["character_ids"])
+                    if m_title.strip() != exp_card["title"] or m_chars.strip() != exp_chars:
+                        err_map.append(f"MAPPING-AUDIT.md sai title/chars cho {cid}")
+                    if int(m_score) != score_by_idea.get(cid) or int(m_rank) != rank_by_idea.get(cid):
+                        err_map.append(f"MAPPING-AUDIT.md sai score/rank cho {cid}")
+
+            # 7) Kiểm tra FIX 05: 5 ứng viên Producer quan tâm đủ và KHÔNG tự phê duyệt
+            prod_cfg = ssot.get("producer_interested_candidates") or {}
+            exp_prod = ["CL-IDEA-0033", "CL-IDEA-0039", "CL-IDEA-0031", "CL-IDEA-0037", "CL-IDEA-0041"]
+            if prod_cfg.get("idea_ids") != exp_prod:
+                err_map.append(f"producer_interested_candidates sai danh sách: {prod_cfg.get('idea_ids')} != {exp_prod}")
+            if prod_cfg.get("approved") is True and not prod_cfg.get("approval_evidence"):
+                err_map.append("Không được tự đặt approved=true cho producer_interested_candidates khi thiếu approval_evidence")
+            if str(prod_cfg.get("approval_status") or "").upper() in APPROVED_LIKE_STATUSES and not prod_cfg.get("approval_evidence"):
+                err_map.append("Không được tự đặt approval_status=APPROVED/LOCKED cho producer_interested_candidates")
+            for cid in exp_prod:
+                ritem = reg_by_id.get(cid) or {}
+                if ritem.get("producer_interest") is not True:
+                    err_map.append(f"13-registry/ideas.yaml chưa gắn producer_interest=true cho {cid}")
+                if str(ritem.get("status") or "").upper() in APPROVED_LIKE_STATUSES and not ritem.get("approval_evidence"):
+                    err_map.append(f"13-registry/ideas.yaml tự duyệt {cid} khi thiếu approval_evidence")
+
+        if err_map:
+            self.record_phase("P3_10_SSOT_MAPPING_INTEGRITY", "FAIL", f"Lỗi SSOT Mapping / Producer Review: {err_map[:6]}")
+        else:
+            self.record_phase(
+                "P3_10_SSOT_MAPPING_INTEGRITY",
+                "PASS",
+                "Khớp 100% SSOT trên 10/10 Blind Test V2 (blind_id/idea_id/title/characters/score/ranking), 60/60 registry và 5 ứng viên Producer quan tâm (chưa tự duyệt).",
+            )
 
     def run_phase_validator(self) -> str:
         if self.active_phase == "P0":

@@ -1,19 +1,19 @@
-# PRODUCTION FEASIBILITY — ĐÁNH GIÁ KHẢ NĂNG SẢN XUẤT CHO TOP 10 (P3)
+# PRODUCTION FEASIBILITY — ĐÁNH GIÁ KHẢ NĂNG SẢN XUẤT CHO TOP 10 V2 (SINH TỰ ĐỘNG TỪ SSOT, P3.2)
 
-- **Nguyên tắc (theo quyết định EP `CL-DEC-025`):** Ưu tiên khai thác bối cảnh animation sẵn có trong những tập đầu tiên, nhưng **không loại bỏ một ý tưởng tốt chỉ vì cần thêm một đạo cụ hoặc bối cảnh**.
-- **Đối chiếu nguồn sẵn có Animation Studio (Read-Only):** 7 nhân vật (`cast.js`), 6 bộ set (`buildFamilyDiningSet`, `buildGrandpaBedroomSet`, `buildAlleyGateSet`, `buildBankLobbySet`, `buildHerbalClinicSet`, `set_tap_hoa_noel.js`).
+- **Nguyên tắc (`CL-DEC-025`):** Ưu tiên bối cảnh animation sẵn có cho các tập đầu, nhưng không loại ý tưởng tốt chỉ vì cần thêm đạo cụ nhỏ.
+- **Nguồn dữ liệu:** Sinh tự động bởi `16-tools/generate_p3_reports.py` từ `IDEA_CARDS_30.yaml` + `IDEA_CARDS_P3_1.yaml` + `P3_SELECTION_SSOT.yaml`.
 
-| Idea ID | Tiêu đề | Nhân vật sẵn có? | Bối cảnh sẵn có? | Đạo cụ cần bổ sung | Động tác đặc biệt | Tái sử dụng asset | Độ khó Animation | Khả năng Shorts 15–30s |
-| :-: | :--- | :---: | :--- | :--- | :--- | :-: | :-: | :-: |
-| **`CL-IDEA-0004`** *(Top 5)* | Ổ Cắm Hai Lỗ | 3/3 có sẵn | Có (`buildFamilyDiningSet`) | Ổ cắm 2 lỗ, dây sạc, quạt, TV | Rút cắm dây điện gọn | Rất cao | **`LOW`** | Cao (18–25s) |
-| **`CL-IDEA-0007`** *(Top 5)* | Chiếc Kính Lão Xịn | 2/2 có sẵn | Có (`buildAlleyGateSet`) | Kính lão có 2 miếng tem ni-lông | Bóc tem ni-lông cận cảnh | Rất cao | **`LOW`** | Cao (15–22s) |
-| **`CL-IDEA-0003`** *(Top 5)* | Gói Hàng Trả Hộ | 2/2 có sẵn | Có (`buildAlleyGateSet`) | Gói COD, túi phân bón, chậu lan | Mở gói hàng trước cổng | Rất cao | **`LOW`** | Cao (18–25s) |
-| **`CL-IDEA-0017`** *(Top 5)* | Miếng Thịt Gà Cuối Cùng | 4/4 có sẵn | Có (`buildFamilyDiningSet`) | Đĩa thịt gà còn 1 miếng, đũa | Gắp qua lại 3 lượt mượt | Rất cao | **`LOW`** | Cao (18–25s) |
-| **`CL-IDEA-0015`** *(Top 5)* | Hóa Đơn 98 Nghìn | 2/2 có sẵn | Có biến thể (`set_tap_hoa_noel.js`, bỏ đồ Noel dùng ngày thường) | Giỏ hàng, kẹo 2k, gói gia vị | Nhặt đúng 1 cái kẹo đặt quầy | Cao | **`LOW`** | Cao (18–25s) |
-| `CL-IDEA-0008` | Bàn Cờ Tự Vẽ | 2/2 có sẵn | Có (`buildFamilyDiningSet`) | Bìa cát-tông vẽ bàn cờ, bút lông | Vẽ mặt sau tấm bìa | Cao | **`LOW`** | Cao (18–25s) |
-| `CL-IDEA-0013` | Công Tắc Tiết Kiệm Điện | 3/3 có sẵn | Có (`buildFamilyDiningSet`) | Công tắc tường, hiệu ứng tắt/bật đèn | Tắt bật ánh sáng phòng nhanh | Rất cao | **`LOW`** | Cao (15–22s) |
-| `CL-IDEA-0006` | Hai Nghìn Tiền Pin | 2/2 có sẵn | Có biến thể (`set_tap_hoa_noel.js`) | Hộp sữa, tiền lẻ, điện thoại | Đặt tiền lẻ lên quầy | Cao | **`LOW`** | Cao (18–25s) |
-| `CL-IDEA-0014` | Chuyên Gia Gõ Dưa Hấu | 2/2 có sẵn | Có (`buildAlleyGateSet`) | Quả dưa hấu nguyên & bổ đôi ruột trắng | Gõ dưa + bổ đôi dưa | Cao | **`MEDIUM`** | Cao (18–25s) |
-| `CL-IDEA-0030` | Hỏi Lãi Suất Một Tỷ | 2/2 có sẵn | Có (`buildBankLobbySet`) | Màn hình quầy giao dịch | Chống cằm ra dáng VIP | Rất cao | **`LOW`** | Cao (18–25s) |
+| Hạng | Blind ID | Idea ID | Tiêu đề (SSOT) | Nhân vật | Bối cảnh & Asset sẵn có | Đạo cụ (`required_props`) | Độ khó | Thời lượng mục tiêu | Ghi chú |
+| :-: | :-: | :-: | :--- | :--- | :--- | :--- | :-: | :-: | :--- |
+| `1` | `IB2-05` | `CL-IDEA-0031` | **Miếng Ngon Gắp Cho Con** | Bố Lé, Cu Lươn, Mẹ Lé | Phòng khách — Có (`buildFamilyDiningSet`) | Đĩa thịt rang, Đũa | `LOW` | `18-28s (ESTIMATED)` | Top 5 V2 đề xuất; Producer quan tâm (chưa duyệt) |
+| `2` | `IB2-03` | `CL-IDEA-0037` | **Tưới Cây Hứng Ké** | Bố Lé, Bác Tám | Sân và cổng — Có (`buildAlleyGateSet`) | Vòi tưới cây, Chậu lan, Chậu quất | `LOW` | `18-28s (ESTIMATED)` | Top 5 V2 đề xuất; Producer quan tâm (chưa duyệt) |
+| `3` | `IB2-02` | `CL-IDEA-0041` | **Mật Thư Hai Mươi Nghìn** | Ông Nội, Cu Lươn, Mẹ Lé | Phòng khách — Có (`buildFamilyDiningSet`) | Gương treo tường, Tờ 20k, Rổ rau | `LOW` | `18-28s (ESTIMATED)` | Top 5 V2 đề xuất; Producer quan tâm (chưa duyệt) |
+| `4` | `IB2-07` | `CL-IDEA-0045` | **Cần Câu Một Trăm Nghìn** | Bố Lé, Mẹ Lé, Bác Tám | Phòng khách — Có (`buildFamilyDiningSet`) | Chiếc cần câu xịn, Tờ tiền | `LOW` | `18-28s (ESTIMATED)` | Top 5 V2 đề xuất |
+| `5` | `IB2-09` | `CL-IDEA-0003` | **Gói Hàng Trả Hộ** | Bà Hàng Xóm, Bố Lé | Sân và cổng — Có (`buildAlleyGateSet`) | Gói hàng COD nhỏ, Túi phân bón cây, Chậu lan, Tờ 20k | `LOW` | `18-28s (ESTIMATED)` | Top 5 V2 đề xuất |
+| `6` | `IB2-01` | `CL-IDEA-0039` | **Quét Mãi Một Chiếc Lá** | Bố Lé, Bác Tám | Đầu ngõ — Có (`buildAlleyGateSet`) | Chổi tre, 1 chiếc lá khô, Bát cá kho | `LOW` | `18-28s (ESTIMATED)` | Producer quan tâm (chưa duyệt) |
+| `7` | `IB2-10` | `CL-IDEA-0033` | **Chuyên Gia Thời Sự Mất Canh** | Bố Lé, Ông Nội, Cu Lươn | Phòng khách — Có (`buildFamilyDiningSet`) | Bát canh bí thịt băm, Muôi múc canh, TV | `LOW` | `18-28s (ESTIMATED)` | Producer quan tâm (chưa duyệt) |
+| `8` | `IB2-08` | `CL-IDEA-0053` | **Quyển Vở Lộn Ngược** | Cu Lươn, Bố Lé | Phòng khách — Có (`buildFamilyDiningSet`) | Sách giáo khoa mở ngược, Bút | `LOW` | `18-28s (ESTIMATED)` | Dự bị Top 10 V2 |
+| `9` | `IB2-04` | `CL-IDEA-0046` | **Mắt Dán Kim Cân** | Mẹ Lé, Nhân Viên | Tiệm tạp hóa — Có biến thể (`set_tap_hoa_noel.js`, bỏ đồ Noel) | Cân đồng hồ, Túi cam | `LOW` | `18-28s (ESTIMATED)` | Dự bị Top 10 V2 |
+| `10` | `IB2-06` | `CL-IDEA-0007` | **Chiếc Kính Lão Xịn** | Bác Tám, Ông Nội | Đầu ngõ — Có (`buildAlleyGateSet`) | Kính lão có tem ni-lông dán trên tròng | `LOW` | `18-28s (ESTIMATED)` | Dự bị Top 10 V2 |
 
-- **Kết luận khả thi:** Cả **5/5 ý tưởng Top 5** đều có mức độ khó animation **`LOW`**, dùng 100% nhân vật và bối cảnh sẵn có (hoặc biến thể nhẹ bỏ trang trí Noel của tiệm tạp hóa), chỉ cần 1–2 đạo cụ 2D nhỏ mới — cực kỳ tối ưu cho đợt triển khai đầu tiên sang P4.
+- **Tổng kết khả thi Top 10 V2:** `10/10` ý tưởng có độ khó `LOW`, dùng 100% nhân vật lõi sẵn có (`cast.js`) và các bối cảnh đã có sẵn hoặc biến thể nhẹ.

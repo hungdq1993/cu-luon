@@ -368,11 +368,96 @@ def run_regression_suite(src_root: Path) -> list[tuple[str, str, bool, str]]:
             f"build_exit={p.returncode}; nested_zips={nested_count}; extracted_val_pass={ext_ok}",
         ))
 
+    # T13 (Negative — FIX 01): Sai mapping blind_id/title trong IDEA-SELECTION-REPORT.md phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t13-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        isr = ws / "17-reviews/P3/IDEA-SELECTION-REPORT.md"
+        txt = isr.read_text(encoding="utf-8")
+        isr.write_text(txt.replace("`IB2-05`", "`IB2-99`", 1), encoding="utf-8")
+        p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
+        ok = p.returncode != 0 and "[FAIL] P3_10_SSOT_MAPPING_INTEGRITY" in p.stdout
+        results.append((
+            "T13",
+            "[Negative] Sai mapping blind_id trong IDEA-SELECTION-REPORT.md phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_by_P3_10={'[FAIL] P3_10_SSOT_MAPPING_INTEGRITY' in p.stdout}",
+        ))
+
+    # T14 (Negative — FIX 04): Báo cáo TARGETED_TESTS_RESULTS.md giả lặp T01 30 lần phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t14-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        tt = ws / "03-story-engine/originality/TARGETED_TESTS_RESULTS.md"
+        fake_lines = ["# FAKE REPORT", "| Mã | A | B | C | D | Trạng thái | E |", "| :-: | :-: | :-: | :-: | :-: | :-: | :-: |"]
+        fake_lines.extend(["| `T01` | fake | fake | fake | fake | **PASS** | fake |" for _ in range(30)])
+        tt.write_text("\n".join(fake_lines) + "\n", encoding="utf-8")
+        p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
+        ok = p.returncode != 0 and "[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS" in p.stdout
+        results.append((
+            "T14",
+            "[Negative] Báo cáo Markdown lặp T01 30 lần (thiếu T02–T30) phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_by_P3_05={'[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS' in p.stdout}",
+        ))
+
+    # T15 (Negative — FIX 04): Test thật trong story_engine_checks.py FAIL dù Markdown vẫn ghi PASS -> validator phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t15-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        sec_path = ws / "16-tools/story_engine_checks.py"
+        sec_txt = sec_path.read_text(encoding="utf-8")
+        sec_path.write_text(sec_txt.replace("st1 == \"ALLOW\" and", "False and", 1), encoding="utf-8")
+        p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
+        ok = p.returncode != 0 and "[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS" in p.stdout
+        results.append((
+            "T15",
+            "[Negative] Test thật FAIL dù Markdown cũ vẫn ghi PASS -> validator phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_by_P3_05={'[FAIL] P3_05_TARGETED_STORY_ENGINE_TESTS' in p.stdout}",
+        ))
+
+    # T16 (Negative — FIX 02): Phá whitelist External Originality (trả low_risk=True cho SOURCE_ACCESS_LIMITED) -> story_engine_checks phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t16-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        sec_path = ws / "16-tools/story_engine_checks.py"
+        sec_txt = sec_path.read_text(encoding="utf-8")
+        inject = (
+            '    if mode == "SOURCE_ACCESS_LIMITED":\n'
+            '        return {"risk_level": "REVIEWED_DIFFERENT", "status": "CONTENT_REVIEWED", "can_claim_low_risk": True, "can_confirm_plot_different": True, "requires_human_review": False}\n'
+            '    if mode in CONSERVATIVE_EVIDENCE_MODES or mode not in VALID_CONTENT_REVIEW_MODES:'
+        )
+        sec_path.write_text(
+            sec_txt.replace("    if mode in CONSERVATIVE_EVIDENCE_MODES or mode not in VALID_CONTENT_REVIEW_MODES:", inject, 1),
+            encoding="utf-8",
+        )
+        p = run_tool(ws, "16-tools/story_engine_checks.py", [])
+        ok = p.returncode != 0 and "[FAIL] T25" in p.stdout
+        results.append((
+            "T16",
+            "[Negative] Phá whitelist External Originality (SOURCE_ACCESS_LIMITED) phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_T25={'[FAIL] T25' in p.stdout}",
+        ))
+
+    # T17 (Negative — FIX 05): Tự đặt approved=true cho ứng viên Producer quan tâm thiếu approval_evidence phải FAIL
+    with tempfile.TemporaryDirectory(prefix="clsa-t17-") as tmp:
+        ws = copy_workspace(src_root, Path(tmp))
+        ssot_p = ws / "03-story-engine/ideas/P3_SELECTION_SSOT.yaml"
+        ssot_d = load_yaml(ssot_p)
+        ssot_d["producer_interested_candidates"]["approved"] = True
+        dump_yaml(ssot_p, ssot_d)
+        p = run_tool(ws, "16-tools/validate_workspace.py", ["--phase", "P3", "--skip-manifest"])
+        ok = p.returncode != 0 and "[FAIL] P3_10_SSOT_MAPPING_INTEGRITY" in p.stdout
+        results.append((
+            "T17",
+            "[Negative] Tự phê duyệt producer_interested_candidates thiếu bằng chứng phải FAIL",
+            ok,
+            f"exit={p.returncode}; caught_by_P3_10={'[FAIL] P3_10_SSOT_MAPPING_INTEGRITY' in p.stdout}",
+        ))
+
     return results
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Chạy 12 regression tests (T01–T12) trên bản sao tạm.")
+    parser = argparse.ArgumentParser(description="Chạy 17 regression & negative tests (T01–T17) trên bản sao tạm.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     args = parser.parse_args()
 
