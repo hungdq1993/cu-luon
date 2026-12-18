@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T03:02:03Z",
+  "generated_at": "2026-12-18T03:17:06Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 226,
+  "total_files": 229,
   "files": [
     {
       "relative_path": ".env.example",
@@ -1125,6 +1125,21 @@
       "relative_path": "17-reviews/P4.1/VALIDATION-RESULTS.md",
       "size_bytes": 2407,
       "sha256": "f564ea6923e85bb0037c89b73d89ebf3f45e585c0e0bfaf99274ecde806161b8"
+    },
+    {
+      "relative_path": "17-reviews/P4.1.1/COMEDY-DNA-CHANGELOG.md",
+      "size_bytes": 3988,
+      "sha256": "4cc2e24694e81d232de92736e0623aeda4d018d6d9f6b843a5eced7f65492953"
+    },
+    {
+      "relative_path": "17-reviews/P4.1.1/DIALOGUE-BLIND-TEST-V2.md",
+      "size_bytes": 6662,
+      "sha256": "3f832c475b01feb577e545d1edfaf5596d4824cdea3bc4bd228a9060ff0501dc"
+    },
+    {
+      "relative_path": "17-reviews/P4.1.1/INTERNAL-EVALUATION-V2.md",
+      "size_bytes": 6398,
+      "sha256": "1e732219744e3a257e64135e618ca9b39a4d365a12fdddd8f56185400f6b6966"
     },
     {
       "relative_path": "99-archive/.gitkeep",
