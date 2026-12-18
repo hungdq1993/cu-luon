@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "package_name": "CLSA-P3-REVIEW-v1.1.zip",
   "phase": "P3",
-  "generated_at": "2026-12-18T05:51:11Z",
+  "generated_at": "2026-12-18T07:44:40Z",
   "excluded_self": "17-reviews/P3/FILE-MANIFEST.json",
-  "total_files": 255,
+  "total_files": 262,
   "files": [
     {
       "relative_path": ".env.example",
@@ -723,8 +723,8 @@
     },
     {
       "relative_path": "16-tools/hook_timing_calculator.py",
-      "size_bytes": 38695,
-      "sha256": "938052d418afdb06b41e4a113521f2d6bd58bb76d144da444bf955524375f4d4"
+      "size_bytes": 48821,
+      "sha256": "8843e19e2ef76167e332845d7fcc5b73c70e10c98bfbeb991456cbd55a605f7d"
     },
     {
       "relative_path": "16-tools/requirements.txt",
@@ -1270,6 +1270,41 @@
       "relative_path": "17-reviews/P4.4/VALIDATION-RESULTS.md",
       "size_bytes": 2862,
       "sha256": "88ef2bb8e3c0ea1f7dda85b607a7be70dce75f8d4c8355b8450298195c6b0cd6"
+    },
+    {
+      "relative_path": "17-reviews/P4.5/PRODUCER-READ-FIRST.md",
+      "size_bytes": 3120,
+      "sha256": "ab6cb2e9e378cdccc971e902acf9aacd6e4be6a1be90650dc66c7f63d5036552"
+    },
+    {
+      "relative_path": "17-reviews/P4.5/TWIST-BLIND-TEST.md",
+      "size_bytes": 11625,
+      "sha256": "d8cd3c0ff7286f66cf12ab365a3709eba7daaa7698d8313dba818ec01bc9f9ac"
+    },
+    {
+      "relative_path": "17-reviews/P4.5/TWIST-INTERNAL-EVALUATION.md",
+      "size_bytes": 19283,
+      "sha256": "2761cf716329778a32740f5cd033147c1dd9670dba1ba49016a2549ffa4d56a3"
+    },
+    {
+      "relative_path": "17-reviews/P4.5/TWIST-PAYOFF-ENGINE.md",
+      "size_bytes": 13966,
+      "sha256": "bc465055401eec91df24c8fa307597c2945e654099e5ae317076ebe2e9c2dda8"
+    },
+    {
+      "relative_path": "17-reviews/P4.5/TWIST-PREDICTION-TEST.md",
+      "size_bytes": 4520,
+      "sha256": "8f0ecdc3d46aefd81b357c14dfdaa52d09994f3f0a237a150a7cf1e42f55f67a"
+    },
+    {
+      "relative_path": "17-reviews/P4.5/TWIST-TIMING-AUDIT.md",
+      "size_bytes": 20229,
+      "sha256": "af2246e83979dd264f5e4037a20d773ed432b18730e7f747d98196770a2e854e"
+    },
+    {
+      "relative_path": "17-reviews/P4.5/VALIDATION-RESULTS.md",
+      "size_bytes": 3143,
+      "sha256": "bc740df868b4370a0c1244712e633005383efe8bc53e0278554eab13e835816d"
     },
     {
       "relative_path": "99-archive/.gitkeep",

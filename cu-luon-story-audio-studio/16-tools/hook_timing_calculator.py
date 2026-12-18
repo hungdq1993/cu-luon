@@ -527,6 +527,123 @@ def render_dialogue_audit_markdown(
     return "\n".join(lines) + "\n"
 
 
+def evaluate_timing_sensitivity(
+    md_path: Path,
+    prefix: str,
+    min_duration: float | None = None,
+    max_duration: float | None = None,
+    expected_count: int | None = None,
+    rates: tuple[float, float, float] = (3.2, 3.4, 3.6),
+) -> tuple[list[dict[str, Any]], dict[float, list[dict[str, Any]]], list[str]]:
+    """Đánh giá độ nhạy timing ở 3 tốc độ dự toán (3.2 / 3.4 / 3.6 tiếng/s) trên cùng mốc thời gian."""
+    by_rate: dict[float, list[dict[str, Any]]] = {}
+    base_errors: list[str] = []
+    for r in rates:
+        items, errs = parse_timed_blocks(
+            md_path,
+            prefix=prefix,
+            speech_rate=r,
+            min_duration=min_duration,
+            max_duration=max_duration,
+            expected_count=expected_count,
+        )
+        by_rate[r] = items
+        if r == 3.4:
+            base_errors = errs
+
+    rows: list[dict[str, Any]] = []
+    base_items = by_rate[3.4]
+    idx_maps = {r: {it["hook_id"]: it for it in items} for r, items in by_rate.items()}
+
+    for base in base_items:
+        bid = base["hook_id"]
+        it32 = idx_maps[3.2][bid]
+        it34 = idx_maps[3.4][bid]
+        it36 = idx_maps[3.6][bid]
+        if it34["overall_status"] == "TIMING_OVERFLOW":
+            cls = "TIMING_REWORK"
+        elif it32["overall_status"] == "TIMING_OVERFLOW":
+            cls = "VOICE_SENSITIVE"
+        else:
+            cls = "ROBUST"
+        rows.append({
+            "hook_id": bid,
+            "turns_count": len(it34["turns"]),
+            "total_syllables": it34["total_syllables"],
+            "speech_32": it32["total_speech_duration"],
+            "speech_34": it34["total_speech_duration"],
+            "speech_36": it36["total_speech_duration"],
+            "silent": it34["total_silent_duration"],
+            "pause": it34["total_pause_duration"],
+            "declared_end": it34["declared_end"],
+            "status_32": it32["overall_status"],
+            "status_34": it34["overall_status"],
+            "status_36": it36["overall_status"],
+            "sensitivity": cls,
+        })
+    return rows, by_rate, base_errors
+
+
+def render_twist_sensitivity_audit_markdown(
+    rows: list[dict[str, Any]],
+    base_items: list[dict[str, Any]],
+    min_duration: float,
+    max_duration: float,
+    blind_filename: str = "TWIST-BLIND-TEST.md",
+) -> str:
+    n = len(rows)
+    robust = sum(1 for r in rows if r["sensitivity"] == "ROBUST")
+    sensitive = sum(1 for r in rows if r["sensitivity"] == "VOICE_SENSITIVE")
+    rework = sum(1 for r in rows if r["sensitivity"] == "TIMING_REWORK")
+    over32 = sum(1 for r in rows if r["status_32"] == "TIMING_OVERFLOW")
+    over34 = sum(1 for r in rows if r["status_34"] == "TIMING_OVERFLOW")
+    over36 = sum(1 for r in rows if r["status_36"] == "TIMING_OVERFLOW")
+
+    lines = [
+        f"# TWIST TIMING AUDIT — KIỂM ĐỊNH ĐỘ NHẠY 3 TỐC ĐỘ CHO {n} ĐOẠN (P4.5)",
+        "",
+        "- **Công cụ tính toán khách quan:** `16-tools/hook_timing_calculator.py --mode twist` (không chấm độ hài, không giả định tốc độ voice chính thức).",
+        f"- **Giả định dự toán (`ESTIMATED` — `NEEDS_VOICE_VERIFICATION`):** Kiểm tra đồng thời ở 3 tốc độ `3.2` / `3.4` / `3.6 tiếng/giây`, `pause = {DEFAULT_TURN_PAUSE:.2f}s` cho mỗi lượt có thoại, khung mục tiêu `{min_duration:.1f}–{max_duration:.1f}s`.",
+        f"- **Đối chiếu đồng bộ:** 100% tên nhân vật và lời thoại trong nguồn timestamp đã được đối chiếu khớp tuyệt đối với [{blind_filename}]({blind_filename}).",
+        "",
+        "## 1. Tóm tắt độ nhạy timing 3 tốc độ",
+        f"- **Tổng số đoạn kiểm định:** **`{n}`** (`TWT-01`..`TWT-{n:02d}`), phạm vi thời lượng `{min(r['declared_end'] for r in rows):.1f}s` – `{max(r['declared_end'] for r in rows):.1f}s`.",
+        f"- **Tỷ lệ overflow theo tốc độ:** `3.2 tiếng/s`: **`{over32}/{n}`** | `3.4 tiếng/s`: **`{over34}/{n}`** | `3.6 tiếng/s`: **`{over36}/{n}`**.",
+        f"- **Phân loại độ nhạy:** **`{robust}/{n}` `ROBUST`** | **`{sensitive}/{n}` `VOICE_SENSITIVE`** | **`{rework}/{n}` `TIMING_REWORK`**.",
+        "",
+        "---",
+        "",
+        f"## 2. Bảng độ nhạy 3 tốc độ (`3.2` / `3.4` / `3.6 tiếng/s`) — {n} đoạn P4.5",
+        "",
+        "| Mã Blind | Số lượt | Tiếng thoại | `speech@3.2` | `speech@3.4` | `speech@3.6` | `silent` | `pause` | Khai báo | Trạng thái `3.2` | Trạng thái `3.4` | Trạng thái `3.6` | Phân loại |",
+        "| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |",
+    ]
+    for r in rows:
+        lines.append(
+            f"| `{r['hook_id']}` | `{r['turns_count']}` | `{r['total_syllables']}` | `{r['speech_32']:.2f}s` | `{r['speech_34']:.2f}s` | `{r['speech_36']:.2f}s` | `{r['silent']:.2f}s` | `{r['pause']:.2f}s` | `{r['declared_end']:.2f}s` | `{r['status_32']}` | `{r['status_34']}` | `{r['status_36']}` | **`{r['sensitivity']}`** |"
+        )
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        f"## 3. Chi tiết từng lượt thoại tại mức chuẩn `3.4 tiếng/s` — {n} đoạn P4.5",
+        "",
+        "| Mã | Lượt | Nhân vật | `spoken_text` (số tiếng) | `acting_direction` (song song) | `silent_action` | `pause` | `start–end` | `avail` | `est_speech` | Trạng thái (`3.4`) |",
+        "| :-: | :-: | :--- | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: |",
+    ])
+    for d in base_items:
+        for t in d["turns"]:
+            sp = f"{t['spoken_text']} (`{t['spoken_syllables']}`)" if t["spoken_syllables"] > 0 else "—"
+            ad = t["acting_direction"] or "—"
+            sa = t["silent_action"] or "—"
+            lines.append(
+                f"| `{d['hook_id']}` | `{t['turn_no']}` | {t['character_name']} | {sp} | {ad} | {sa} | `{t['pause']:.2f}s` | `{t['start_time']:.1f}–{t['end_time']:.1f}s` | `{t['available_duration']:.2f}s` | `{t['estimated_speech_duration']:.2f}s` | `{t['status']}` |"
+            )
+
+    return "\n".join(lines) + "\n"
+
+
 def run_self_tests() -> int:
     """Chạy 8 bài test tự kiểm định (gồm negative CLI tests cho 3 lỗi P4.2.1 và chế độ Dialogue P4.3)."""
     script_path = Path(__file__).resolve()
@@ -662,6 +779,35 @@ def run_self_tests() -> int:
             f"ok={r8_ok.returncode}, short={r8_short.returncode}, long={r8_long.returncode}",
         ))
 
+        # ST09: Kiểm tra phân loại độ nhạy 3 tốc độ (3.2 / 3.4 / 3.6 tiếng/s): ROBUST, VOICE_SENSITIVE, TIMING_REWORK
+        st09_path = tmp_dir / "st09.md"
+        st09_path.write_text(
+            "## `TWT-01`\n"
+            "- `0.0–4.5s` | **Cu Lươn:** Mẹ ơi đóng quỹ lớp năm chục.\n"
+            "- `4.5–9.0s` | **Mẹ Lé:** Đọc số tài khoản cô đây.\n"
+            "- `9.0–13.0s` | **Cu Lươn:** Cô thu tiền mặt ạ.\n\n"
+            "## `TWT-02`\n"
+            "- `0.0–3.25s` | **Bác Tám:** Hôm qua năm phút đầy gốc. Nay mới ướt mặt.\n"
+            "- `3.25–8.0s` | **Bố Lé:** Nước nhà em yếu thật.\n"
+            "- `8.0–13.0s` | **Bác Tám:** Không sao, bên này vẫn nhỏ đều.\n\n"
+            "## `TWT-03`\n"
+            "- `0.0–2.0s` | **Bác Tám:** Hôm qua năm phút đầy gốc. Nay mới ướt mặt.\n"
+            "- `2.0–7.5s` | **Bố Lé:** Nước nhà em yếu thật.\n"
+            "- `7.5–13.0s` | **Bác Tám:** Không sao, bên này vẫn nhỏ đều.\n",
+            encoding="utf-8",
+        )
+        rows9, _, errs9 = evaluate_timing_sensitivity(
+            st09_path, prefix="TWT", min_duration=12.0, max_duration=25.0, expected_count=3
+        )
+        cls_map = {r["hook_id"]: r["sensitivity"] for r in rows9}
+        ok9 = (
+            not errs9
+            and cls_map.get("TWT-01") == "ROBUST"
+            and cls_map.get("TWT-02") == "VOICE_SENSITIVE"
+            and cls_map.get("TWT-03") == "TIMING_REWORK"
+        )
+        results.append(("ST09_SENSITIVITY_3_RATES", ok9, f"classes={cls_map}"))
+
     print("=== HOOK TIMING CALCULATOR SELF-TESTS ===")
     passed = 0
     for name, ok, detail in results:
@@ -678,7 +824,7 @@ def main() -> int:
         description="Tính timing khách quan cho Shorts Hook (P4.2/P4.2.1) và Dialogue Lab (P4.3)."
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--mode", choices=["hooks", "dialogue", "comedy"], default="hooks")
+    parser.add_argument("--mode", choices=["hooks", "dialogue", "comedy", "twist"], default="hooks")
     parser.add_argument("--input", type=Path, default=None, help="Kiểm tra một file markdown độc lập.")
     parser.add_argument("--blind-test", type=Path, default=None, help="File Blind Test đối chiếu parity (chế độ dialogue).")
     parser.add_argument("--prefix", type=str, default=None)
@@ -710,6 +856,53 @@ def main() -> int:
         for e in errors:
             print(f"  [ERROR] {e}")
         return 0 if (not errors and over == 0 and len(items) > 0) else 1
+
+    if args.mode == "twist":
+        src_path = args.root / "17-reviews/P4.5/TWIST-INTERNAL-EVALUATION.md"
+        blind_path = args.blind_test or (args.root / "17-reviews/P4.5/TWIST-BLIND-TEST.md")
+        audit_path = args.root / "17-reviews/P4.5/TWIST-TIMING-AUDIT.md"
+        min_d = 12.0 if args.min_duration is None else args.min_duration
+        max_d = 25.0 if args.max_duration is None else args.max_duration
+        exp_n = 12 if args.expected_count is None else args.expected_count
+        prefix = args.prefix or "TWT"
+
+        rows, by_rate, base_errors = evaluate_timing_sensitivity(
+            src_path,
+            prefix=prefix,
+            min_duration=min_d,
+            max_duration=max_d,
+            expected_count=exp_n,
+        )
+        base_items = by_rate[3.4]
+        parity_errors = verify_dialogue_blind_test_parity(base_items, blind_path, prefix=prefix)
+        all_errors = base_errors + parity_errors
+        rework = sum(1 for r in rows if r["sensitivity"] == "TIMING_REWORK")
+        sensitive = sum(1 for r in rows if r["sensitivity"] == "VOICE_SENSITIVE")
+        robust = sum(1 for r in rows if r["sensitivity"] == "ROBUST")
+
+        if args.write_audit and not all_errors and rework == 0:
+            audit_path.parent.mkdir(parents=True, exist_ok=True)
+            audit_path.write_text(
+                render_twist_sensitivity_audit_markdown(
+                    rows, base_items, min_d, max_d, blind_filename=blind_path.name
+                ),
+                encoding="utf-8",
+            )
+
+        print(f"=== TWIST TIMING SENSITIVITY (rates=3.2/3.4/3.6 tiếng/s, bounds={min_d:.1f}-{max_d:.1f}s) ===")
+        print(
+            f"P4.5 blocks ({len(rows)}): ROBUST={robust}/{len(rows)}, "
+            f"VOICE_SENSITIVE={sensitive}/{len(rows)}, TIMING_REWORK={rework}/{len(rows)}, errors={len(all_errors)}"
+        )
+        for r in rows:
+            print(
+                f"  {r['hook_id']}: turns={r['turns_count']} | syl={r['total_syllables']:2d} | "
+                f"3.2={r['status_32']} | 3.4={r['status_34']} | 3.6={r['status_36']} | "
+                f"decl={r['declared_end']:.2f}s | class={r['sensitivity']}"
+            )
+        for e in all_errors:
+            print(f"  [ERROR] {e}")
+        return 0 if (not all_errors and rework == 0) else 1
 
     if args.mode in ("dialogue", "comedy"):
         is_comedy = args.mode == "comedy"
