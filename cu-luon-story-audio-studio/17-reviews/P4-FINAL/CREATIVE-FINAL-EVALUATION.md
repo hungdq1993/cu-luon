@@ -1,52 +1,54 @@
-# CREATIVE FINAL EVALUATION — ĐÁNH GIÁ 3 KỊCH BẢN CREATIVE FREEDOM (P4-FINAL)
+# CREATIVE FINAL EVALUATION — ĐÁNH GIÁ 3 KỊCH BẢN P4-FINAL (SAU CORRECTION)
 
 - **Cảnh báo đọc:** Chỉ mở tài liệu này **SAU KHI** Producer đã đọc xong [CREATIVE-FINAL-BLIND-TEST.md](CREATIVE-FINAL-BLIND-TEST.md).
-- **Trạng thái:** `WAITING_PRODUCER_REVIEW` *(không tự chấm điểm 9/10 hay 10/10, không dùng Python chấm độ hài, không tự duyệt P4)*.
-- **Quy trình sáng tạo nội bộ:** Mỗi thử thách đã tự phát triển và sàng lọc 5 hướng kết khác nhau về cơ chế/diễn biến trước khi chốt duy nhất 1 phiên bản gửi Producer; không chỉnh sửa 60 Idea Cards gốc.
+- **Trạng thái:** `WAITING_PRODUCER_REVIEW` *(không tự chấm điểm sáng tạo thay Producer, không dùng Python chấm độ hài, không tự phê duyệt P4)*.
+- **Cơ sở hiệu chỉnh:** Phản hồi độc lập vòng trước (`CF-01: 7.6`, `CF-02: 7.2`, `CF-03: 8.6` trên baseline `c6369bc`). Chỉnh trực tiếp tại `17-reviews/P4-FINAL/`, giữ nguyên 60 Idea Cards và 4 ứng viên production.
 
 ---
 
-## 1. Khác biệt so với Idea Card gốc
+## 1. Tóm tắt hiệu chỉnh & Khác biệt so với Idea Card gốc
 
-| Mã Blind | Truy vết Idea gốc | Twist/Punchline cũ đã bỏ | Hướng sáng tạo mới được chọn |
+| Mã Blind | Truy vết Idea gốc | Twist cũ đã bỏ | Hiệu chỉnh đã thực hiện ở vòng Correction |
 | :-: | :--- | :--- | :--- |
-| `CF-01` | `CL-IDEA-0004` (*Ổ Cắm Hai Lỗ*) | Bỏ hoàn toàn twist Cu Lươn cắm dây vào cổng USB sau TV. | **Càng chống chế càng lộ + Đảo quyền lực:** Bố Lé giữ ổ sạc bằng cớ *"sắp sập nguồn, mất hợp đồng"* -> Cu Lươn chạm sáng màn hình bóc pin `98%` đang đánh cờ tướng -> Bố Lé chữa cháy *"đánh cờ với đối tác"* -> Mẹ Lé rút cả sạc lẫn phích **quạt cây** nhường ổ cho con (*"Bố đang bàn hợp đồng nóng, khỏi cần quạt"*). |
-| `CF-02` | `CL-IDEA-0060` (*Nhường Đường Đầu Ngõ*) | Bỏ hoàn toàn payoff Cu Lươn đơn giản lách qua giữa hai người. | **Hiểu sai mục đích + Sĩ diện tự sập bẫy:** Hai người lớn khách sáo nhường nhau mãi không ai qua vì cùng bám dải gạch khô né vũng nước sau mưa -> Cu Lươn hỏi thật thà *"đang canh chỗ khô ạ?"* -> Bố Lé sĩ diện bước thẳng xuống vũng nước bắn ướt quần -> Bác Tám & Cu Lươn nối đuôi nhau đi trọn trên dải gạch khô. |
-| `CF-03` | `CL-IDEA-0022` (*Chiến Thuật Ăn Buffet*) | Bỏ hoàn toàn cú chốt Bố Lé ăn mặn tự uống cạn nước. | **Người tưởng thắng hóa ra thua + Gậy ông đập lưng ông:** Bố Lé bày mưu chỉ lấy món đắt nhất là tôm cho quán lỗ -> Cu Lươn áp dụng đúng lời bố, bưng 3 đĩa tôm càng xanh nguyên vỏ đặt trước mặt bố + hộp giấy ăn, kéo đĩa thịt bò bố vừa nướng chín sang mình (*"Bố bóc tôm giúp con nhé, con ăn tạm đĩa thịt kẻo nguội ạ!"*). |
+| `CF-01` | `CL-IDEA-0004` (*Ổ Cắm Hai Lỗ*) | Bỏ cổng USB sau TV. | • Tăng lực hook `0–3.5s`: vào thẳng xung đột vật lý Bố Lé gạt tay Cu Lươn khỏi ổ cắm (*"Bỏ tay ra! Rút là mất hợp đồng đấy!"*).<br>• Giữ cơ chế *"đánh cờ với đối tác"*; rút gọn tổng thoại từ `71` xuống `49` tiếng (`21.7s`).<br>• Bỏ câu chơi chữ *"hợp đồng nóng, khỏi cần quạt"*, thay bằng nhịp ping-pong ngắn: Bố Lé *"Ơ... quạt của anh?!"* — Mẹ Lé *"Nhờ đối tác quạt cho."* |
+| `CF-02` | `CL-IDEA-0060` (*Nhường Đường Đầu Ngõ*) | Bỏ payoff Cu Lươn lách qua giữa. | • **Sửa triệt để lỗi logic di chuyển:** Bố Lé + Cu Lươn đi **trong ngõ ra đầu ngõ (`A → B`)**, Bác Tám đi **ngoài đường vào trong ngõ (`B → A`)**. Khi Bố Lé bước xuống vũng nước bên trái, Bác Tám đi tiếp trên gạch khô vào ngõ (`B → A`) còn Cu Lươn bước tiếp trên gạch khô ra đầu ngõ (`A → B`, đúng hướng ban đầu).<br>• Bỏ cụm sách vở *"kính lão đắc thọ"*, đổi thành *"Bác lớn tuổi, cứ đi trước!"*.<br>• Đổi cú kết đời thường bất ngờ: Bố Lé đi **giày trắng** tự bước xuống vũng nước vì sĩ diện, còn Bác Tám vốn đi **dép nhựa tổ ong** chẳng sợ ướt; Cu Lươn đi ngang khen thật thà *"Bác đi dép nhựa mà bố cũng nhường, bố tốt thật đấy!"*. |
+| `CF-03` | `CL-IDEA-0022` (*Chiến Thuật Ăn Buffet*) | Bỏ cú chốt bố tự uống nước. | • Giữ cơ chế bố bóc tôm – con ăn thịt.<br>• Rút gọn phần giải thích *"ăn tôm có lời"* từ 3 lượt (`10.3s`) xuống 1 lượt mở (`0–4.3s`).<br>• Thêm **jump cut** hợp lý ở `6.4–8.2s` khi Cu Lươn đặt phịch 3 đĩa tôm nguyên vỏ.<br>• Tăng ping-pong kết: Bố Lé *"Ơ, thế thịt bò của bố?!"* — Cu Lươn *"Thì bố cứ kiếm lãi đi ạ!"* (`19.4s`). |
 
 ---
 
-## 2. Bằng chứng Setup / Payoff (ghi rõ timestamp TRƯỚC reveal)
+## 2. Kiểm tra thủ công Setup / Payoff & Logic hành động di chuyển
 
 - **`CF-01` (`0004`):**
-  - *Setup:* `0.0s` (bối cảnh lộ rõ ổ cắm tường đúng 2 lỗ đang cắm quạt cây + dây sạc điện thoại Bố Lé để ngửa trên bàn); `2.8–13.6s` (Bố Lé hai lần nâng mức quan trọng từ *"việc gấp"* lên *"mất hợp đồng"*).
-  - *Payoff:* `13.6–18.3s` (Cu Lươn chạm sáng màn hình lộ `98%` + bàn cờ tướng); `20.7–26.8s` (Mẹ Lé rút cả sạc lẫn quạt để trả đủ 2 lỗ cắm cho ấm nước + máy Cu Lươn).
-- **`CF-02` (`0060`):**
-  - *Setup:* `0.0s` (khung hình lộ vũng nước đọng bên trái và dải gạch khô hẹp bên phải); `0.0–9.8s` (tay vẫy nhường nhau nhưng hai đôi chân bám chặt gạch khô không chịu lùi xuống vũng nước).
-  - *Payoff:* `9.8–13.7s` (Cu Lươn hỏi thật thà phá vỡ màn kịch); `16.3–23.0s` (Bố Lé sĩ diện tự bước xuống vũng nước, Bác Tám và Cu Lươn nối đuôi đi qua dải gạch khô).
+  - *Setup:* `0.0s` (ổ cắm đúng 2 lỗ đang cắm quạt cây + dây sạc Bố Lé để ngửa trên bàn; tay Cu Lươn vừa chạm vào ổ bị gạt ra); `0.0–8.6s` (Bố Lé khẳng định *"mất hợp đồng"*, *"sắp sập"*).
+  - *Payoff:* `8.6–15.4s` (Cu Lươn chạm sáng màn hình lộ pin `98%` + bàn cờ tướng -> Bố Lé chữa *"đánh cờ với đối tác"*); `15.4–21.7s` (Mẹ Lé rút sạc lẫn quạt -> chốt *"Nhờ đối tác quạt cho"*).
+- **`CF-02` (`0060`) — Kiểm tra thủ công vị trí, hướng di chuyển & động cơ:**
+  - *Trước xung đột (`0.0s`):* Vũng nước bên trái, dải gạch khô bên phải. Bố Lé (giày trắng, hướng `A → B`) đứng trước Cu Lươn (hướng `A → B`), đối mặt Bác Tám (dép nhựa tổ ong, hướng `B → A`).
+  - *Lúc né đường (`15.0–16.8s`):* Bố Lé vì sĩ diện sau câu hỏi của con buộc phải bước sang trái xuống vũng nước -> dải gạch khô bên phải trống hoàn toàn.
+  - *Sau khi nhường (`16.8–23.8s`):* Bác Tám đi thẳng hướng `B → A` vào trong ngõ trên gạch khô (lộ rõ dép nhựa); ngay khi Bác Tám qua khỏi vị trí Bố Lé, Cu Lươn đi thẳng hướng `A → B` ra đầu ngõ trên chính dải gạch khô đó (đúng hướng ban đầu của hai bố con, không đổi chiều vô lý!).
+  - *Setup giày vs dép:* Giày trắng của Bố Lé và dép nhựa tổ ong của Bác Tám đều xuất hiện từ khung hình `0.0s` (không thêm đạo cụ ở cuối).
 - **`CF-03` (`0022`):**
-  - *Setup:* `0.0s` (đĩa thịt bò chín thơm đặt sẵn trước mặt Bố Lé); `0.0–10.3s` (Bố Lé trực tiếp khẳng định *"càng nhiều tôm càng lời"*).
-  - *Payoff:* `10.3–19.8s` (Cu Lươn bưng 3 đĩa tôm nguyên vỏ giao bố bóc rồi kéo gọn đĩa thịt bò chín sang mình); `19.8–21.6s` (Bố Lé đứng hình cầm con tôm đầu tiên lên bóc).
+  - *Setup:* `0.0s` (đĩa thịt bò chín thơm đặt sẵn trước mặt Bố Lé; Cu Lươn cầm đĩa trống); `0.0–4.3s` (Bố Lé chốt quy tắc *"lấy mỗi tôm thôi, thế mới lời"*).
+  - *Payoff:* `6.4–8.2s` (jump cut đặt 3 đĩa tôm nguyên vỏ); `10.5–19.4s` (đổi đĩa thịt bò + ping-pong *"thịt bò của bố?!"* — *"Thì bố cứ kiếm lãi đi ạ!"*).
 
 ---
 
-## 3. Điểm yếu còn lại & Tóm tắt `FS01`–`FS18`
+## 3. Rà soát lại `FS01`–`FS18` & Các điểm yếu còn tồn đọng
 
-| Mã | Mục `FS01`–`FS18` đạt `PASS` | Các mục `WARN` & Điểm yếu thực tế còn lại |
+| Mã | Mục `FS01`–`FS18` đạt `PASS` | Các mục `WARN` & Vấn đề còn tồn đọng cần lưu ý |
 | :-: | :--- | :--- |
-| `CF-01` | `FS01–FS05`, `FS07–FS14`, `FS16–FS18` | `FS06 (WARN)` / `FS15 (WARN)`: Dài nhất trong 3 tập (`26.8s`, `71` tiếng, Extended Short) và có 2 lượt dài (`13` và `11` tiếng) ở trạng thái `NEEDS_VOICE_VERIFICATION` dù vẫn `ROBUST`; cần cận cảnh màn hình bàn cờ tướng `98%` ở `13.6s` đủ rõ để khán giả đọc trong 1 giây. |
-| `CF-02` | `FS01–FS12`, `FS14–FS18` | `FS13 (WARN)` / Hình ảnh: Cùng cặp Bố Lé – Bác Tám ngoài ngõ như `0037`/`0039` (cần xếp lịch cách nhau); diễn hoạt 6 giây đầu phải quay góc đủ thấy rõ chân bám gạch khô cạnh vũng nước để câu hỏi ở `9.8s` rơi trúng ngay. |
-| `CF-03` | `FS01–FS05`, `FS07–FS18` | `FS06 (WARN)`: Lượt 6 của Cu Lươn (`14` tiếng trong `5.0s`) hơi dài cho một câu chốt; khi thu voice thật ở P6 có thể cân nhắc ngắt nhịp nhẹ ở dấu phẩy giữa hai vế để tăng độ tỉnh bơ. |
+| `CF-01` | `FS01–FS15`, `FS17–FS18` | `FS16 (WARN)`: Lượt 4 (`8.6–13.0s`) cần cận cảnh màn hình điện thoại thấy rõ số `98%` và bàn cờ tướng để khán giả bắt kịp ngay trong lần xem đầu; lượt 6 (`15.4–17.4s`, `2.0s`) gộp 2 thao tác rút/cắm phích cần diễn hoạt dứt khoát kẻo hơi gấp. |
+| `CF-02` | `FS01–FS12`, `FS14–FS18` | `FS13 (WARN)` / `FS16 (WARN)`: Vẫn dùng cặp Bố Lé – Bác Tám ngoài ngõ gần bối cảnh `0037`/`0039` (cần xếp lịch cách nhau); cần khung hình góc thấp từ `0.0s` cho thấy tự nhiên cả giày trắng Bố Lé lẫn dép nhựa Bác Tám mà không phóng cận quá lộ trước giây `16.8s`. |
+| `CF-03` | `FS01–FS15`, `FS17–FS18` | `FS16 (WARN)`: Cú jump cut `6.4–8.2s` cần hiệu ứng âm thanh đặt đĩa phịch xuống bàn + chuyển cảnh nhanh dứt khoát ở P8/animation để khán giả hiểu ngay thời gian trôi mà không cần chuyển cảnh dài. |
 
 ---
 
 ## 4. Kết quả kiểm định Timing 3 tốc độ (`3.2` / `3.4` / `3.6 tiếng/giây`)
 
 - **Command thực thi:** `python3 cu-luon-story-audio-studio/16-tools/hook_timing_calculator.py --mode fullscript --source cu-luon-story-audio-studio/17-reviews/P4-FINAL/CREATIVE-FINAL-BLIND-TEST.md --prefix CF --phase-label P4-FINAL --expected-count 3`
-- **Tổng hợp:** **`3/3 ROBUST`** | **`0/3 VOICE_SENSITIVE`** | **`0/3 TIMING_REWORK`** (`EXIT 0`, không sửa tool, không tăng tốc đọc).
+- **Tổng hợp:** **`3/3 ROBUST`** | **`0/3 VOICE_SENSITIVE`** | **`0/3 TIMING_REWORK`** (`EXIT 0`, cả 3 kịch bản đều `PASS` ở tất cả 3 tốc độ).
 
 | Mã | Phân khúc | Lượt | Tiếng | `silent_act` | `reaction_beat` | Khai báo | `3.2/s` | `3.4/s` | `3.6/s` | Phân loại |
 | :-: | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| `CF-01` | Extended Short (`26–35s`) | `8` | `71` | `2.0s` | `0.0s` | `26.8s` | `NEEDS_VOICE_VERIFICATION` | `NEEDS_VOICE_VERIFICATION` | `PASS` | **`ROBUST`** |
-| `CF-02` | Standard Short (`16–25s`) | `9` | `49` | `1.8s` | `2.0s` | `23.0s` | `PASS` | `PASS` | `PASS` | **`ROBUST`** |
-| `CF-03` | Standard Short (`16–25s`) | `7` | `49` | `2.2s` | `1.8s` | `21.6s` | `NEEDS_VOICE_VERIFICATION` | `PASS` | `PASS` | **`ROBUST`** |
+| `CF-01` | Standard Short (`16–25s`) | `8` | `49` | `2.0s` | `0.0s` | `21.7s` | `PASS` | `PASS` | `PASS` | **`ROBUST`** |
+| `CF-02` | Extended Short (`26–35s`) | `10` | `50` | `3.6s` | `1.6s` | `25.4s` | `PASS` | `PASS` | `PASS` | **`ROBUST`** |
+| `CF-03` | Standard Short (`16–25s`) | `7` | `45` | `1.8s` | `0.0s` | `19.4s` | `PASS` | `PASS` | `PASS` | **`ROBUST`** |
